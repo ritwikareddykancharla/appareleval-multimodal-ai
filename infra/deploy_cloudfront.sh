@@ -3,8 +3,8 @@
 # Stack: CloudFront + Private S3 (OAC) + AWS Lambda Function URL (/api/*) + On-Demand Amazon Bedrock
 set -euo pipefail
 
-unset AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN
-export AWS_PROFILE="${AWS_PROFILE:-portfolio}"
+unset AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN AWS_DEFAULT_PROFILE
+export AWS_PROFILE="portfolio"
 export AWS_DEFAULT_REGION="${AWS_DEFAULT_REGION:-us-west-2}"
 
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
