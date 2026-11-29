@@ -37,13 +37,13 @@
   <rect x="1099.0" y="223.2" width="76" height="17" rx="4" fill="#FFFFFF" stroke="#18181B" stroke-width="1.2"/>
   <text x="1137.0" y="235.2" text-anchor="middle" font-family="Martian Mono, monospace" font-size="9.5" font-weight="700" fill="#141413">JSON + JPEG</text>
   <rect x="40" y="119" width="232" height="98" rx="8" fill="#18181B"/>
-  <rect x="36" y="115" width="232" height="98" rx="8" fill="#FDECE6" stroke="#D94E1F" stroke-width="2.2"/>
+  <rect x="36" y="115" width="232" height="98" rx="8" fill="#F3E8FF" stroke="#7E22CE" stroke-width="2.2"/>
   <text x="50" y="141" font-family="Schibsted Grotesk, system-ui, sans-serif" font-size="14.5" font-weight="800" fill="#141413">HF Fashion Corpus</text>
   <text x="50" y="161" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">44,072 real apparel SKUs</text>
   <text x="50" y="177" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">Retina 480×640 HD studio photos</text>
   <text x="50" y="193" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">DuckDB 32.5 ms Parquet rollup</text>
   <rect x="40" y="259" width="232" height="100" rx="8" fill="#18181B"/>
-  <rect x="36" y="255" width="232" height="100" rx="8" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2.2"/>
+  <rect x="36" y="255" width="232" height="100" rx="8" fill="#CCFBF1" stroke="#0F766E" stroke-width="2.2"/>
   <text x="50" y="281" font-family="Schibsted Grotesk, system-ui, sans-serif" font-size="14.5" font-weight="800" fill="#141413">Foreground + Torso Mask</text>
   <text x="50" y="301" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">Stability Remove-Background</text>
   <text x="50" y="317" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">Intersected w/ torso ROI box</text>

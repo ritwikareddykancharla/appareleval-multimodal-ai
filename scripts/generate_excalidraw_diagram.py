@@ -11,9 +11,9 @@ DOCS_DIR = REPO_ROOT / "docs"
 WEB_DIR = REPO_ROOT / "web"
 
 BOXES: list[dict[str, Any]] = [
-    {"id": "hf", "x": 36, "y": 115, "w": 232, "h": 98, "fill": "#FDECE6", "stroke": "#D94E1F",
+    {"id": "hf", "x": 36, "y": 115, "w": 232, "h": 98, "fill": "#F3E8FF", "stroke": "#7E22CE",
      "title": "HF Fashion Corpus", "sub": "44,072 real apparel SKUs\nRetina 480×640 HD studio photos\nDuckDB 32.5 ms Parquet rollup"},
-    {"id": "seg", "x": 36, "y": 255, "w": 232, "h": 100, "fill": "#DBEAFE", "stroke": "#1D4ED8",
+    {"id": "seg", "x": 36, "y": 255, "w": 232, "h": 100, "fill": "#CCFBF1", "stroke": "#0F766E",
      "title": "Foreground + Torso Mask", "sub": "Stability Remove-Background\nIntersected w/ torso ROI box\nFreezes face & lower-body pixels"},
 
     {"id": "diff", "x": 340, "y": 115, "w": 264, "h": 116, "fill": "#FEF3C7", "stroke": "#D97706",
