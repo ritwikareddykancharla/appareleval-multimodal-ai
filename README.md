@@ -1,5 +1,7 @@
 # ApparelEval — Multimodal GenAI Shopping Quality Gate & Serving Pareto Studio
 
+**Live Interactive Studio:** https://d3fztnoimmb298.cloudfront.net
+
 ApparelEval is a production evaluation, color-fidelity, and serving-optimization studio for generative virtual try-on and lifestyle shopping creatives. Grounded directly in **44,072 real fashion product SKUs** from [`ashraq/fashion-product-images-small`](https://huggingface.co/datasets/ashraq/fashion-product-images-small), it enforces perceptual CIELAB dye accuracy (`CIEDE2000 <= 6.0 JND`), structured merchant-feed attribute consistency, brand-logo & anatomy artifact detection, and multi-surface policy routing across **Search, Shopping, Ads, YouTube, and Chrome**.
 
 ![ApparelEval System Architecture](docs/architecture.svg)
