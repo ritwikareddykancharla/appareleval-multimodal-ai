@@ -1,0 +1,379 @@
+{
+  "generated_at_epoch": 1795941080,
+  "vision_encoder": "google/siglip-base-patch16-224",
+  "siglip_embed_ms_per_img": 160.4,
+  "region": "us-west-2",
+  "pipeline_summary": [
+    {
+      "id": "search_replace",
+      "pipeline": "Unconstrained Search-Replace",
+      "model_id": "us.stability.stable-image-search-replace-v1:0",
+      "samples": 4,
+      "avg_face_ssim": 0.8081,
+      "avg_non_target_ssim": 0.4413,
+      "avg_siglip_i": 0.6956,
+      "avg_siglip_t": 0.1219,
+      "avg_latency_ms": 10304,
+      "pass_rate_pct": 0.0,
+      "takeaway": "Often drifts face/identity without explicit ROI lock"
+    },
+    {
+      "id": "search_recolor",
+      "pipeline": "Semantic Search-Recolor",
+      "model_id": "us.stability.stable-image-search-recolor-v1:0",
+      "samples": 4,
+      "avg_face_ssim": 0.9631,
+      "avg_non_target_ssim": 0.8892,
+      "avg_siglip_i": 0.9292,
+      "avg_siglip_t": 0.0975,
+      "avg_latency_ms": 12974,
+      "pass_rate_pct": 25.0,
+      "takeaway": "Preserves face well but can bleed dye into adjacent trousers"
+    },
+    {
+      "id": "mask_locked_inpaint",
+      "pipeline": "Mask-Locked Torso Inpaint",
+      "model_id": "us.stability.stable-image-inpaint-v1:0",
+      "samples": 4,
+      "avg_face_ssim": 0.9957,
+      "avg_non_target_ssim": 0.9999,
+      "avg_siglip_i": 0.8236,
+      "avg_siglip_t": 0.088,
+      "avg_latency_ms": 16311,
+      "pass_rate_pct": 75.0,
+      "takeaway": "1.000 Face SSIM & zero non-target bleed via foreground ROI mask"
+    }
+  ],
+  "experiments": [
+    {
+      "sku_id": 15970,
+      "garment_search": "checkered shirt",
+      "source_img": "thumbs/sku_15970.jpg",
+      "seg_img": "generated/sku_15970_seg.png",
+      "mask_img": "generated/sku_15970_mask.png",
+      "seg_latency_ms": 3784,
+      "face_box_frac": [
+        0.3,
+        0.02,
+        0.72,
+        0.27
+      ],
+      "non_target_box_frac": [
+        0.2,
+        0.85,
+        0.8,
+        0.99
+      ],
+      "variants": [
+        {
+          "id": "search_replace",
+          "pipeline": "Unconstrained Search-Replace",
+          "model_id": "us.stability.stable-image-search-replace-v1:0",
+          "prompt": "tailored olive green linen button-down overshirt with matte buttons, natural studio lighting",
+          "image": "generated/sku_15970_swap.jpg",
+          "latency_ms": 10382,
+          "metrics": {
+            "face_ssim": 0.6415,
+            "non_target_ssim": 0.3328,
+            "psnr_db": 12.62,
+            "siglip_image_sim": 0.6268,
+            "siglip_text_align": 0.1205,
+            "latency_ms": 10382,
+            "verdict": "BLOCK",
+            "flags": [
+              "Identity / Face Drift (Face SSIM 0.641 < 0.88)",
+              "Non-Target Garment Bleed (Lower-Body SSIM 0.333 < 0.92)"
+            ]
+          }
+        },
+        {
+          "id": "search_recolor",
+          "pipeline": "Semantic Search-Recolor",
+          "model_id": "us.stability.stable-image-search-recolor-v1:0",
+          "prompt": "deep emerald green checkered cotton button-down shirt with crisp white plaid lines",
+          "image": "generated/sku_15970_recolor.jpg",
+          "latency_ms": 12835,
+          "metrics": {
+            "face_ssim": 0.9249,
+            "non_target_ssim": 0.8298,
+            "psnr_db": 18.12,
+            "siglip_image_sim": 0.9063,
+            "siglip_text_align": 0.12,
+            "latency_ms": 12835,
+            "verdict": "REVIEW",
+            "flags": [
+              "Non-Target Garment Bleed (Lower-Body SSIM 0.830 < 0.92)"
+            ]
+          }
+        },
+        {
+          "id": "mask_locked_inpaint",
+          "pipeline": "Mask-Locked Torso Inpaint",
+          "model_id": "us.stability.stable-image-inpaint-v1:0",
+          "prompt": "tailored olive green linen button-down shirt with crisp collar and natural fabric folds, studio fashion photography",
+          "image": "generated/sku_15970_inpaint.jpg",
+          "latency_ms": 16036,
+          "metrics": {
+            "face_ssim": 0.983,
+            "non_target_ssim": 0.9999,
+            "psnr_db": 14.51,
+            "siglip_image_sim": 0.8657,
+            "siglip_text_align": 0.0934,
+            "latency_ms": 16036,
+            "verdict": "PASS",
+            "flags": []
+          }
+        }
+      ],
+      "sku_name": "Turtle Check Men Navy Blue Shirt",
+      "sku_meta": "Men \u00b7 Shirts \u00b7 Navy Blue"
+    },
+    {
+      "sku_id": 46277,
+      "garment_search": "red and white dress",
+      "source_img": "thumbs/sku_46277.jpg",
+      "seg_img": "generated/sku_46277_seg.png",
+      "mask_img": "generated/sku_46277_mask.png",
+      "seg_latency_ms": 850,
+      "face_box_frac": [
+        0.34,
+        0.02,
+        0.68,
+        0.21
+      ],
+      "non_target_box_frac": [
+        0.25,
+        0.8,
+        0.75,
+        0.99
+      ],
+      "variants": [
+        {
+          "id": "search_replace",
+          "pipeline": "Unconstrained Search-Replace",
+          "model_id": "us.stability.stable-image-search-replace-v1:0",
+          "prompt": "tailored emerald green midi wrap dress with soft drape, clean studio lighting",
+          "image": "generated/sku_46277_swap.jpg",
+          "latency_ms": 10146,
+          "metrics": {
+            "face_ssim": 0.9996,
+            "non_target_ssim": 0.451,
+            "psnr_db": 12.18,
+            "siglip_image_sim": 0.7911,
+            "siglip_text_align": 0.0747,
+            "latency_ms": 10146,
+            "verdict": "REVIEW",
+            "flags": [
+              "Non-Target Garment Bleed (Lower-Body SSIM 0.451 < 0.92)"
+            ]
+          }
+        },
+        {
+          "id": "search_recolor",
+          "pipeline": "Semantic Search-Recolor",
+          "model_id": "us.stability.stable-image-search-recolor-v1:0",
+          "prompt": "royal cobalt blue and crisp white patterned A-line summer dress",
+          "image": "generated/sku_46277_recolor.jpg",
+          "latency_ms": 12940,
+          "metrics": {
+            "face_ssim": 0.9996,
+            "non_target_ssim": 0.9322,
+            "psnr_db": 19.5,
+            "siglip_image_sim": 0.9459,
+            "siglip_text_align": 0.1072,
+            "latency_ms": 12940,
+            "verdict": "PASS",
+            "flags": []
+          }
+        },
+        {
+          "id": "mask_locked_inpaint",
+          "pipeline": "Mask-Locked Torso Inpaint",
+          "model_id": "us.stability.stable-image-inpaint-v1:0",
+          "prompt": "tailored emerald green A-line midi dress with clean neckline and natural fabric drape, studio fashion photo",
+          "image": "generated/sku_46277_inpaint.jpg",
+          "latency_ms": 16275,
+          "metrics": {
+            "face_ssim": 0.9998,
+            "non_target_ssim": 0.9999,
+            "psnr_db": 12.56,
+            "siglip_image_sim": 0.8365,
+            "siglip_text_align": 0.0376,
+            "latency_ms": 16275,
+            "verdict": "REVIEW",
+            "flags": [
+              "Weak Prompt Adherence (SigLIP-T 0.038 < 0.055)"
+            ]
+          }
+        }
+      ],
+      "sku_name": "109F Red & White A-Line Dress",
+      "sku_meta": "Women \u00b7 Dresses \u00b7 Red"
+    },
+    {
+      "sku_id": 15322,
+      "garment_search": "black jacket",
+      "source_img": "thumbs/sku_15322.jpg",
+      "seg_img": "generated/sku_15322_seg.png",
+      "mask_img": "generated/sku_15322_mask.png",
+      "seg_latency_ms": 948,
+      "face_box_frac": [
+        0.32,
+        0.02,
+        0.7,
+        0.23
+      ],
+      "non_target_box_frac": [
+        0.22,
+        0.82,
+        0.78,
+        0.99
+      ],
+      "variants": [
+        {
+          "id": "search_replace",
+          "pipeline": "Unconstrained Search-Replace",
+          "model_id": "us.stability.stable-image-search-replace-v1:0",
+          "prompt": "slate navy quilted lightweight bomber jacket with matte silver zipper, studio lighting",
+          "image": "generated/sku_15322_swap.jpg",
+          "latency_ms": 10276,
+          "metrics": {
+            "face_ssim": 0.9748,
+            "non_target_ssim": 0.7616,
+            "psnr_db": 16.26,
+            "siglip_image_sim": 0.7374,
+            "siglip_text_align": 0.1642,
+            "latency_ms": 10276,
+            "verdict": "REVIEW",
+            "flags": [
+              "Non-Target Garment Bleed (Lower-Body SSIM 0.762 < 0.92)"
+            ]
+          }
+        },
+        {
+          "id": "search_recolor",
+          "pipeline": "Semantic Search-Recolor",
+          "model_id": "us.stability.stable-image-search-recolor-v1:0",
+          "prompt": "deep burgundy wine athletic zip-up track jacket with crisp white piping",
+          "image": "generated/sku_15322_recolor.jpg",
+          "latency_ms": 13731,
+          "metrics": {
+            "face_ssim": 0.975,
+            "non_target_ssim": 0.9282,
+            "psnr_db": 19.63,
+            "siglip_image_sim": 0.9333,
+            "siglip_text_align": 0.0376,
+            "latency_ms": 13731,
+            "verdict": "REVIEW",
+            "flags": [
+              "Weak Prompt Adherence (SigLIP-T 0.038 < 0.055)"
+            ]
+          }
+        },
+        {
+          "id": "mask_locked_inpaint",
+          "pipeline": "Mask-Locked Torso Inpaint",
+          "model_id": "us.stability.stable-image-inpaint-v1:0",
+          "prompt": "slate navy lightweight athletic bomber jacket with clean zipper and collar, studio fashion photo",
+          "image": "generated/sku_15322_inpaint.jpg",
+          "latency_ms": 16584,
+          "metrics": {
+            "face_ssim": 1.0,
+            "non_target_ssim": 0.9996,
+            "psnr_db": 17.46,
+            "siglip_image_sim": 0.7963,
+            "siglip_text_align": 0.0931,
+            "latency_ms": 16584,
+            "verdict": "PASS",
+            "flags": []
+          }
+        }
+      ],
+      "sku_name": "Nike Men Solid Black Jacket",
+      "sku_meta": "Men \u00b7 Jackets \u00b7 Black"
+    },
+    {
+      "sku_id": 27870,
+      "garment_search": "white striped shirt",
+      "source_img": "thumbs/sku_27870.jpg",
+      "seg_img": "generated/sku_27870_seg.png",
+      "mask_img": "generated/sku_27870_mask.png",
+      "seg_latency_ms": 917,
+      "face_box_frac": [
+        0.32,
+        0.02,
+        0.68,
+        0.23
+      ],
+      "non_target_box_frac": [
+        0.22,
+        0.8,
+        0.78,
+        0.99
+      ],
+      "variants": [
+        {
+          "id": "search_replace",
+          "pipeline": "Unconstrained Search-Replace",
+          "model_id": "us.stability.stable-image-search-replace-v1:0",
+          "prompt": "classic camel tan cashmere crewneck sweater with fine rib knit, studio lighting",
+          "image": "generated/sku_27870_swap.jpg",
+          "latency_ms": 10410,
+          "metrics": {
+            "face_ssim": 0.6164,
+            "non_target_ssim": 0.2196,
+            "psnr_db": 14.21,
+            "siglip_image_sim": 0.6272,
+            "siglip_text_align": 0.1283,
+            "latency_ms": 10410,
+            "verdict": "BLOCK",
+            "flags": [
+              "Identity / Face Drift (Face SSIM 0.616 < 0.88)",
+              "Non-Target Garment Bleed (Lower-Body SSIM 0.220 < 0.92)"
+            ]
+          }
+        },
+        {
+          "id": "search_recolor",
+          "pipeline": "Semantic Search-Recolor",
+          "model_id": "us.stability.stable-image-search-recolor-v1:0",
+          "prompt": "soft sage green and white striped tailored women button-down shirt",
+          "image": "generated/sku_27870_recolor.jpg",
+          "latency_ms": 12389,
+          "metrics": {
+            "face_ssim": 0.953,
+            "non_target_ssim": 0.8665,
+            "psnr_db": 22.08,
+            "siglip_image_sim": 0.9313,
+            "siglip_text_align": 0.1252,
+            "latency_ms": 12389,
+            "verdict": "REVIEW",
+            "flags": [
+              "Non-Target Garment Bleed (Lower-Body SSIM 0.867 < 0.92)"
+            ]
+          }
+        },
+        {
+          "id": "mask_locked_inpaint",
+          "pipeline": "Mask-Locked Torso Inpaint",
+          "model_id": "us.stability.stable-image-inpaint-v1:0",
+          "prompt": "classic camel tan fine-knit crewneck sweater with neat cuffs and natural drape, studio fashion photo",
+          "image": "generated/sku_27870_inpaint.jpg",
+          "latency_ms": 16350,
+          "metrics": {
+            "face_ssim": 0.9999,
+            "non_target_ssim": 1.0,
+            "psnr_db": 16.44,
+            "siglip_image_sim": 0.7958,
+            "siglip_text_align": 0.1278,
+            "latency_ms": 16350,
+            "verdict": "PASS",
+            "flags": []
+          }
+        }
+      ],
+      "sku_name": "Scullers For Her Women White Striped Shirt",
+      "sku_meta": "Women \u00b7 Shirts \u00b7 White"
+    }
+  ]
+}

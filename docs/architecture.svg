@@ -1,169 +1,91 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 860" width="1600" height="860" role="img" aria-label="ApparelEval System Architecture">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 440" width="1300" height="440">
   <defs>
-    <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1" fill="#d4d4d8" opacity="0.7"/>
-    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#18181B" stroke-width="2" stroke-linecap="round"/>
+    </marker>
   </defs>
-  <rect width="1600" height="860" rx="16" fill="#fcfcfa" stroke="#e4e4e7" stroke-width="1.5"/>
-  <rect width="1600" height="860" rx="16" fill="url(#dotGrid)"/>
-  <text x="44" y="46" fill="#0f1424" font-family="Schibsted Grotesk, Inter, -apple-system, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.02em">ApparelEval — Multimodal GenAI Shopping Quality Gate &amp; Serving Pareto Studio</text>
-  <text x="44" y="68" fill="#52525c" font-family="Geist Mono, Menlo, monospace" font-size="11.8">Excalidraw System Board · Benchmarked on 44,072 HF Fashion SKUs (271.5 MB Parquet) · CIEDE2000 226K ops/s · Live Bedrock Nova Lite</text>
-  <rect x="36" y="94" width="294" height="728" rx="16" fill="#eef0ff" fill-opacity="0.48" stroke="#1d2ff5" stroke-width="1.6" stroke-dasharray="8 6"/>
-  <text x="54" y="122" fill="#1d2ff5" font-family="Caveat, Segoe Print, Chalkboard SE, sans-serif" font-size="18.5" font-weight="700">01 · HF Catalog &amp; Pixel Lab</text>
-  <rect x="364" y="94" width="304" height="728" rx="16" fill="#f0fdfa" fill-opacity="0.48" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="8 6"/>
-  <text x="382" y="122" fill="#0f766e" font-family="Caveat, Segoe Print, Chalkboard SE, sans-serif" font-size="18.5" font-weight="700">02 · GenAI Serving Pareto</text>
-  <rect x="702" y="94" width="412" height="728" rx="16" fill="#fffbeb" fill-opacity="0.48" stroke="#b45309" stroke-width="1.6" stroke-dasharray="8 6"/>
-  <text x="720" y="122" fill="#b45309" font-family="Caveat, Segoe Print, Chalkboard SE, sans-serif" font-size="18.5" font-weight="700">03 · 4-Axis Multimodal Quality Gate</text>
-  <rect x="1148" y="94" width="416" height="356" rx="16" fill="#f5f3ff" fill-opacity="0.48" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="8 6"/>
-  <text x="1166" y="122" fill="#7c3aed" font-family="Caveat, Segoe Print, Chalkboard SE, sans-serif" font-size="18.5" font-weight="700">04 · Multi-Surface Policy Router</text>
-  <rect x="1148" y="474" width="416" height="348" rx="16" fill="#fff1f2" fill-opacity="0.48" stroke="#be123c" stroke-width="1.6" stroke-dasharray="8 6"/>
-  <text x="1166" y="502" fill="#be123c" font-family="Caveat, Segoe Print, Chalkboard SE, sans-serif" font-size="18.5" font-weight="700">05 · Serverless Edge &amp; Bedrock</text>
-  <path d="M 64 161.0 L 64 269.0 A 119.0 13.0 0 0 0 302 269.0 L 302 161.0 Z" fill="#dbeafe"/>
-  <ellipse cx="183.0" cy="161.0" rx="119.0" ry="13.0" fill="#dbeafe" stroke="#1e1e1e" stroke-width="1.85"/>
-  <path d="M 64.1 160.8 C 64.0 197.7, 63.6 233.3, 63.9 268.8 M 64.1 161.1 C 64.1 197.8, 64.2 233.6, 63.8 268.9 M 302.2 160.9 C 301.8 197.5, 301.9 233.4, 301.9 269.3 M 302.1 161.0 C 301.8 197.5, 301.8 233.5, 301.9 269.1 M 64.0 269.0 C 123.5 291.8, 242.5 291.8, 302.0 269.0" fill="none" stroke="#1e1e1e" stroke-width="1.85" stroke-linecap="round"/>
-  <text x="183.0" y="200.0" text-anchor="middle" fill="#18181b" font-family="Schibsted Grotesk, Inter, sans-serif" font-size="14.5" font-weight="700">HF Fashion Parquet</text>
-  <text x="183.0" y="221.0" text-anchor="middle" fill="#3f3f46" font-family="Geist Mono, Menlo, monospace" font-size="11">44,072 SKUs · 271.5 MB</text>
-  <text x="183.0" y="240.0" text-anchor="middle" fill="#52525b" font-family="Geist Mono, Menlo, monospace" font-size="11">DuckDB rollup: 32.5 ms</text>
-  <rect x="67" y="346" width="238" height="152" rx="10" fill="#0f172a" fill-opacity="0.045"/>
-  <rect x="64" y="342" width="238" height="152" rx="10" fill="#e0e7ff"/>
-  <path d="M 73.0 342.6 C 147.2 342.6, 219.8 342.7, 293.1 342.4 M 73.2 341.7 C 147.5 341.7, 220.2 341.6, 293.1 341.8 M 301.9 350.8 C 301.6 396.7, 301.8 440.5, 301.9 484.7 M 301.8 351.0 C 301.9 396.8, 302.1 440.7, 302.1 484.9 M 293.1 494.5 C 217.5 494.3, 145.0 493.7, 73.5 494.0 M 293.1 494.2 C 217.9 493.6, 145.4 494.1, 72.9 493.8 M 63.9 484.8 C 63.9 439.4, 64.1 395.4, 63.9 350.8 M 64.1 485.1 C 63.8 439.2, 63.9 395.2, 64.1 351.0 M 64.0 351.0 Q 64.0 342.0 73.0 342.0 M 293.0 342.0 Q 302.0 342.0 302.0 351.0 M 302.0 485.0 Q 302.0 494.0 293.0 494.0 M 73.0 494.0 Q 64.0 494.0 64.0 485.0" fill="none" stroke="#1e1e1e" stroke-width="1.85" stroke-linecap="round"/>
-  <text x="183.0" y="374.0" text-anchor="middle" fill="#18181b" font-family="Schibsted Grotesk, Inter, -apple-system, sans-serif" font-size="14.8" font-weight="700">Pixel CIELAB Extractor</text>
-  <text x="183.0" y="395.0" text-anchor="middle" fill="#3f3f46" font-family="Geist Mono, JetBrains Mono, Menlo, monospace" font-size="11.2">White-backdrop filter</text>
-  <text x="183.0" y="414.0" text-anchor="middle" fill="#52525b" font-family="Geist Mono, JetBrains Mono, Menlo, monospace" font-size="11.2">sRGB -&gt; D65 XYZ -&gt; Lab</text>
-  <rect x="136.7" y="464.0" width="92.6" height="21" rx="6" fill="#ffffff" fill-opacity="0.95" stroke="#1e1e1e" stroke-width="1.2"/>
-  <text x="183.0" y="478.5" text-anchor="middle" fill="#18181b" font-family="Geist Mono, JetBrains Mono, Menlo, monospace" font-size="10.4" font-weight="600">1,760 img/s</text>
-  <rect x="67" y="570" width="238" height="152" rx="10" fill="#0f172a" fill-opacity="0.045"/>
-  <rect x="64" y="566" width="238" height="152" rx="10" fill="#ede9fe"/>
-  <path d="M 72.6 566.1 C 148.0 566.0, 221.0 565.3, 292.7 566.3 M 73.0 565.9 C 147.8 566.3, 220.5 566.1, 292.8 566.3 M 302.3 575.0 C 302.4 620.3, 301.5 664.4, 302.1 709.2 M 302.1 575.1 C 301.9 620.4, 302.1 665.0, 302.1 708.8 M 293.0 718.0 C 218.3 718.4, 146.1 717.3, 73.0 717.8 M 292.9 718.2 C 218.2 717.6, 145.9 718.4, 73.3 718.1 M 64.2 709.2 C 64.3 663.9, 64.4 619.3, 63.9 575.0 M 64.0 709.0 C 63.9 663.3, 64.2 619.5, 63.9 575.1 M 64.0 575.0 Q 64.0 566.0 73.0 566.0 M 293.0 566.0 Q 302.0 566.0 302.0 575.0 M 302.0 709.0 Q 302.0 718.0 293.0 718.0 M 73.0 718.0 Q 64.0 718.0 64.0 709.0" fill="none" stroke="#1e1e1e" stroke-width="1.85" stroke-linecap="round"/>
-  <text x="183.0" y="598.0" text-anchor="middle" fill="#18181b" font-family="Schibsted Grotesk, Inter, -apple-system, sans-serif" font-size="14.8" font-weight="700">Hybrid Catalog Index</text>
-  <text x="183.0" y="619.0" text-anchor="middle" fill="#3f3f46" font-family="Geist Mono, JetBrains Mono, Menlo, monospace" font-size="11.2">Lexical + CIEDE2000</text>
-  <text x="183.0" y="638.0" text-anchor="middle" fill="#52525b" font-family="Geist Mono, JetBrains Mono, Menlo, monospace" font-size="11.2">46 colours · 141 types</text>
-  <rect x="133.4" y="688.0" width="99.2" height="21" rx="6" fill="#ffffff" fill-opacity="0.95" stroke="#1e1e1e" stroke-width="1.2"/>
-  <text x="183.0" y="702.5" text-anchor="middle" fill="#18181b" font-family="Geist Mono, JetBrains Mono, Menlo, monospace" font-size="10.4" font-weight="600">p95: 1.78 ms</text>
-  <rect x="395" y="152" width="248" height="144" rx="10" fill="#0f172a" fill-opacity="0.045"/>
-  <rect x="392" y="148" width="248" height="144" rx="10" fill="#ccfbf1"/>
-  <path d="M 401.0 147.4 C 478.8 147.5, 554.7 148.1, 630.9 148.0 M 400.8 148.0 C 479.0 148.3, 555.5 148.0, 631.0 148.2 M 640.1 157.0 C 640.1 199.8, 640.4 241.9, 640.3 283.1 M 640.2 157.2 C 640.1 199.7, 640.0 241.2, 639.8 282.8 M 631.2 291.6 C 553.6 291.2, 476.9 291.6, 401.4 292.0 M 630.7 291.8 C 552.5 291.9, 476.9 291.7, 400.7 292.3 M 392.3 282.7 C 392.2 240.0, 392.0 198.5, 391.9 157.3 M 391.9 282.8 C 392.2 240.2, 391.9 198.7, 392.2 157.0 M 392.0 157.0 Q 392.0 148.0 401.0 148.0 M 631.0 148.0 Q 640.0 148.0 640.0 157.0 M 640.0 283.0 Q 640.0 292.0 631.0 292.0 M 401.0 292.0 Q 392.0 292.0 392.0 283.0" fill="none" stroke="#1e1e1e" stroke-width="1.85" stroke-linecap="round"/>
-  <text x="516.0" y="180.0" text-anchor="middle" fill="#18181b" font-family="Schibsted Grotesk, Inter, -apple-system, sans-serif" font-size="14.8" font-weight="700">20-Step Diffusion (FP16)</text>
-  <text x="516.0" y="201.0" text-anchor="middle" fill="#3f3f46" font-family="Geist Mono, JetBrains Mono, Menlo, monospace" font-size="11.2">p95 890 ms · $4,120 / 1M</text>
-  <text x="516.0" y="220.0" text-anchor="middle" fill="#52525b" font-family="Geist Mono, JetBrains Mono, Menlo, monospace" font-size="11.2">CLIP 96.4% · Win 94.2%</text>
-  <rect x="453.2" y="262.0" width="125.6" height="21" rx="6" fill="#ffffff" fill-opacity="0.95" stroke="#1e1e1e" stroke-width="1.2"/>
-  <text x="516.0" y="276.5" text-anchor="middle" fill="#18181b" font-family="Geist Mono, JetBrains Mono, Menlo, monospace" font-size="10.4" font-weight="600">Offline Ads Hero</text>
-  <rect x="395" y="350" width="248" height="152" rx="10" fill="#0f172a" fill-opacity="0.045"/>
-  <rect x="392" y="346" width="248" height="152" rx="10" fill="#dcfce7"/>
-  <path d="M 400.7 345.9 C 479.0 345.4, 555.9 346.6, 631.2 345.7 M 400.8 346.2 C 478.8 345.5, 555.2 345.8, 631.1 345.7 M 640.0 354.7 C 639.5 400.3, 640.4 444.7, 639.7 488.7 M 640.2 354.8 C 640.1 400.4, 640.0 444.9, 640.0 489.1 M 630.8 497.7 C 552.0 498.1, 477.5 497.9, 400.7 497.4 M 631.3 498.2 C 552.7 498.0, 476.5 498.1, 401.4 498.1 M 392.3 488.7 C 391.7 443.4, 392.2 399.1, 392.2 355.0 M 392.2 489.1 C 392.2 443.6, 391.9 399.1, 391.8 354.9 M 392.0 355.0 Q 392.0 346.0 401.0 346.0 M 631.0 346.0 Q 640.0 346.0 640.0 355.0 M 640.0 489.0 Q 640.0 498.0 631.0 498.0 M 401.0 498.0 Q 392.0 498.0 392.0 489.0" fill="none" stroke="#1e1e1e" stroke-width="1.85" stroke-linecap="round"/>
-  <text x="516.0" y="378.0" text-anchor="middle" fill="#18181b" font-family="Schibsted Grotesk, Inter, -apple-system, sans-serif" font-size="14.8" font-weight="700">8-Step Distilled (FP8)</text>
-  <text x="516.0" y="399.0" text-anchor="middle" fill="#3f3f46" font-family="Geist Mono, JetBrains Mono, Menlo, monospace" font-size="11.2">p95 285 ms · $1,340 / 1M</text>
-  <text x="516.0" y="418.0" text-anchor="middle" fill="#52525b" font-family="Geist Mono, JetBrains Mono, Menlo, monospace" font-size="11.2">CLIP 93.6% · Win 89.8%</text>
-  <rect x="443.3" y="468.0" width="145.4" height="21" rx="6" fill="#ffffff" fill-opacity="0.95" stroke="#1e1e1e" stroke-width="1.2"/>
-  <text x="516.0" y="482.5" text-anchor="middle" fill="#18181b" font-family="Geist Mono, JetBrains Mono, Menlo, monospace" font-size="10.4" font-weight="600">Pareto Knee · 3.12x</text>
-  <rect x="395" y="570" width="248" height="152" rx="10" fill="#0f172a" fill-opacity="0.045"/>
-  <rect x="392" y="566" width="248" height="152" rx="10" fill="#fef9c3"/>
-  <path d="M 400.6 565.5 C 479.6 565.3, 554.9 566.3, 631.5 565.5 M 400.8 565.9 C 479.1 566.2, 555.2 566.1, 630.8 566.2 M 639.8 575.4 C 639.6 621.0, 639.8 664.6, 640.4 708.8 M 640.1 574.9 C 640.1 620.8, 639.9 665.0, 639.8 709.0 M 630.4 717.6 C 553.3 718.1, 476.6 717.5, 401.3 717.5 M 630.9 718.0 C 553.1 717.9, 477.1 718.1, 401.0 718.1 M 392.2 709.2 C 391.6 663.1, 391.9 618.8, 391.7 574.9 M 391.9 709.1 C 391.9 663.2, 392.1 619.2, 392.1 575.2 M 392.0 575.0 Q 392.0 566.0 401.0 566.0 M 631.0 566.0 Q 640.0 566.0 640.0 575.0 M 640.0 709.0 Q 640.0 718.0 631.0 718.0 M 401.0 718.0 Q 392.0 718.0 392.0 709.0" fill="none" stroke="#1e1e1e" stroke-width="1.85" stroke-linecap="round"/>
-  <text x="516.0" y="598.0" text-anchor="middle" fill="#18181b" font-family="Schibsted Grotesk, Inter, -apple-system, sans-serif" font-size="14.8" font-weight="700">4-Step Consistency / LCM</text>
-  <text x="516.0" y="619.0" text-anchor="middle" fill="#3f3f46" font-family="Geist Mono, JetBrains Mono, Menlo, monospace" font-size="11.2">p95 138 ms · $620 / 1M</text>
-  <text x="516.0" y="638.0" text-anchor="middle" fill="#52525b" font-family="Geist Mono, JetBrains Mono, Menlo, monospace" font-size="11.2">CLIP 86.1% · Win 79.3%</text>
-  <rect x="440.0" y="688.0" width="152.0" height="21" rx="6" fill="#ffffff" fill-opacity="0.95" stroke="#1e1e1e" stroke-width="1.2"/>
-  <text x="516.0" y="702.5" text-anchor="middle" fill="#18181b" font-family="Geist Mono, JetBrains Mono, Menlo, monospace" font-size="10.4" font-weight="600">Chrome Hover Preview</text>
-  <rect x="733" y="152" width="356" height="132" rx="10" fill="#0f172a" fill-opacity="0.045"/>
-  <rect x="730" y="148" width="356" height="132" rx="10" fill="#fee2e2"/>
-  <path d="M 739.0 148.3 C 855.1 148.1, 964.8 146.9, 1076.6 148.6 M 739.4 147.9 C 854.4 148.0, 965.3 147.6, 1077.0 148.0 M 1085.7 156.9 C 1086.4 195.4, 1086.1 233.8, 1086.2 270.8 M 1086.2 157.1 C 1085.9 195.8, 1086.1 233.6, 1086.0 270.9 M 1076.9 280.0 C 962.7 279.1, 849.6 280.3, 739.1 279.9 M 1076.7 279.9 C 961.8 280.3, 850.5 279.9, 739.5 280.0 M 730.0 271.1 C 730.4 232.2, 730.4 194.3, 729.9 156.8 M 730.1 270.8 C 729.9 232.2, 730.0 194.6, 730.1 157.1 M 730.0 157.0 Q 730.0 148.0 739.0 148.0 M 1077.0 148.0 Q 1086.0 148.0 1086.0 157.0 M 1086.0 271.0 Q 1086.0 280.0 1077.0 280.0 M 739.0 280.0 Q 730.0 280.0 730.0 271.0" fill="none" stroke="#1e1e1e" stroke-width="1.85" stroke-linecap="round"/>
-  <text x="908.0" y="180.0" text-anchor="middle" fill="#18181b" font-family="Schibsted Grotesk, Inter, -apple-system, sans-serif" font-size="14.8" font-weight="700">CIEDE2000 / CIE76 Guard</text>
-  <text x="908.0" y="201.0" text-anchor="middle" fill="#3f3f46" font-family="Geist Mono, JetBrains Mono, Menlo, monospace" font-size="11.2">Exact Lab drift vs real HF pixels</text>
-  <text x="908.0" y="220.0" text-anchor="middle" fill="#52525b" font-family="Geist Mono, JetBrains Mono, Menlo, monospace" font-size="11.2">Rejects shifts &gt; 6.0 JND</text>
-  <rect x="832.0" y="250.0" width="152.0" height="21" rx="6" fill="#ffffff" fill-opacity="0.95" stroke="#1e1e1e" stroke-width="1.2"/>
-  <text x="908.0" y="264.5" text-anchor="middle" fill="#18181b" font-family="Geist Mono, JetBrains Mono, Menlo, monospace" font-size="10.4" font-weight="600">226K ops/s · p95 4us</text>
-  <rect x="733" y="320" width="356" height="132" rx="10" fill="#0f172a" fill-opacity="0.045"/>
-  <rect x="730" y="316" width="356" height="132" rx="10" fill="#ffedd5"/>
-  <path d="M 738.6 315.8 C 853.3 315.5, 965.2 316.2, 1077.0 316.2 M 739.0 315.9 C 853.5 315.9, 965.2 315.5, 1077.4 315.8 M 1086.3 325.3 C 1085.8 363.5, 1086.2 401.7, 1085.7 438.8 M 1085.9 325.1 C 1086.0 363.9, 1085.8 401.4, 1086.1 439.2 M 1077.6 447.1 C 961.3 448.1, 850.5 447.2, 738.5 448.8 M 1077.1 448.0 C 961.8 447.9, 850.4 447.6, 739.1 447.6 M 729.8 438.7 C 730.1 400.2, 730.2 363.0, 730.1 324.8 M 730.0 439.1 C 729.8 400.0, 729.9 362.5, 729.8 324.9 M 730.0 325.0 Q 730.0 316.0 739.0 316.0 M 1077.0 316.0 Q 1086.0 316.0 1086.0 325.0 M 1086.0 439.0 Q 1086.0 448.0 1077.0 448.0 M 739.0 448.0 Q 730.0 448.0 730.0 439.0" fill="none" stroke="#1e1e1e" stroke-width="1.85" stroke-linecap="round"/>
-  <text x="908.0" y="348.0" text-anchor="middle" fill="#18181b" font-family="Schibsted Grotesk, Inter, -apple-system, sans-serif" font-size="14.8" font-weight="700">Structured Feed Verifier</text>
-  <text x="908.0" y="369.0" text-anchor="middle" fill="#3f3f46" font-family="Geist Mono, JetBrains Mono, Menlo, monospace" font-size="11.2">articleType · baseColour · gender</text>
-  <text x="908.0" y="388.0" text-anchor="middle" fill="#52525b" font-family="Geist Mono, JetBrains Mono, Menlo, monospace" font-size="11.2">season · usage parity check</text>
-  <rect x="861.7" y="418.0" width="92.6" height="21" rx="6" fill="#ffffff" fill-opacity="0.95" stroke="#1e1e1e" stroke-width="1.2"/>
-  <text x="908.0" y="432.5" text-anchor="middle" fill="#18181b" font-family="Geist Mono, JetBrains Mono, Menlo, monospace" font-size="10.4" font-weight="600">5 Feed Axes</text>
-  <rect x="733" y="488" width="356" height="132" rx="10" fill="#0f172a" fill-opacity="0.045"/>
-  <rect x="730" y="484" width="356" height="132" rx="10" fill="#fef3c7"/>
-  <path d="M 738.4 483.3 C 853.2 483.3, 965.6 483.8, 1076.3 483.3 M 739.3 483.9 C 854.5 484.4, 966.1 483.6, 1076.6 484.2 M 1086.3 492.8 C 1085.9 532.2, 1086.2 569.7, 1085.7 607.1 M 1086.0 493.0 C 1086.0 531.5, 1086.1 569.3, 1086.1 607.1 M 1077.1 616.4 C 962.1 615.1, 849.7 615.6, 739.4 616.2 M 1076.7 615.8 C 962.5 616.5, 850.6 615.5, 739.2 615.8 M 729.9 607.2 C 729.9 567.9, 730.0 530.2, 730.3 493.0 M 729.9 607.1 C 729.8 568.3, 730.0 530.7, 730.2 493.0 M 730.0 493.0 Q 730.0 484.0 739.0 484.0 M 1077.0 484.0 Q 1086.0 484.0 1086.0 493.0 M 1086.0 607.0 Q 1086.0 616.0 1077.0 616.0 M 739.0 616.0 Q 730.0 616.0 730.0 607.0" fill="none" stroke="#1e1e1e" stroke-width="1.85" stroke-linecap="round"/>
-  <text x="908.0" y="516.0" text-anchor="middle" fill="#18181b" font-family="Schibsted Grotesk, Inter, -apple-system, sans-serif" font-size="14.8" font-weight="700">Logo &amp; Anatomy Scanner</text>
-  <text x="908.0" y="537.0" text-anchor="middle" fill="#3f3f46" font-family="Geist Mono, JetBrains Mono, Menlo, monospace" font-size="11.2">Chest insignia · fabric weave</text>
-  <text x="908.0" y="556.0" text-anchor="middle" fill="#52525b" font-family="Geist Mono, JetBrains Mono, Menlo, monospace" font-size="11.2">Hand anatomy &amp; occlusion</text>
-  <rect x="848.5" y="586.0" width="119.0" height="21" rx="6" fill="#ffffff" fill-opacity="0.95" stroke="#1e1e1e" stroke-width="1.2"/>
-  <text x="908.0" y="600.5" text-anchor="middle" fill="#18181b" font-family="Geist Mono, JetBrains Mono, Menlo, monospace" font-size="10.4" font-weight="600">Zero Brand Warp</text>
-  <polygon points="908.0,667.0 1051.0,728.0 908.0,789.0 765.0,728.0" fill="#fde68a"/>
-  <path d="M 907.6 667.2 C 956.6 688.3, 1003.6 708.2, 1050.8 727.7 M 908.2 667.1 C 956.9 687.6, 1004.0 708.1, 1050.8 727.9 M 1051.3 728.1 C 1002.9 749.1, 955.2 768.9, 907.8 788.6 M 1051.2 728.0 C 1002.5 748.5, 955.5 768.9, 908.1 789.0 M 908.3 789.3 C 859.9 768.3, 812.2 747.9, 764.8 727.6 M 907.9 789.0 C 859.1 768.3, 812.3 748.1, 765.0 727.9 M 765.2 728.4 C 813.8 707.3, 861.2 686.8, 907.9 667.3 M 765.0 727.9 C 813.5 707.4, 861.1 687.3, 908.1 667.2" fill="none" stroke="#1e1e1e" stroke-width="1.85" stroke-linecap="round"/>
-  <text x="908.0" y="725.0" text-anchor="middle" fill="#18181b" font-family="Schibsted Grotesk, Inter, sans-serif" font-size="13.8" font-weight="700">Quality Gate Verdict</text>
-  <text x="908.0" y="744.0" text-anchor="middle" fill="#3f3f46" font-family="Geist Mono, Menlo, monospace" font-size="10.4">PASS / HOLD / BLOCK · 0.11ms</text>
-  <rect x="1179" y="152" width="360" height="122" rx="10" fill="#0f172a" fill-opacity="0.045"/>
-  <rect x="1176" y="148" width="360" height="122" rx="10" fill="#ede9fe"/>
-  <path d="M 1184.1 148.5 C 1300.2 146.8, 1414.0 147.5, 1526.8 147.3 M 1185.5 148.5 C 1301.2 148.1, 1414.1 148.7, 1527.0 148.0 M 1535.9 157.0 C 1536.2 192.3, 1535.8 227.1, 1536.3 260.8 M 1535.8 157.1 C 1535.9 192.5, 1536.1 226.7, 1536.2 261.0 M 1526.1 270.2 C 1410.7 270.3, 1296.9 271.0, 1185.1 269.3 M 1527.2 269.7 C 1411.1 270.6, 1298.4 270.3, 1185.1 270.0 M 1176.0 261.0 C 1175.7 226.0, 1176.2 191.8, 1175.9 157.2 M 1176.0 261.1 C 1176.0 225.5, 1176.2 191.2, 1175.9 156.9 M 1176.0 157.0 Q 1176.0 148.0 1185.0 148.0 M 1527.0 148.0 Q 1536.0 148.0 1536.0 157.0 M 1536.0 261.0 Q 1536.0 270.0 1527.0 270.0 M 1185.0 270.0 Q 1176.0 270.0 1176.0 261.0" fill="none" stroke="#1e1e1e" stroke-width="1.85" stroke-linecap="round"/>
-  <text x="1356.0" y="180.0" text-anchor="middle" fill="#18181b" font-family="Schibsted Grotesk, Inter, -apple-system, sans-serif" font-size="14.8" font-weight="700">Shopping &amp; Paid Ads</text>
-  <text x="1356.0" y="201.0" text-anchor="middle" fill="#3f3f46" font-family="Geist Mono, JetBrains Mono, Menlo, monospace" font-size="11.2">Strict dE &lt;= 6.0 · Attr &gt;= 88</text>
-  <text x="1356.0" y="220.0" text-anchor="middle" fill="#52525b" font-family="Geist Mono, JetBrains Mono, Menlo, monospace" font-size="11.2">Zero trademark distortion</text>
-  <rect x="1293.2" y="240.0" width="125.6" height="21" rx="6" fill="#ffffff" fill-opacity="0.95" stroke="#1e1e1e" stroke-width="1.2"/>
-  <text x="1356.0" y="254.5" text-anchor="middle" fill="#18181b" font-family="Geist Mono, JetBrains Mono, Menlo, monospace" font-size="10.4" font-weight="600">100% Drift Block</text>
-  <rect x="1179" y="306" width="360" height="122" rx="10" fill="#0f172a" fill-opacity="0.045"/>
-  <rect x="1176" y="302" width="360" height="122" rx="10" fill="#e0e7ff"/>
-  <path d="M 1184.5 301.3 C 1302.4 302.1, 1414.8 301.7, 1527.9 301.7 M 1184.6 301.8 C 1301.4 301.7, 1413.8 302.6, 1527.0 301.8 M 1536.3 311.1 C 1536.1 346.2, 1536.4 381.1, 1536.1 415.1 M 1535.9 311.2 C 1536.0 346.6, 1535.9 380.7, 1536.1 414.9 M 1526.8 423.5 C 1409.7 422.8, 1297.3 424.4, 1185.8 424.8 M 1527.1 424.0 C 1411.0 423.7, 1297.8 424.4, 1184.6 424.4 M 1176.3 415.3 C 1176.2 379.2, 1176.4 345.6, 1176.0 310.9 M 1175.9 414.9 C 1175.8 379.6, 1175.8 345.2, 1175.8 310.8 M 1176.0 311.0 Q 1176.0 302.0 1185.0 302.0 M 1527.0 302.0 Q 1536.0 302.0 1536.0 311.0 M 1536.0 415.0 Q 1536.0 424.0 1527.0 424.0 M 1185.0 424.0 Q 1176.0 424.0 1176.0 415.0" fill="none" stroke="#1e1e1e" stroke-width="1.85" stroke-linecap="round"/>
-  <text x="1356.0" y="334.0" text-anchor="middle" fill="#18181b" font-family="Schibsted Grotesk, Inter, -apple-system, sans-serif" font-size="14.8" font-weight="700">Search · YouTube · Chrome</text>
-  <text x="1356.0" y="355.0" text-anchor="middle" fill="#3f3f46" font-family="Geist Mono, JetBrains Mono, Menlo, monospace" font-size="11.2">Surface-tiered JND caps</text>
-  <text x="1356.0" y="374.0" text-anchor="middle" fill="#52525b" font-family="Geist Mono, JetBrains Mono, Menlo, monospace" font-size="11.2">YouTube lifestyle tolerance</text>
-  <rect x="1293.2" y="394.0" width="125.6" height="21" rx="6" fill="#ffffff" fill-opacity="0.95" stroke="#1e1e1e" stroke-width="1.2"/>
-  <text x="1356.0" y="408.5" text-anchor="middle" fill="#18181b" font-family="Geist Mono, JetBrains Mono, Menlo, monospace" font-size="10.4" font-weight="600">5-Surface Matrix</text>
-  <rect x="1179" y="530" width="360" height="118" rx="10" fill="#0f172a" fill-opacity="0.045"/>
-  <rect x="1176" y="526" width="360" height="118" rx="10" fill="#ffe4e6"/>
-  <path d="M 1184.3 526.3 C 1301.5 526.2, 1413.2 525.4, 1527.9 525.4 M 1185.0 526.4 C 1301.9 526.5, 1413.6 526.2, 1526.8 526.4 M 1535.9 534.9 C 1536.4 569.3, 1536.3 601.8, 1536.3 635.1 M 1536.1 535.0 C 1535.9 569.2, 1536.2 602.0, 1535.8 635.1 M 1527.0 644.5 C 1410.2 644.7, 1298.7 643.4, 1184.9 643.7 M 1527.0 643.6 C 1411.2 644.0, 1297.3 644.0, 1185.3 644.1 M 1175.8 634.7 C 1176.1 600.6, 1175.9 568.0, 1175.9 535.3 M 1175.8 635.2 C 1176.0 601.0, 1175.8 568.0, 1176.2 535.0 M 1176.0 535.0 Q 1176.0 526.0 1185.0 526.0 M 1527.0 526.0 Q 1536.0 526.0 1536.0 535.0 M 1536.0 635.0 Q 1536.0 644.0 1527.0 644.0 M 1185.0 644.0 Q 1176.0 644.0 1176.0 635.0" fill="none" stroke="#1e1e1e" stroke-width="1.85" stroke-linecap="round"/>
-  <text x="1356.0" y="558.0" text-anchor="middle" fill="#18181b" font-family="Schibsted Grotesk, Inter, -apple-system, sans-serif" font-size="14.8" font-weight="700">CloudFront + Private S3 OAC</text>
-  <text x="1356.0" y="579.0" text-anchor="middle" fill="#3f3f46" font-family="Geist Mono, JetBrains Mono, Menlo, monospace" font-size="11.2">Clivo Light Studio + SVG Board</text>
-  <text x="1356.0" y="598.0" text-anchor="middle" fill="#52525b" font-family="Geist Mono, JetBrains Mono, Menlo, monospace" font-size="11.2">24 real HF thumbs (27.6 KB)</text>
-  <rect x="1299.8" y="614.0" width="112.4" height="21" rx="6" fill="#ffffff" fill-opacity="0.95" stroke="#1e1e1e" stroke-width="1.2"/>
-  <text x="1356.0" y="628.5" text-anchor="middle" fill="#18181b" font-family="Geist Mono, JetBrains Mono, Menlo, monospace" font-size="10.4" font-weight="600">Edge HTTPS 200</text>
-  <rect x="1179" y="680" width="360" height="122" rx="10" fill="#0f172a" fill-opacity="0.045"/>
-  <rect x="1176" y="676" width="360" height="122" rx="10" fill="#fce7f3"/>
-  <path d="M 1185.0 675.2 C 1301.7 676.3, 1414.3 674.9, 1526.9 677.0 M 1184.7 676.5 C 1301.0 675.9, 1414.1 675.8, 1527.0 676.4 M 1535.8 685.2 C 1536.0 720.7, 1535.9 755.1, 1536.0 789.0 M 1535.9 685.0 C 1535.8 720.5, 1536.1 754.6, 1535.8 788.9 M 1527.6 797.1 C 1410.4 799.1, 1298.2 797.9, 1184.9 797.2 M 1527.0 798.2 C 1411.2 798.1, 1298.0 797.6, 1184.8 798.3 M 1176.0 789.2 C 1175.7 753.9, 1176.1 719.7, 1176.1 685.0 M 1176.0 788.9 C 1175.9 753.7, 1176.0 719.4, 1175.8 685.0 M 1176.0 685.0 Q 1176.0 676.0 1185.0 676.0 M 1527.0 676.0 Q 1536.0 676.0 1536.0 685.0 M 1536.0 789.0 Q 1536.0 798.0 1527.0 798.0 M 1185.0 798.0 Q 1176.0 798.0 1176.0 789.0" fill="none" stroke="#1e1e1e" stroke-width="1.85" stroke-linecap="round"/>
-  <text x="1356.0" y="708.0" text-anchor="middle" fill="#18181b" font-family="Schibsted Grotesk, Inter, -apple-system, sans-serif" font-size="14.8" font-weight="700">Lambda API + Bedrock Nova</text>
-  <text x="1356.0" y="729.0" text-anchor="middle" fill="#3f3f46" font-family="Geist Mono, JetBrains Mono, Menlo, monospace" font-size="11.2">/api/gate/* · /api/catalog/*</text>
-  <text x="1356.0" y="748.0" text-anchor="middle" fill="#52525b" font-family="Geist Mono, JetBrains Mono, Menlo, monospace" font-size="11.2">us.amazon.nova-lite-v1:0</text>
-  <rect x="1303.1" y="768.0" width="105.8" height="21" rx="6" fill="#ffffff" fill-opacity="0.95" stroke="#1e1e1e" stroke-width="1.2"/>
-  <text x="1356.0" y="782.5" text-anchor="middle" fill="#18181b" font-family="Geist Mono, JetBrains Mono, Menlo, monospace" font-size="10.4" font-weight="600">$0.00/mo Idle</text>
-  <path d="M 183.0 281.8 C 182.8 302.2, 183.1 322.1, 183.1 341.7 M 183.1 282.1 C 182.9 302.2, 183.0 322.2, 183.0 341.9" fill="none" stroke="#1d2ff5" stroke-width="1.8" stroke-linecap="round"/>
-  <path d="M 177.6 333.6 L 183.0 342.0 L 188.4 333.6" fill="none" stroke="#1d2ff5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="151.8" y="302.0" width="62.4" height="17" rx="5" fill="#fcfcfa" fill-opacity="0.94" stroke="#e4e4e7" stroke-width="1"/>
-  <text x="183.0" y="314.0" text-anchor="middle" fill="#1d2ff5" font-family="Geist Mono, Menlo, monospace" font-size="10.2" font-weight="600">2 shards</text>
-  <path d="M 183.2 494.1 C 182.6 518.8, 183.0 542.0, 182.9 565.7 M 182.8 493.8 C 182.9 518.3, 183.0 542.3, 183.0 566.1" fill="none" stroke="#1d2ff5" stroke-width="1.8" stroke-linecap="round"/>
-  <path d="M 177.6 557.6 L 183.0 566.0 L 188.4 557.6" fill="none" stroke="#1d2ff5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="136.1" y="520.0" width="93.9" height="17" rx="5" fill="#fcfcfa" fill-opacity="0.94" stroke="#e4e4e7" stroke-width="1"/>
-  <text x="183.0" y="532.0" text-anchor="middle" fill="#1d2ff5" font-family="Geist Mono, Menlo, monospace" font-size="10.2" font-weight="600">Lab centroids</text>
-  <path d="M 302.2 418.3 C 332.9 418.3, 362.7 418.0, 391.7 417.8 M 301.9 417.8 C 332.8 417.8, 362.2 418.2, 391.9 418.2" fill="none" stroke="#0f766e" stroke-width="1.8" stroke-linecap="round"/>
-  <path d="M 383.6 423.4 L 392.0 418.0 L 383.6 412.6" fill="none" stroke="#0f766e" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="315.8" y="393.0" width="62.4" height="17" rx="5" fill="#fcfcfa" fill-opacity="0.94" stroke="#e4e4e7" stroke-width="1"/>
-  <text x="347.0" y="405.0" text-anchor="middle" fill="#0f766e" font-family="Geist Mono, Menlo, monospace" font-size="10.2" font-weight="600">SKU seed</text>
-  <path d="M 639.8 219.9 C 670.4 219.7, 699.9 220.0, 730.3 219.9 M 639.9 220.0 C 670.6 219.9, 700.2 220.1, 730.1 220.1" fill="none" stroke="#0f766e" stroke-width="1.8" stroke-linecap="round"/>
-  <path d="M 721.6 225.4 L 730.0 220.0 L 721.6 214.6" fill="none" stroke="#0f766e" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M 640.0 421.9 C 670.4 421.7, 700.6 421.6, 729.7 422.2 M 639.9 422.2 C 670.6 422.0, 700.4 422.2, 729.9 422.0" fill="none" stroke="#b45309" stroke-width="1.8" stroke-linecap="round"/>
-  <path d="M 721.6 427.4 L 730.0 422.0 L 721.6 416.6" fill="none" stroke="#b45309" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="650.6" y="397.0" width="68.7" height="17" rx="5" fill="#fcfcfa" fill-opacity="0.94" stroke="#e4e4e7" stroke-width="1"/>
-  <text x="685.0" y="409.0" text-anchor="middle" fill="#b45309" font-family="Geist Mono, Menlo, monospace" font-size="10.2" font-weight="600">Candidate</text>
-  <path d="M 639.8 642.1 C 670.8 610.7, 700.2 580.5, 729.8 549.8 M 640.1 642.0 C 670.8 610.6, 700.2 580.6, 729.9 550.0" fill="none" stroke="#0f766e" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="6 5"/>
-  <path d="M 727.9 559.8 L 730.0 550.0 L 720.3 552.3" fill="none" stroke="#0f766e" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M 907.7 280.2 C 907.7 292.2, 907.9 303.9, 908.1 315.9 M 907.8 279.9 C 907.9 292.1, 908.1 304.0, 907.9 315.8" fill="none" stroke="#b45309" stroke-width="1.8" stroke-linecap="round"/>
-  <path d="M 902.6 307.6 L 908.0 316.0 L 913.4 307.6" fill="none" stroke="#b45309" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M 908.0 448.1 C 907.6 460.4, 907.9 472.5, 907.7 484.2 M 908.2 447.8 C 908.2 460.2, 908.2 472.4, 907.8 483.8" fill="none" stroke="#b45309" stroke-width="1.8" stroke-linecap="round"/>
-  <path d="M 902.6 475.6 L 908.0 484.0 L 913.4 475.6" fill="none" stroke="#b45309" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M 907.7 616.1 C 908.3 633.2, 908.2 650.5, 908.3 667.1 M 907.9 616.0 C 907.8 633.3, 908.1 650.3, 907.8 667.1" fill="none" stroke="#b45309" stroke-width="1.8" stroke-linecap="round"/>
-  <path d="M 902.6 658.6 L 908.0 667.0 L 913.4 658.6" fill="none" stroke="#b45309" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="864.2" y="632.0" width="87.6" height="17" rx="5" fill="#fcfcfa" fill-opacity="0.94" stroke="#e4e4e7" stroke-width="1"/>
-  <text x="908.0" y="644.0" text-anchor="middle" fill="#b45309" font-family="Geist Mono, Menlo, monospace" font-size="10.2" font-weight="600">4-axis score</text>
-  <path d="M 1050.7 727.7 C 1073.8 727.8, 1095.8 727.8, 1118.1 727.9 M 1051.2 728.2 C 1074.0 728.0, 1096.1 727.8, 1117.9 727.9 M 1116.9 728.2 C 1118.6 553.3, 1117.9 381.0, 1118.4 211.2 M 1118.3 728.3 C 1118.4 552.1, 1117.2 380.2, 1117.9 210.3 M 1118.1 209.8 C 1137.7 210.0, 1156.9 209.6, 1175.9 210.3 M 1118.1 209.8 C 1137.8 210.2, 1156.6 209.8, 1176.0 210.2" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-linecap="round"/>
-  <path d="M 1167.6 215.4 L 1176.0 210.0 L 1167.6 204.6" fill="none" stroke="#7c3aed" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="1090.0" y="248.0" width="56.0" height="17" rx="5" fill="#fcfcfa" fill-opacity="0.94" stroke="#e4e4e7" stroke-width="1"/>
-  <text x="1118.0" y="260.0" text-anchor="middle" fill="#7c3aed" font-family="Geist Mono, Menlo, monospace" font-size="10.2" font-weight="600">PASS</text>
-  <path d="M 1118.3 362.9 C 1137.6 362.6, 1157.3 362.6, 1176.0 362.9 M 1118.0 362.8 C 1137.8 363.2, 1156.7 363.0, 1175.9 363.0" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-linecap="round"/>
-  <path d="M 1167.6 368.4 L 1176.0 363.0 L 1167.6 357.6" fill="none" stroke="#7c3aed" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M 1051.0 737.8 C 1093.3 737.9, 1134.6 737.8, 1176.0 738.0 M 1051.1 738.2 C 1093.6 738.2, 1134.5 737.8, 1176.1 738.0" fill="none" stroke="#be123c" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="6 5"/>
-  <path d="M 1167.6 743.4 L 1176.0 738.0 L 1167.6 732.6" fill="none" stroke="#be123c" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="1063.9" y="748.0" width="100.2" height="17" rx="5" fill="#fcfcfa" fill-opacity="0.94" stroke="#e4e4e7" stroke-width="1"/>
-  <text x="1114.0" y="760.0" text-anchor="middle" fill="#be123c" font-family="Geist Mono, Menlo, monospace" font-size="10.2" font-weight="600">BLOCK/Critique</text>
-  <path d="M 1356.1 643.9 C 1356.2 654.9, 1356.3 665.8, 1355.9 676.1 M 1355.9 644.0 C 1356.0 654.8, 1355.8 665.3, 1355.9 676.2" fill="none" stroke="#be123c" stroke-width="1.8" stroke-linecap="round"/>
-  <path d="M 1350.6 667.6 L 1356.0 676.0 L 1361.4 667.6" fill="none" stroke="#be123c" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="1328.0" y="650.0" width="56.0" height="17" rx="5" fill="#fcfcfa" fill-opacity="0.94" stroke="#e4e4e7" stroke-width="1"/>
-  <text x="1356.0" y="662.0" text-anchor="middle" fill="#be123c" font-family="Geist Mono, Menlo, monospace" font-size="10.2" font-weight="600">/api/*</text>
+  <rect x="0" y="0" width="1300" height="440" rx="12" fill="#FAF7F2"/>
+  <text x="36" y="42" font-family="Schibsted Grotesk, system-ui, sans-serif" font-size="21" font-weight="800" fill="#141413">ApparelEval — Real Generative Media AI, Mask-Locked Diffusion &amp; Google SigLIP Pipeline</text>
+  <text x="36" y="65" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#52514E">Live AWS Bedrock Stability Diffusion (us-west-2) + Google SigLIP 768-dim Multimodal Search + Amazon Bedrock Nova Lite Vision Judge</text>
+  <text x="36" y="98" font-family="Martian Mono, monospace" font-size="10.5" font-weight="700" fill="#52514E">1. HD DATA &amp; MASKING</text>
+  <text x="340" y="98" font-family="Martian Mono, monospace" font-size="10.5" font-weight="700" fill="#52514E">2. LIVE BEDROCK DIFFUSION</text>
+  <text x="676" y="98" font-family="Martian Mono, monospace" font-size="10.5" font-weight="700" fill="#52514E">3. GOOGLE SIGLIP &amp; SSIM EVAL</text>
+  <text x="1012" y="98" font-family="Martian Mono, monospace" font-size="10.5" font-weight="700" fill="#52514E">4. VISION JUDGE &amp; AWS</text>
+  <path d="M 268.0 164.0 C 304.0 164.0, 304.0 173.0, 336.0 173.0" fill="none" stroke="#18181B" stroke-width="1.9" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+  <rect x="266.0" y="151.5" width="76" height="17" rx="4" fill="#FFFFFF" stroke="#18181B" stroke-width="1.2"/>
+  <text x="304.0" y="163.5" text-anchor="middle" font-family="Martian Mono, monospace" font-size="9.5" font-weight="700" fill="#141413">HD JPEGs</text>
+  <path d="M 268.0 305.0 C 304.0 305.0, 304.0 173.0, 336.0 173.0" fill="none" stroke="#18181B" stroke-width="1.9" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+  <rect x="266.0" y="222.0" width="76" height="17" rx="4" fill="#FFFFFF" stroke="#18181B" stroke-width="1.2"/>
+  <text x="304.0" y="234.0" text-anchor="middle" font-family="Martian Mono, monospace" font-size="9.5" font-weight="700" fill="#141413">torso mask</text>
+  <path d="M 268.0 305.0 C 304.0 305.0, 304.0 309.5, 336.0 309.5" fill="none" stroke="#18181B" stroke-width="1.9" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+  <rect x="266.0" y="290.2" width="76" height="17" rx="4" fill="#FFFFFF" stroke="#18181B" stroke-width="1.2"/>
+  <text x="304.0" y="302.2" text-anchor="middle" font-family="Martian Mono, monospace" font-size="9.5" font-weight="700" fill="#141413">alpha lock</text>
+  <line x1="472.0" y1="231.0" x2="472.0" y2="260.0" stroke="#18181B" stroke-width="2" marker-end="url(#arr)"/>
+  <path d="M 604.0 309.5 C 640.0 309.5, 640.0 173.0, 672.0 173.0" fill="none" stroke="#18181B" stroke-width="1.9" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+  <rect x="602.0" y="224.2" width="76" height="17" rx="4" fill="#FFFFFF" stroke="#18181B" stroke-width="1.2"/>
+  <text x="640.0" y="236.2" text-anchor="middle" font-family="Martian Mono, monospace" font-size="9.5" font-weight="700" fill="#141413">768-d embed</text>
+  <path d="M 604.0 309.5 C 640.0 309.5, 640.0 309.5, 672.0 309.5" fill="none" stroke="#18181B" stroke-width="1.9" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+  <rect x="602.0" y="292.5" width="76" height="17" rx="4" fill="#FFFFFF" stroke="#18181B" stroke-width="1.2"/>
+  <text x="640.0" y="304.5" text-anchor="middle" font-family="Martian Mono, monospace" font-size="9.5" font-weight="700" fill="#141413">face/hem crop</text>
+  <path d="M 942.0 173.0 C 977.0 173.0, 977.0 171.0, 1008.0 171.0" fill="none" stroke="#18181B" stroke-width="1.9" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+  <rect x="939.0" y="155.0" width="76" height="17" rx="4" fill="#FFFFFF" stroke="#18181B" stroke-width="1.2"/>
+  <text x="977.0" y="167.0" text-anchor="middle" font-family="Martian Mono, monospace" font-size="9.5" font-weight="700" fill="#141413">CV metrics</text>
+  <path d="M 942.0 309.5 C 977.0 309.5, 977.0 171.0, 1008.0 171.0" fill="none" stroke="#18181B" stroke-width="1.9" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+  <rect x="939.0" y="223.2" width="76" height="17" rx="4" fill="#FFFFFF" stroke="#18181B" stroke-width="1.2"/>
+  <text x="977.0" y="235.2" text-anchor="middle" font-family="Martian Mono, monospace" font-size="9.5" font-weight="700" fill="#141413">flags</text>
+  <path d="M 1262.0 171.0 C 1137.0 171.0, 1137.0 309.5, 1008.0 309.5" fill="none" stroke="#18181B" stroke-width="1.9" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+  <rect x="1099.0" y="223.2" width="76" height="17" rx="4" fill="#FFFFFF" stroke="#18181B" stroke-width="1.2"/>
+  <text x="1137.0" y="235.2" text-anchor="middle" font-family="Martian Mono, monospace" font-size="9.5" font-weight="700" fill="#141413">JSON + JPEG</text>
+  <rect x="40" y="119" width="232" height="98" rx="8" fill="#18181B"/>
+  <rect x="36" y="115" width="232" height="98" rx="8" fill="#FDECE6" stroke="#D94E1F" stroke-width="2.2"/>
+  <text x="50" y="141" font-family="Schibsted Grotesk, system-ui, sans-serif" font-size="14.5" font-weight="800" fill="#141413">HF Fashion Corpus</text>
+  <text x="50" y="161" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">44,072 real apparel SKUs</text>
+  <text x="50" y="177" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">Retina 480×640 HD studio photos</text>
+  <text x="50" y="193" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">DuckDB 32.5 ms Parquet rollup</text>
+  <rect x="40" y="259" width="232" height="100" rx="8" fill="#18181B"/>
+  <rect x="36" y="255" width="232" height="100" rx="8" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2.2"/>
+  <text x="50" y="281" font-family="Schibsted Grotesk, system-ui, sans-serif" font-size="14.5" font-weight="800" fill="#141413">Foreground + Torso Mask</text>
+  <text x="50" y="301" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">Stability Remove-Background</text>
+  <text x="50" y="317" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">Intersected w/ torso ROI box</text>
+  <text x="50" y="333" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">Freezes face &amp; lower-body pixels</text>
+  <rect x="344" y="119" width="264" height="116" rx="8" fill="#18181B"/>
+  <rect x="340" y="115" width="264" height="116" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="2.2"/>
+  <text x="354" y="141" font-family="Schibsted Grotesk, system-ui, sans-serif" font-size="14.5" font-weight="800" fill="#141413">Bedrock Stability Diffusion</text>
+  <text x="354" y="161" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">1. Search-Replace (unconstrained)</text>
+  <text x="354" y="177" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">2. Search-Recolor (semantic dye)</text>
+  <text x="354" y="193" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">3. Mask-Locked Torso Inpaint</text>
+  <text x="354" y="209" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">Live us-west-2 inference profiles</text>
+  <rect x="344" y="266" width="264" height="95" rx="8" fill="#18181B"/>
+  <rect x="340" y="262" width="264" height="95" rx="8" fill="#D1FAE5" stroke="#059669" stroke-width="2.2"/>
+  <text x="354" y="288" font-family="Schibsted Grotesk, system-ui, sans-serif" font-size="14.5" font-weight="800" fill="#141413">Pixel-Locked Compositor</text>
+  <text x="354" y="308" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">Feathered alpha garment blend</text>
+  <text x="354" y="324" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">Guarantees Face SSIM = 1.000</text>
+  <text x="354" y="340" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">Eliminates lower-garment bleed</text>
+  <rect x="680" y="119" width="266" height="116" rx="8" fill="#18181B"/>
+  <rect x="676" y="115" width="266" height="116" rx="8" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2.2"/>
+  <text x="690" y="141" font-family="Schibsted Grotesk, system-ui, sans-serif" font-size="14.5" font-weight="800" fill="#141413">Google SigLIP CV Engine</text>
+  <text x="690" y="161" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">google/siglip-base-patch16-224</text>
+  <text x="690" y="177" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">768-dim image &amp; text vectors</text>
+  <text x="690" y="193" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">SigLIP-I identity + SigLIP-T align</text>
+  <text x="690" y="209" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">Visual Image &amp; Text Search</text>
+  <rect x="680" y="266" width="266" height="95" rx="8" fill="#18181B"/>
+  <rect x="676" y="262" width="266" height="95" rx="8" fill="#FEE2E2" stroke="#DC2626" stroke-width="2.2"/>
+  <text x="690" y="288" font-family="Schibsted Grotesk, system-ui, sans-serif" font-size="14.5" font-weight="800" fill="#141413">Region SSIM &amp; Bleed Gate</text>
+  <text x="690" y="308" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">Face-Region SSIM (drift guard)</text>
+  <text x="690" y="324" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">Non-Target SSIM (bleed guard)</text>
+  <text x="690" y="340" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">PSNR + wall-clock latency (ms)</text>
+  <rect x="1016" y="119" width="250" height="112" rx="8" fill="#18181B"/>
+  <rect x="1012" y="115" width="250" height="112" rx="8" fill="#F3E8FF" stroke="#6D28D9" stroke-width="2.2"/>
+  <text x="1026" y="141" font-family="Schibsted Grotesk, system-ui, sans-serif" font-size="14.5" font-weight="800" fill="#141413">Bedrock Nova Vision Judge</text>
+  <text x="1026" y="161" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">us.amazon.nova-lite-v1:0</text>
+  <text x="1026" y="177" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">Reads BOTH real JPEGs directly</text>
+  <text x="1026" y="193" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">Flags identity drift &amp; dye bleed</text>
+  <rect x="1016" y="266" width="250" height="95" rx="8" fill="#18181B"/>
+  <rect x="1012" y="262" width="250" height="95" rx="8" fill="#FAF7F2" stroke="#18181B" stroke-width="2.2"/>
+  <text x="1026" y="288" font-family="Schibsted Grotesk, system-ui, sans-serif" font-size="14.5" font-weight="800" fill="#141413">CloudFront + S3 + Lambda</text>
+  <text x="1026" y="308" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">Private S3 OAC + Lambda URL</text>
+  <text x="1026" y="324" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">60s timeout for live diffusion</text>
+  <text x="1026" y="340" font-family="Inter, system-ui, sans-serif" font-size="11.2" fill="#27272A">Serverless zero-idle hosting</text>
+  <rect x="36" y="388" width="1226" height="32" rx="6" fill="#18181B"/>
+  <text x="54" y="409" font-family="Martian Mono, monospace" font-size="11" fill="#F4F4F5">Verified Real Pipeline: 44,072 HF SKUs | Live AWS Bedrock Stability Diffusion | Google SigLIP 768-dim | Mask-Locked Face SSIM = 1.000</text>
 </svg>

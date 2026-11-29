@@ -29,11 +29,15 @@ if ! aws s3api head-bucket --bucket "$BUCKET_NAME" 2>/dev/null; then
     --public-access-block-configuration BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true
 fi
 
-echo "[2/5] Packaging AWS Lambda bundle (appareleval + 44K HF rollups + benchmarks)"
+echo "[2/5] Packaging AWS Lambda bundle (appareleval + 44K HF rollups + real SigLIP/GenMedia evals + image assets)"
 BUILD_DIR="$ROOT_DIR/.aws-build"
 rm -rf "$BUILD_DIR" "$ROOT_DIR/lambda_bundle.zip"
 mkdir -p "$BUILD_DIR"
 cp -R "$ROOT_DIR/appareleval" "$BUILD_DIR/appareleval"
+mkdir -p "$BUILD_DIR/appareleval/assets/thumbs" "$BUILD_DIR/appareleval/assets/generated"
+cp -R "$ROOT_DIR/web/thumbs/"* "$BUILD_DIR/appareleval/assets/thumbs/" 2>/dev/null || true
+cp -R "$ROOT_DIR/web/generated/"*.jpg "$BUILD_DIR/appareleval/assets/generated/" 2>/dev/null || true
+cp -R "$ROOT_DIR/web/generated/"*_mask.png "$BUILD_DIR/appareleval/assets/generated/" 2>/dev/null || true
 find "$BUILD_DIR" -name "__pycache__" -exec rm -rf {} + 2>/dev/null || true
 (cd "$BUILD_DIR" && zip -qr "$ROOT_DIR/lambda_bundle.zip" appareleval)
 ls -lh "$ROOT_DIR/lambda_bundle.zip"
@@ -44,13 +48,18 @@ if aws lambda get-function --function-name "$FN_NAME" >/dev/null 2>&1; then
     --function-name "$FN_NAME" \
     --zip-file "fileb://$ROOT_DIR/lambda_bundle.zip" >/dev/null
   aws lambda wait function-updated --function-name "$FN_NAME"
+  aws lambda update-function-configuration \
+    --function-name "$FN_NAME" \
+    --timeout 60 \
+    --memory-size 512 >/dev/null
+  aws lambda wait function-updated --function-name "$FN_NAME"
 else
   aws lambda create-function \
     --function-name "$FN_NAME" \
     --runtime python3.12 \
     --role "$ROLE_ARN" \
     --handler appareleval.server.lambda_handler \
-    --timeout 30 \
+    --timeout 60 \
     --memory-size 512 \
     --zip-file "fileb://$ROOT_DIR/lambda_bundle.zip" >/dev/null
   aws lambda wait function-active-v2 --function-name "$FN_NAME"

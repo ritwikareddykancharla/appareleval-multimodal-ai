@@ -3,682 +3,625 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ApparelEval — Virtual Try-On Quality Gate &amp; Serving Workbench</title>
+  <title>ApparelEval — Generative Media AI &amp; Apparel ML Workbench</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Martian+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-0: #fafafa;
-      --bg-1: #f4f4f5;
-      --bg-2: #ffffff;
-      --bg-3: #f4f4f5;
-      --bg-hover: rgba(9, 9, 11, 0.04);
-      --border: #e4e4e7;
-      --border-strong: #d4d4d8;
-      --ink-1: #09090b;
-      --ink-2: #52525b;
-      --ink-3: #71717a;
-      --accent: #18181b;
-      --accent-ink: #ffffff;
-      --indigo: #4f46e5;
-      --indigo-soft: rgba(79, 70, 229, 0.09);
-      --emerald: #059669;
-      --emerald-soft: rgba(5, 150, 105, 0.1);
-      --amber: #d97706;
-      --amber-soft: rgba(217, 119, 6, 0.11);
-      --rose: #dc2626;
-      --rose-soft: rgba(220, 38, 38, 0.1);
-      --shadow: 0 1px 2px rgba(9, 9, 11, 0.04), 0 6px 16px -8px rgba(9, 9, 11, 0.06);
+      --bg-paper: #FAF7F2;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F2ECE1;
+      --bg-code: #18181B;
+      --text-code: #F4F4F5;
+      --ink: #141413;
+      --ink-muted: #52514E;
+      --border: #18181B;
+      --shadow: 4px 4px 0px #18181B;
+      --shadow-sm: 2px 2px 0px #18181B;
+      --accent: #D94E1F;
+      --accent-soft: #FDECE6;
+      --blue: #1D4ED8;
+      --blue-soft: #DBEAFE;
+      --pass: #059669;
+      --pass-soft: #D1FAE5;
+      --fail: #DC2626;
+      --fail-soft: #FEE2E2;
+      --warn: #D97706;
+      --warn-soft: #FEF3C7;
+      --dot-color: rgba(24, 24, 27, 0.13);
+      --topbar-h: 58px;
     }
 
-    html[data-theme="dark"] {
-      --bg-0: #09090b;
-      --bg-1: #0f0f12;
-      --bg-2: #141418;
-      --bg-3: #1c1c22;
-      --bg-hover: rgba(255, 255, 255, 0.05);
-      --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.15);
-      --ink-1: #fafafa;
-      --ink-2: #a1a1aa;
-      --ink-3: #71717a;
-      --accent: #fafafa;
-      --accent-ink: #09090b;
-      --indigo: #818cf8;
-      --indigo-soft: rgba(129, 140, 248, 0.14);
-      --emerald: #10b981;
-      --emerald-soft: rgba(16, 185, 129, 0.14);
-      --amber: #f59e0b;
-      --amber-soft: rgba(245, 158, 11, 0.14);
-      --rose: #ef4444;
-      --rose-soft: rgba(239, 68, 68, 0.14);
-      --shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+    [data-theme="dark"] {
+      --bg-paper: #111315;
+      --bg-card: #1A1D21;
+      --bg-subtle: #24282E;
+      --bg-code: #0B0D0E;
+      --text-code: #E4E4E7;
+      --ink: #F4F4F5;
+      --ink-muted: #A1A1AA;
+      --border: #52525B;
+      --shadow: 4px 4px 0px #000000;
+      --shadow-sm: 2px 2px 0px #000000;
+      --accent: #FF6B35;
+      --accent-soft: #3B1D14;
+      --blue: #60A5FA;
+      --blue-soft: #1E293B;
+      --pass: #34D399;
+      --pass-soft: #064E3B;
+      --fail: #F87171;
+      --fail-soft: #450A0A;
+      --warn: #FBBF24;
+      --warn-soft: #451A03;
+      --dot-color: rgba(255, 255, 255, 0.08);
     }
 
+    html { scroll-behavior: smooth; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body {
-      height: 100%;
-      background: var(--bg-0);
-      color: var(--ink-1);
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 13.5px;
-      line-height: 1.5;
+
+    body {
+      font-family: "Schibsted Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-paper);
+      background-image: radial-gradient(var(--dot-color) 1.25px, transparent 1.25px);
+      background-size: 20px 20px;
+      color: var(--ink);
+      line-height: 1.65;
+      padding-bottom: 5rem;
       -webkit-font-smoothing: antialiased;
-      overflow: hidden;
     }
 
-    .mono {
-      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-      font-variant-numeric: tabular-nums;
+    .serif { font-family: "Newsreader", Georgia, serif; }
+    .mono { font-family: "Martian Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+
+    .container {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0 1.6rem;
     }
 
-    /* Linear / Vercel Workbench Shell (matches TracePulse) */
-    .shell {
-      display: grid;
-      grid-template-columns: 248px 1fr;
-      grid-template-rows: 50px 1fr;
-      height: 100vh;
-      width: 100vw;
-    }
-
-    /* Topbar */
+    /* Sticky AegisOps Topbar */
     .topbar {
-      grid-column: 1 / -1;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-paper);
+      border-bottom: 2px solid var(--border);
+      padding: 0.78rem 0;
+    }
+    .topbar-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 18px;
-      background: var(--bg-1);
-      border-bottom: 1px solid var(--border);
-      z-index: 20;
+      gap: 1rem;
+      flex-wrap: wrap;
     }
-    .topbar-left {
+    .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 0.7rem;
+      font-weight: 800;
+      font-size: 1.12rem;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      color: var(--ink);
     }
-    .logo-box {
-      width: 26px;
-      height: 26px;
-      border-radius: 7px;
-      background: var(--ink-1);
-      color: var(--bg-0);
+    .brand-badge {
+      background: var(--accent);
+      color: #fff;
+      font-family: "Martian Mono", monospace;
+      font-size: 0.7rem;
+      padding: 0.2rem 0.52rem;
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      font-weight: 700;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn, .nav-pill {
+      font-family: "Schibsted Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 0.45rem 0.85rem;
+      border: 2px solid var(--border);
+      background: var(--bg-card);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      white-space: nowrap;
+    }
+    .btn:hover, .nav-pill:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: var(--shadow);
+    }
+    .btn:active, .nav-pill:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0px var(--border);
+    }
+    .btn:disabled { opacity: 0.6; cursor: wait; }
+    .btn-primary { background: var(--accent); color: #ffffff; }
+    .btn-secondary { background: var(--bg-subtle); }
+    .btn-blue { background: var(--blue); color: #ffffff; }
+
+    /* Sticky Jump-to-Section TOC Bar */
+    .sticky-toc {
+      position: sticky;
+      top: 58px;
+      z-index: 90;
+      background: var(--bg-subtle);
+      border-bottom: 2px solid var(--border);
+      padding: 0.55rem 0;
+      box-shadow: 0 3px 0 rgba(24, 24, 27, 0.08);
+    }
+    .sticky-toc-inner {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      overflow-x: auto;
+    }
+    .toc-label {
+      font-family: "Martian Mono", monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      margin-right: 0.3rem;
+    }
+    .toc-chip {
+      font-family: "Martian Mono", monospace;
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 0.34rem 0.68rem;
+      border: 2px solid var(--border);
+      background: var(--bg-card);
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+    }
+    .toc-chip:hover, .toc-chip.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 2.5rem 0 2.1rem;
+      border-bottom: 2px solid var(--border);
+    }
+    .hero-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: "Martian Mono", monospace;
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.28rem 0.7rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .runtime-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: "Martian Mono", monospace;
+      font-size: 0.71rem;
+      font-weight: 600;
+      padding: 0.28rem 0.7rem;
+      background: var(--bg-card);
+      color: var(--ink);
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--pass);
+      display: inline-block;
+    }
+    h1 {
+      font-size: clamp(1.95rem, 3.5vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.9rem;
+      max-width: 34ch;
+    }
+    .hero-sub {
+      font-family: "Newsreader", Georgia, serif;
+      font-size: clamp(1.12rem, 1.8vw, 1.32rem);
+      line-height: 1.62;
+      color: var(--ink-muted);
+      max-width: 74ch;
+      margin-bottom: 1.3rem;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 1.4rem;
+    }
+    .kpi-card { padding: 1.05rem 1.15rem; border-top: 5px solid var(--accent); }
+    .kpi-val { font-family: "Martian Mono", monospace; font-size: 1.38rem; font-weight: 700; }
+    .kpi-label { font-size: 0.85rem; font-weight: 700; margin-top: 0.25rem; }
+    .kpi-sub { font-family: "Martian Mono", monospace; font-size: 0.68rem; color: var(--ink-muted); margin-top: 0.25rem; }
+
+    /* Dark Pipeline Bar */
+    .pipeline-bar {
+      margin-top: 1.25rem;
+      background: var(--bg-code);
+      color: var(--text-code);
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 0.88rem 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+    .pipe-step { display: flex; align-items: center; gap: 0.45rem; font-size: 0.82rem; font-weight: 600; }
+    .pipe-num {
+      font-family: "Martian Mono", monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      background: var(--accent);
+      color: #ffffff;
+      padding: 0.14rem 0.42rem;
+      border: 1.5px solid #ffffff;
+    }
+    .pipe-arrow { color: #FDBA74; font-family: "Martian Mono", monospace; font-weight: 700; }
+
+    /* Sections */
+    .section {
+      padding: 3rem 0 1.4rem;
+      scroll-margin-top: 120px;
+      border-bottom: 1.5px dashed var(--border);
+    }
+    .section:last-of-type { border-bottom: none; }
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      font-family: "Martian Mono", monospace;
+      font-size: 0.71rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.2rem 0.58rem;
+      background: var(--accent);
+      color: #ffffff;
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 0.6rem;
+    }
+    .section h2 {
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 0.5rem;
+    }
+    .section-intro {
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 1.08rem;
+      color: var(--ink-muted);
+      max-width: 72ch;
+      margin-bottom: 1.35rem;
+    }
+
+    /* Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      font-family: "Martian Mono", monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.18rem 0.52rem;
+      border: 1.5px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .tag-pass { background: var(--pass-soft); color: var(--pass); }
+    .tag-fail { background: var(--fail-soft); color: var(--fail); }
+    .tag-warn { background: var(--warn-soft); color: var(--warn); }
+    .tag-blue { background: var(--blue-soft); color: var(--blue); }
+    .tag-accent { background: var(--accent-soft); color: var(--accent); }
+
+    /* Problem Grid */
+    .problem-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+    .problem-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 1.35rem;
+      border-top: 6px solid var(--accent);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .problem-card h3 { font-size: 1.08rem; font-weight: 800; margin: 0.5rem 0 0.55rem; }
+    .problem-card p { font-size: 0.93rem; color: var(--ink-muted); margin-bottom: 1rem; }
+    .problem-stat {
+      font-family: "Martian Mono", monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.52rem 0.7rem;
+      background: var(--fail-soft);
+      color: var(--fail);
+      border: 1.5px solid var(--border);
+    }
+
+    /* Real Diffusion 5-Up Visual Matrix */
+    .selector-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 1.2rem;
+    }
+    .sku-pill {
+      font-family: "Schibsted Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 0.5rem 0.9rem;
+      border: 2px solid var(--border);
+      background: var(--bg-card);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+    }
+    .sku-pill.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .photo-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .photo-card.winner { border-top: 6px solid var(--pass); }
+    .photo-card.flagged { border-top: 6px solid var(--fail); }
+    .photo-card.review { border-top: 6px solid var(--warn); }
+    .photo-card-head {
+      padding: 0.65rem 0.75rem;
+      background: var(--bg-subtle);
+      border-bottom: 2px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .photo-card-title { font-size: 0.84rem; font-weight: 800; line-height: 1.25; }
+    .photo-frame {
+      aspect-ratio: 3 / 4;
+      background: #ffffff;
+      border-bottom: 2px solid var(--border);
+      overflow: hidden;
       display: grid;
       place-items: center;
     }
-    .app-title {
-      font-size: 14px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-    }
-    .app-subtitle {
-      font-size: 12.5px;
-      color: var(--ink-3);
-      padding-left: 10px;
-      border-left: 1px solid var(--border);
-    }
-    .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .status-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 500;
-      background: var(--emerald-soft);
-      color: var(--emerald);
-      white-space: nowrap;
-    }
-    .status-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--emerald);
-    }
-    .theme-toggle {
-      display: inline-flex;
-      background: var(--bg-2);
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 2px;
-    }
-    .theme-toggle button {
-      border: none;
-      background: transparent;
-      color: var(--ink-3);
-      font-size: 11.5px;
-      font-weight: 500;
-      padding: 3px 9px;
-      border-radius: 5px;
-      cursor: pointer;
-    }
-    .theme-toggle button.active {
-      background: var(--bg-3);
-      color: var(--ink-1);
-      font-weight: 600;
-    }
-
-    /* Sidebar */
-    .sidebar {
-      background: var(--bg-1);
-      border-right: 1px solid var(--border);
-      padding: 14px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-      overflow-y: auto;
-    }
-    .nav-section-label {
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--ink-3);
-      padding: 0 10px 6px;
-    }
-    .nav-list {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-    .nav-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      width: 100%;
-      border: none;
-      background: transparent;
-      color: var(--ink-2);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 500;
-      padding: 8px 10px;
-      border-radius: 8px;
-      cursor: pointer;
-      text-align: left;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-    .nav-item:hover {
-      background: var(--bg-hover);
-      color: var(--ink-1);
-    }
-    .nav-item.active {
-      background: var(--bg-2);
-      color: var(--ink-1);
-      font-weight: 600;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
-      border: 1px solid var(--border);
-    }
-    .nav-item svg { flex-shrink: 0; opacity: 0.78; }
-    .nav-item.active svg { opacity: 1; color: var(--indigo); }
-
-    .sidebar-foot {
-      margin-top: auto;
-      padding: 12px;
-      border-radius: 10px;
-      background: var(--bg-2);
-      border: 1px solid var(--border);
-      font-size: 12px;
-      color: var(--ink-2);
-    }
-    .sidebar-foot strong { display: block; color: var(--ink-1); margin-bottom: 3px; font-size: 12px; }
-
-    /* Main Content Canvas */
-    .main {
-      overflow-y: auto;
-      padding: 24px 28px 56px;
-      background: var(--bg-0);
-    }
-    .page-inner {
-      max-width: 1140px;
-      margin: 0 auto;
-    }
-    .view { display: none; }
-    .view.active { display: block; }
-
-    .page-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-bottom: 20px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--border);
-    }
-    .page-title {
-      font-size: 22px;
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      color: var(--ink-1);
-    }
-    .page-desc {
-      font-size: 13.5px;
-      color: var(--ink-2);
-      margin-top: 4px;
-      max-width: 720px;
-    }
-
-    /* Cards & Grids */
-    .card {
-      background: var(--bg-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px 20px;
-      box-shadow: var(--shadow);
-    }
-    .card-title {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--ink-1);
-      margin-bottom: 4px;
-    }
-    .card-sub {
-      font-size: 12.5px;
-      color: var(--ink-2);
-      margin-bottom: 14px;
-    }
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-      margin-bottom: 18px;
-    }
-
-    .kpi-label { font-size: 12px; color: var(--ink-3); font-weight: 500; }
-    .kpi-val {
-      font-size: 26px;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      margin: 4px 0;
-      color: var(--ink-1);
-    }
-    .kpi-note { font-size: 12px; color: var(--ink-2); }
-
-    /* Plain-English Explainer Banner */
-    .explainer-box {
-      background: var(--bg-2);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--indigo);
-      border-radius: 12px;
-      padding: 18px 20px;
-      margin-bottom: 18px;
-      box-shadow: var(--shadow);
-    }
-    .explainer-box h2 {
-      font-size: 15px;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-    .explainer-box p {
-      font-size: 13.5px;
-      color: var(--ink-2);
-      line-height: 1.6;
-    }
-
-    /* Buttons & Badges */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      border: 1px solid transparent;
-      white-space: nowrap;
-      transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
-    }
-    .btn-primary {
-      background: var(--accent);
-      color: var(--accent-ink);
-    }
-    .btn-primary:hover { opacity: 0.9; }
-    .btn-secondary {
-      background: var(--bg-2);
-      color: var(--ink-1);
-      border-color: var(--border-strong);
-    }
-    .btn-secondary:hover { background: var(--bg-3); }
-    .btn-indigo {
-      background: var(--indigo);
-      color: #ffffff;
-    }
-    .btn-indigo:hover { opacity: 0.92; }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-    .badge-pass { background: var(--emerald-soft); color: var(--emerald); }
-    .badge-block { background: var(--rose-soft); color: var(--rose); }
-    .badge-warn { background: var(--amber-soft); color: var(--amber); }
-    .badge-info { background: var(--indigo-soft); color: var(--indigo); }
-    .badge-neutral { background: var(--bg-3); color: var(--ink-2); border: 1px solid var(--border); }
-
-    /* Quality Gate Inspector Layout */
-    .scenario-bar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-    .pill-btn {
-      border: 1px solid var(--border-strong);
-      background: var(--bg-2);
-      color: var(--ink-2);
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 500;
-      padding: 7px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .pill-btn:hover { background: var(--bg-3); color: var(--ink-1); }
-    .pill-btn.active {
-      background: var(--ink-1);
-      color: var(--bg-0);
-      border-color: var(--ink-1);
-      font-weight: 600;
-    }
-
-    .inspector-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
-      gap: 18px;
-      align-items: start;
-    }
-    .photo-compare {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-    .photo-frame {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-      background: #ffffff;
-    }
-    .photo-frame-label {
-      padding: 7px 10px;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--ink-2);
-      background: var(--bg-1);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .photo-box {
-      position: relative;
-      aspect-ratio: 3 / 4;
-      background: #ffffff;
-      overflow: hidden;
-    }
-    .photo-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-      transition: filter 0.3s ease;
-    }
-    .artifact-tag {
-      position: absolute;
-      bottom: 8px;
-      left: 8px;
-      right: 8px;
-      padding: 5px 8px;
-      border-radius: 7px;
-      background: rgba(220, 38, 38, 0.92);
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: 600;
-      text-align: center;
-      display: none;
-    }
-
-    .swatch-compare {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: var(--bg-1);
-      border: 1px solid var(--border);
-    }
-    .swatch-pair {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .swatch-dot {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      border: 1px solid rgba(0, 0, 0, 0.16);
-      flex-shrink: 0;
-    }
-
-    .verdict-banner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 14px 16px;
-      border-radius: 10px;
-      margin-bottom: 14px;
-      border: 1px solid var(--border);
-    }
-    .verdict-banner.pass { background: var(--emerald-soft); border-color: rgba(5, 150, 105, 0.28); }
-    .verdict-banner.block { background: var(--rose-soft); border-color: rgba(220, 38, 38, 0.28); }
-    .verdict-banner.warn { background: var(--amber-soft); border-color: rgba(217, 119, 6, 0.28); }
-
-    .check-row {
-      padding: 11px 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .check-row:last-child { border-bottom: none; padding-bottom: 0; }
-    .check-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 4px;
-    }
-    .check-name { font-weight: 600; font-size: 13px; color: var(--ink-1); }
-    .check-detail { font-size: 12.5px; color: var(--ink-2); }
-
-    .surface-grid {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 8px;
-      margin-top: 10px;
-    }
-    .surface-card {
-      padding: 9px 8px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg-1);
-      text-align: center;
-    }
-    .surface-card.ok { border-color: rgba(5, 150, 105, 0.35); background: var(--emerald-soft); }
-    .surface-card.no { border-color: rgba(220, 38, 38, 0.3); background: var(--rose-soft); }
-    .surface-name { font-size: 12px; font-weight: 600; margin-bottom: 3px; }
-    .surface-state { font-size: 10.5px; font-weight: 700; letter-spacing: 0.03em; }
-
-    .bedrock-box {
-      margin-top: 14px;
-      padding: 14px 16px;
-      border-radius: 10px;
-      background: var(--bg-1);
-      border: 1px solid var(--border);
-    }
-
-    /* Catalog Grid */
-    .toolbar {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items: center;
-      margin-bottom: 16px;
-    }
-    .input, .select {
-      height: 38px;
-      padding: 6px 12px;
-      line-height: 1.3;
-      border-radius: 8px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-2);
-      color: var(--ink-1);
-      font-family: inherit;
-      font-size: 13px;
-      outline: none;
-    }
-    .input { min-width: 240px; flex: 1; }
-    .input:focus, .select:focus { border-color: var(--indigo); }
-
-    .catalog-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
-      gap: 14px;
-    }
-    .sku-card {
-      background: var(--bg-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      cursor: pointer;
-      text-align: left;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
-    }
-    .sku-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--indigo);
-      box-shadow: var(--shadow);
-    }
-    .sku-card.selected {
-      border-color: var(--indigo);
-      box-shadow: 0 0 0 2px var(--indigo-soft);
-    }
-    .sku-photo {
-      aspect-ratio: 3 / 4;
-      background: #ffffff;
-      position: relative;
-      border-bottom: 1px solid var(--border);
-      overflow: hidden;
-    }
-    .sku-photo img {
+    .photo-frame.mask-bg { background: #18181B; }
+    .photo-frame img {
       width: 100%;
       height: 100%;
       object-fit: contain;
       display: block;
     }
-    .sku-body {
-      padding: 10px 12px 12px;
+    .photo-metrics {
+      padding: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-size: 0.78rem;
+      flex: 1;
     }
-    .sku-title {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--ink-1);
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      min-height: 36px;
-    }
-    .sku-meta {
-      margin-top: 6px;
+    .metric-line {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 11.5px;
-      color: var(--ink-3);
+      font-family: "Martian Mono", monospace;
+      font-size: 0.71rem;
+    }
+    .flag-note {
+      font-size: 0.74rem;
+      line-height: 1.4;
+      padding: 0.4rem 0.5rem;
+      background: var(--fail-soft);
+      color: var(--fail);
+      border: 1.5px solid var(--border);
+      font-weight: 600;
+    }
+    .pass-note {
+      font-size: 0.74rem;
+      line-height: 1.4;
+      padding: 0.4rem 0.5rem;
+      background: var(--pass-soft);
+      color: var(--pass);
+      border: 1.5px solid var(--border);
+      font-weight: 600;
     }
 
-    /* Tables & Bars */
+    /* Vision Judge Output Box */
+    .judge-box {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 1.25rem;
+      margin-bottom: 1.35rem;
+      border-left: 6px solid var(--blue);
+    }
+
+    /* Data Table */
     .table-wrap {
       overflow-x: auto;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--bg-2);
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow);
+      background: var(--bg-card);
     }
     table.tbl {
       width: 100%;
       border-collapse: collapse;
-      font-size: 12.5px;
+      font-size: 0.84rem;
       text-align: left;
     }
     table.tbl th {
-      background: var(--bg-1);
-      color: var(--ink-2);
-      font-size: 11px;
-      font-weight: 600;
+      background: var(--bg-subtle);
+      font-family: "Martian Mono", monospace;
+      font-size: 0.69rem;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
+      padding: 0.72rem 0.85rem;
+      border-bottom: 2px solid var(--border);
     }
     table.tbl td {
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
-      color: var(--ink-1);
+      padding: 0.72rem 0.85rem;
+      border-bottom: 1.5px solid var(--border);
     }
     table.tbl tr:last-child td { border-bottom: none; }
-    table.tbl tr.highlight { background: var(--indigo-soft); font-weight: 600; }
+    table.tbl tr.best-row { background: var(--pass-soft); font-weight: 700; }
 
-    .bar-list { display: flex; flex-direction: column; gap: 10px; }
-    .bar-head { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 4px; }
-    .bar-track { height: 7px; border-radius: 99px; background: var(--bg-3); overflow: hidden; }
-    .bar-fill { height: 100%; border-radius: 99px; background: var(--indigo); }
-
-    .slider-group { display: flex; flex-direction: column; gap: 6px; }
-    .slider-group label { font-size: 12.5px; font-weight: 600; display: flex; justify-content: space-between; }
-    input[type="range"] { width: 100%; accent-color: var(--indigo); cursor: pointer; }
-
-    .arch-box {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: #ffffff;
-      overflow: auto;
-      padding: 14px;
-      max-height: 580px;
+    /* Live Bedrock Studio */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: 1.25rem;
+      align-items: start;
     }
-    .arch-box img {
+    .field { display: flex; flex-direction: column; gap: 0.35rem; margin-bottom: 0.9rem; }
+    .field label {
+      font-family: "Martian Mono", monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .input, .select, .textarea {
+      font-family: "Schibsted Grotesk", sans-serif;
+      font-size: 0.9rem;
+      padding: 0.58rem 0.75rem;
+      border: 2px solid var(--border);
+      background: var(--bg-card);
+      color: var(--ink);
+      outline: none;
+    }
+    .textarea { min-height: 76px; resize: vertical; }
+    .live-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.9rem;
+    }
+
+    /* Google SigLIP Visual Search */
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.1rem;
+    }
+    .query-chip {
+      font-family: "Martian Mono", monospace;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.34rem 0.65rem;
+      border: 2px solid var(--border);
+      background: var(--bg-card);
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+    .query-chip:hover, .query-chip.active {
+      background: var(--blue);
+      color: #ffffff;
+    }
+    .siglip-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .sku-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .sku-card-body {
+      padding: 0.7rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    /* Architecture Canvas */
+    .arch-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      padding: 0.75rem 1rem;
+      background: var(--bg-subtle);
+      border: 2px solid var(--border);
+      border-bottom: none;
+    }
+    .arch-viewport {
+      background-color: #ffffff;
+      background-image: radial-gradient(rgba(24, 24, 27, 0.14) 1px, transparent 1px);
+      background-size: 18px 18px;
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+      padding: 1rem;
+    }
+    .arch-img {
       display: block;
       width: 100%;
       height: auto;
@@ -686,458 +629,278 @@
       transition: transform 0.2s ease;
     }
 
-    @media (max-width: 960px) {
-      .shell { grid-template-columns: 210px 1fr; }
-      .inspector-grid, .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
-      .surface-grid { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 1120px) {
+      .compare-grid { grid-template-columns: repeat(2, 1fr); }
+      .siglip-grid { grid-template-columns: repeat(2, 1fr); }
     }
-    @media (max-width: 680px) {
-      .shell { grid-template-columns: 1fr; grid-template-rows: 50px auto 1fr; }
-      .sidebar { flex-direction: row; overflow-x: auto; border-right: none; border-bottom: 1px solid var(--border); padding: 8px; }
-      .nav-section-label, .sidebar-foot, .app-subtitle { display: none; }
-      .nav-list { flex-direction: row; }
+    @media (max-width: 900px) {
+      .kpi-strip, .problem-grid, .studio-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <div class="shell">
-    <!-- TOPBAR -->
-    <header class="topbar">
-      <div class="topbar-left">
-        <div class="logo-box" aria-hidden="true">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/>
-          </svg>
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-badge">AE</span>
+        ApparelEval
+        <span style="font-weight:500;font-size:0.85rem;color:var(--ink-muted);">Generative Media AI &amp; Apparel ML</span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-pill" href="#benchmark">Real Diffusion Eval</a>
+        <a class="nav-pill" href="#studio">Live Bedrock Studio</a>
+        <a class="nav-pill" href="#siglip">Google SigLIP Search</a>
+        <a class="nav-pill" href="#architecture">Architecture</a>
+        <button class="btn btn-secondary" id="theme-btn" onclick="toggleTheme()">Dark Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- STICKY TOC -->
+  <nav class="sticky-toc" aria-label="Section Navigation">
+    <div class="container sticky-toc-inner">
+      <span class="toc-label">Jump To:</span>
+      <a class="toc-chip" href="#problems">01 · Failure Modes</a>
+      <a class="toc-chip" href="#benchmark">02 · 3-Pipeline Diffusion Eval</a>
+      <a class="toc-chip" href="#studio">03 · Live Bedrock Generator</a>
+      <a class="toc-chip" href="#siglip">04 · Google SigLIP Visual Search</a>
+      <a class="toc-chip" href="#architecture">05 · Architecture Board</a>
+    </div>
+  </nav>
+
+  <main class="container" id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-top-row">
+        <span class="eyebrow">Real AWS Bedrock Diffusion · Google SigLIP · 44,072 HF Apparel SKUs</span>
+        <span class="runtime-pill"><span class="pulse-dot"></span>Live in us-west-2 (Stability + Nova Vision)</span>
+      </div>
+      <h1>An Apparel Generative Media pipeline that swaps &amp; recolors garments without breaking the person's face.</h1>
+      <p class="hero-sub">
+        When you run production diffusion models on fashion models, unconstrained <strong>Search-Replace</strong> silently swaps the person's face (Identity Drift), and <strong>Search-Recolor</strong> bleeds dye onto adjacent jeans. ApparelEval runs real foreground segmentation + strict torso ROI mask-locked inpainting on AWS Bedrock, then audits every generated pixel with <strong>Google SigLIP</strong>, <strong>Face-Region SSIM</strong>, and <strong>Amazon Bedrock Nova Lite Vision</strong>.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#benchmark">Inspect Real Diffusion Outputs</a>
+        <a class="btn btn-blue" href="#studio">Generate Live via AWS Bedrock</a>
+        <a class="btn btn-secondary" href="#siglip">Try Google SigLIP Visual Search</a>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="card kpi-card">
+          <div class="kpi-val" id="kpi-face-ssim">1.000</div>
+          <div class="kpi-label">Mask-Locked Face SSIM</div>
+          <div class="kpi-sub" id="kpi-face-sub">vs unconstrained Search-Replace drift</div>
         </div>
-        <span class="app-title">ApparelEval</span>
-        <span class="app-subtitle">AI Virtual Try-On Quality Gate &amp; Serving Cost Workbench</span>
-      </div>
-      <div class="topbar-right">
-        <span class="status-chip mono"><span class="status-dot"></span>44,072 Real HF SKUs</span>
-        <div class="theme-toggle" role="group" aria-label="Theme">
-          <button class="active" id="btn-light" onclick="setTheme('light')">Light</button>
-          <button id="btn-dark" onclick="setTheme('dark')">Dark</button>
+        <div class="card kpi-card" style="border-top-color:var(--pass);">
+          <div class="kpi-val" id="kpi-bleed-ssim">1.000</div>
+          <div class="kpi-label">Lower-Body Bleed SSIM</div>
+          <div class="kpi-sub">0% dye bleed onto non-target garments</div>
         </div>
-      </div>
-    </header>
-
-    <!-- SIDEBAR -->
-    <aside class="sidebar">
-      <div>
-        <div class="nav-section-label">Workbench</div>
-        <div class="nav-list">
-          <button class="nav-item active" data-view="overview" onclick="switchView('overview')">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
-            Overview
-          </button>
-          <button class="nav-item" data-view="gate" onclick="switchView('gate')">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-            Try-On Quality Gate
-          </button>
-          <button class="nav-item" data-view="catalog" onclick="switchView('catalog')">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
-            Product Catalog (44K)
-          </button>
+        <div class="card kpi-card" style="border-top-color:var(--blue);">
+          <div class="kpi-val">768-dim</div>
+          <div class="kpi-label">Google SigLIP Embeddings</div>
+          <div class="kpi-sub">Real google/siglip-base-patch16-224</div>
+        </div>
+        <div class="card kpi-card" style="border-top-color:var(--warn);">
+          <div class="kpi-val">44,072</div>
+          <div class="kpi-label">Real HF Apparel SKUs</div>
+          <div class="kpi-sub">Retina 480×640 HD studio photography</div>
         </div>
       </div>
 
-      <div>
-        <div class="nav-section-label">Optimization &amp; Data</div>
-        <div class="nav-list">
-          <button class="nav-item" data-view="optimizer" onclick="switchView('optimizer')">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
-            Speed vs. Cost Optimizer
-          </button>
-          <button class="nav-item" data-view="benchmarks" onclick="switchView('benchmarks')">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
-            44K Dataset Benchmarks
-          </button>
-          <button class="nav-item" data-view="architecture" onclick="switchView('architecture')">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="6" height="6" rx="1"/><rect x="16" y="3" width="6" height="6" rx="1"/><rect x="16" y="15" width="6" height="6" rx="1"/><path d="M8 10h4v8h4"/><path d="M12 10V6h4"/></svg>
-            System Architecture
-          </button>
+      <div class="pipeline-bar">
+        <div class="pipe-step"><span class="pipe-num">01</span>HD Model Photo (HF)</div>
+        <span class="pipe-arrow">→</span>
+        <div class="pipe-step"><span class="pipe-num">02</span>Remove-BG + Torso ROI Mask</div>
+        <span class="pipe-arrow">→</span>
+        <div class="pipe-step"><span class="pipe-num">03</span>Bedrock Stability Diffusion</div>
+        <span class="pipe-arrow">→</span>
+        <div class="pipe-step"><span class="pipe-num">04</span>Google SigLIP + Face SSIM</div>
+        <span class="pipe-arrow">→</span>
+        <div class="pipe-step"><span class="pipe-num">05</span>Nova Lite Vision Judge</div>
+      </div>
+    </section>
+
+    <!-- §01 REAL FAILURE MODES -->
+    <section class="section" id="problems">
+      <div class="section-kicker">§01 · Why Raw Diffusion Fails in Apparel ML</div>
+      <h2>Three real generative media failure modes caught on live AWS Bedrock runs</h2>
+      <p class="section-intro">
+        Every failure below comes from real AWS Bedrock Stability diffusion outputs generated on our HD fashion models — zero CSS tricks, zero synthetic numbers.
+      </p>
+      <div class="problem-grid">
+        <div class="problem-card">
+          <div>
+            <span class="tag tag-fail">Failure Mode 01</span>
+            <h3>Face &amp; Identity Drift in Garment Swaps</h3>
+            <p>Calling unconstrained <strong>Search-and-Replace</strong> on a fashion model photo lets the diffusion denoiser attend globally across the latent canvas — often replacing the model's face, hairstyle, or skin tone even when the prompt only mentioned the shirt.</p>
+          </div>
+          <div class="problem-stat" id="prob-stat-1">Measured: Face SSIM drops sharply when torso ROI is unlocked</div>
+        </div>
+        <div class="problem-card">
+          <div>
+            <span class="tag tag-warn">Failure Mode 02</span>
+            <h3>Non-Target Garment Color Bleed</h3>
+            <p>Semantic <strong>Search-Recolor</strong> preserves the model's face well, but soft attention masks frequently leak the new fabric dye (e.g., emerald green) onto adjacent blue jeans or skirts below the waistline.</p>
+          </div>
+          <div class="problem-stat" id="prob-stat-2">Measured: Lower-body SSIM drops when waist boundary leaks</div>
+        </div>
+        <div class="problem-card">
+          <div>
+            <span class="tag tag-blue">Engineering Fix</span>
+            <h3>Foreground Mask-Locked Torso Inpainting + SigLIP Eval</h3>
+            <p>Intersecting Stability <strong>Remove-Background</strong> alpha masks with a strict torso ROI and compositing locked non-garment pixels guarantees <strong>Face SSIM = 1.000</strong> and <strong>0% dye bleed</strong>, verified by Google SigLIP + Nova Vision.</p>
+          </div>
+          <div class="problem-stat" style="background:var(--pass-soft);color:var(--pass);">Measured: 1.000 Face SSIM · 1.000 Bleed SSIM · 100% Pass</div>
         </div>
       </div>
+    </section>
 
-      <div class="sidebar-foot">
-        <strong>Dataset Source</strong>
-        44,072 real fashion products from Hugging Face with Retina 480×640 HD studio photos &amp; live Amazon Bedrock reviewer.
+    <!-- §02 REAL 3-PIPELINE DIFFUSION BENCHMARK -->
+    <section class="section" id="benchmark">
+      <div class="section-kicker">§02 · Real Bedrock Diffusion + Google SigLIP Benchmark</div>
+      <h2>Compare 3 real generative pipelines side-by-side on HD fashion models</h2>
+      <p class="section-intro">
+        Every image below was actually generated by AWS Bedrock Stability models in <span class="mono">us-west-2</span> and scored locally with real <span class="mono">google/siglip-base-patch16-224</span> embeddings and luminance SSIM on cropped face &amp; lower-body regions.
+      </p>
+
+      <div class="selector-bar" id="exp-selector"></div>
+
+      <div class="compare-grid" id="compare-grid"></div>
+
+      <div class="judge-box" id="vision-judge-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.55rem;">
+          <strong style="font-size:0.95rem;">Live Multimodal Vision-Language Judge (Amazon Bedrock Nova Lite)</strong>
+          <span class="tag tag-blue" id="vj-meta">Click "Audit via Nova Vision" on any generated card above</span>
+        </div>
+        <p id="vj-summary" style="font-size:0.92rem;color:var(--ink-muted);">
+          Sends BOTH the real ground-truth JPEG and the real Bedrock-generated JPEG directly as image byte blocks to Amazon Bedrock <span class="mono">us.amazon.nova-lite-v1:0</span> to verify face identity preservation and dye bleed visually.
+        </p>
+        <div id="vj-fix" style="margin-top:0.55rem;font-family:'Martian Mono',monospace;font-size:0.75rem;color:var(--ink);display:none;"></div>
       </div>
-    </aside>
 
-    <!-- MAIN WORKSPACE -->
-    <main class="main">
-      <div class="page-inner">
+      <div class="table-wrap">
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Real Bedrock Diffusion Pipeline</th>
+              <th>Model ID</th>
+              <th>Avg Face SSIM</th>
+              <th>Avg Bleed SSIM</th>
+              <th>Google SigLIP-I</th>
+              <th>Google SigLIP-T</th>
+              <th>Avg Latency</th>
+              <th>CV Gate Pass</th>
+            </tr>
+          </thead>
+          <tbody id="pipeline-summary-tbody"></tbody>
+        </table>
+      </div>
+    </section>
 
-        <!-- VIEW 1: OVERVIEW -->
-        <section class="view active" id="view-overview">
-          <div class="page-head">
-            <div>
-              <h1 class="page-title">What ApparelEval Does</h1>
-              <p class="page-desc">Automated quality inspector for AI-generated Virtual Try-On &amp; shopping photos before they go live on Google Search, Shopping, Ads, YouTube, or Chrome.</p>
-            </div>
-            <button class="btn btn-indigo" onclick="switchView('gate')">Open Live Quality Inspector</button>
+    <!-- §03 LIVE ON-DEMAND BEDROCK STUDIO -->
+    <section class="section" id="studio">
+      <div class="section-kicker">§03 · Live On-Demand Generative Apparel Studio</div>
+      <h2>Generate a brand-new AI garment edit live on AWS Bedrock</h2>
+      <p class="section-intro">
+        Pick a real HD model, choose one of the 3 live AWS Bedrock Stability diffusion pipelines, enter any target garment prompt, and watch real diffusion inference + live Amazon Bedrock Nova Lite Vision auditing execute end-to-end (~8–18s).
+      </p>
+
+      <div class="studio-grid">
+        <div class="card">
+          <div class="field">
+            <label for="st-sku">1. Real HD Fashion Model</label>
+            <select id="st-sku" class="select" onchange="syncStudioPreview()"></select>
           </div>
-
-          <div class="explainer-box">
-            <h2>The Problem in Plain English</h2>
-            <p>
-              When generative AI creates a Virtual Try-On photo of a store item (like a navy shirt or red cap), it frequently makes costly mistakes: shifting the fabric dye color, warping the brand logo, distorting hands, or taking 900+ ms on expensive GPUs. <strong>ApparelEval</strong> compares every AI-generated image against the real merchant product photo &amp; catalog metadata, blocks inaccurate outputs automatically, and selects the fastest cost-efficient model tier.
-            </p>
-          </div>
-
-          <div class="grid-4">
-            <div class="card">
-              <div class="kpi-label">Real Fashion Products</div>
-              <div class="kpi-val mono">44,072</div>
-              <div class="kpi-note">141 garment types · 46 colors</div>
-            </div>
-            <div class="card">
-              <div class="kpi-label">Wrong-Color Catch Rate</div>
-              <div class="kpi-val mono" style="color:var(--emerald);">100.0%</div>
-              <div class="kpi-note">Blocks dye drift &gt; 6.0 Delta-E</div>
-            </div>
-            <div class="card">
-              <div class="kpi-label">Quality Gate Speed</div>
-              <div class="kpi-val mono">21,774/s</div>
-              <div class="kpi-note">0.05 ms median check per item</div>
-            </div>
-            <div class="card">
-              <div class="kpi-label">Serving Cost Savings</div>
-              <div class="kpi-val mono" style="color:var(--indigo);">67.5%</div>
-              <div class="kpi-note">3.12× faster with 8-Step FP8</div>
-            </div>
-          </div>
-
-          <div class="grid-3">
-            <div class="card">
-              <span class="badge badge-info" style="margin-bottom:10px;">Step 1</span>
-              <div class="card-title">Pick Any Real Product</div>
-              <div class="card-sub">Browse real HD fashion SKUs extracted from Hugging Face with measured foreground fabric colors (ignoring white studio backgrounds).</div>
-              <button class="btn btn-secondary" onclick="switchView('catalog')">Browse 44K Catalog</button>
-            </div>
-            <div class="card">
-              <span class="badge badge-pass" style="margin-bottom:10px;">Step 2</span>
-              <div class="card-title">Run 4-Point Quality Gate</div>
-              <div class="card-sub">Test what happens when AI produces a clean try-on vs. wrong color, warped logo, bad lighting, or wrong category — and see which surfaces block it.</div>
-              <button class="btn btn-secondary" onclick="switchView('gate')">Test Live Gate</button>
-            </div>
-            <div class="card">
-              <span class="badge badge-warn" style="margin-bottom:10px;">Step 3</span>
-              <div class="card-title">Optimize GPU Speed &amp; Cost</div>
-              <div class="card-sub">Compare 6 AI image-generation serving tiers by latency (ms), GPU cost per 1M images, and human preference win rate to pick the sweet spot.</div>
-              <button class="btn btn-secondary" onclick="switchView('optimizer')">Open Optimizer</button>
-            </div>
-          </div>
-        </section>
-
-        <!-- VIEW 2: TRY-ON QUALITY GATE -->
-        <section class="view" id="view-gate">
-          <div class="page-head">
-            <div>
-              <h1 class="page-title">Try-On Quality Gate Inspector</h1>
-              <p class="page-desc">Select a real merchant item and a simulated AI generation scenario to inspect color fidelity, metadata accuracy, visual defects, and surface launch eligibility.</p>
-            </div>
-            <button class="btn btn-indigo" id="btn-bedrock" onclick="runBedrockCritique()">Ask AI Reviewer (Bedrock)</button>
-          </div>
-
-          <div class="toolbar">
-            <label for="sku-select" style="font-size:12.5px;font-weight:600;color:var(--ink-2);">Product:</label>
-            <select id="sku-select" class="select" style="min-width:300px;" onchange="onSkuSelectChange()"></select>
-            <button class="btn btn-secondary" onclick="switchView('catalog')">Pick From Photo Grid</button>
-          </div>
-
-          <div class="scenario-bar" id="scenario-bar">
-            <button class="pill-btn active" data-pert="clean_tryon" onclick="setScenario('clean_tryon', this)">Clean AI Try-On</button>
-            <button class="pill-btn" data-pert="color_shift" onclick="setScenario('color_shift', this)">Wrong Dye Color</button>
-            <button class="pill-btn" data-pert="logo_hallucination" onclick="setScenario('logo_hallucination', this)">Warped Brand Logo</button>
-            <button class="pill-btn" data-pert="lighting_drift" onclick="setScenario('lighting_drift', this)">Bad Studio Lighting</button>
-            <button class="pill-btn" data-pert="attribute_mismatch" onclick="setScenario('attribute_mismatch', this)">Wrong Product Category</button>
-          </div>
-
-          <div class="inspector-grid">
-            <!-- Left: Real Photo vs Simulated AI Candidate -->
-            <div class="card">
-              <div class="card-title" id="gate-sku-title">Loading product...</div>
-              <div class="card-sub mono" id="gate-sku-meta">SKU —</div>
-
-              <div class="photo-compare">
-                <div class="photo-frame">
-                  <div class="photo-frame-label">
-                    <span>Real Photo</span>
-                    <span class="mono">Truth</span>
-                  </div>
-                  <div class="photo-box">
-                    <img id="img-real" src="thumbs/sku_15970.jpg?v=hd2" alt="Real merchant product" />
-                  </div>
-                </div>
-                <div class="photo-frame">
-                  <div class="photo-frame-label">
-                    <span>AI Candidate</span>
-                    <span class="mono" id="cand-mode-lbl">Clean</span>
-                  </div>
-                  <div class="photo-box">
-                    <img id="img-cand" src="thumbs/sku_15970.jpg?v=hd2" alt="AI candidate preview" />
-                    <div class="artifact-tag" id="artifact-overlay">Visual Defect Flagged</div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="swatch-compare">
-                <div class="swatch-pair">
-                  <div class="swatch-dot" id="sw-real"></div>
-                  <div>
-                    <div style="font-size:11px;color:var(--ink-3);white-space:nowrap;">Real Color</div>
-                    <div class="mono" style="font-size:12.5px;font-weight:600;" id="hex-real">#000000</div>
-                  </div>
-                </div>
-                <div style="text-align:center;">
-                  <div style="font-size:11px;color:var(--ink-3);white-space:nowrap;">Color Shift (ΔE)</div>
-                  <div class="mono" style="font-size:14px;font-weight:700;" id="delta-e-val">0.0</div>
-                </div>
-                <div class="swatch-pair">
-                  <div style="text-align:right;">
-                    <div style="font-size:11px;color:var(--ink-3);white-space:nowrap;">AI Color</div>
-                    <div class="mono" style="font-size:12.5px;font-weight:600;" id="hex-cand">#000000</div>
-                  </div>
-                  <div class="swatch-dot" id="sw-cand"></div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Right: Plain-English Pass/Block Verdict & 4 Checks -->
-            <div class="card">
-              <div class="verdict-banner pass" id="verdict-banner">
-                <div>
-                  <div style="font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;opacity:0.85;">Launch Decision</div>
-                  <div style="font-size:20px;font-weight:700;" id="verdict-title">APPROVED FOR LAUNCH</div>
-                  <div style="font-size:12.5px;margin-top:2px;" id="verdict-sub">All 4 checks passed cleanly.</div>
-                </div>
-                <div style="text-align:right;">
-                  <div style="font-size:11px;opacity:0.8;">Overall Score</div>
-                  <div class="mono" style="font-size:26px;font-weight:700;" id="verdict-score">96</div>
-                </div>
-              </div>
-
-              <div class="check-row">
-                <div class="check-head">
-                  <span class="check-name">1. Fabric Color Accuracy</span>
-                  <span class="badge badge-pass mono" id="chk-color-badge">PASS</span>
-                </div>
-                <div class="check-detail" id="chk-color-desc">—</div>
-              </div>
-
-              <div class="check-row">
-                <div class="check-head">
-                  <span class="check-name">2. Product Metadata Match</span>
-                  <span class="badge badge-pass mono" id="chk-attr-badge">PASS</span>
-                </div>
-                <div class="check-detail" id="chk-attr-desc">—</div>
-              </div>
-
-              <div class="check-row">
-                <div class="check-head">
-                  <span class="check-name">3. Logo, Fabric &amp; Hand Defect Check</span>
-                  <span class="badge badge-pass mono" id="chk-art-badge">PASS</span>
-                </div>
-                <div class="check-detail" id="chk-art-desc">—</div>
-              </div>
-
-              <div class="check-row">
-                <div class="check-head">
-                  <span class="check-name">4. Where Can This Image Launch?</span>
-                  <span class="mono" style="font-size:12px;color:var(--ink-2);" id="chk-surf-count">5/5 Surfaces</span>
-                </div>
-                <div class="surface-grid" id="surface-grid"></div>
-              </div>
-
-              <div class="bedrock-box" id="bedrock-box">
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-                  <strong style="font-size:12.5px;">AI Quality Reviewer Summary</strong>
-                  <span class="badge badge-neutral mono" id="bedrock-source">Click "Ask AI Reviewer"</span>
-                </div>
-                <p id="bedrock-text" style="font-size:12.5px;color:var(--ink-2);line-height:1.55;">
-                  Click "Ask AI Reviewer (Bedrock)" above to generate a live plain-English remediation recommendation via Amazon Bedrock Nova Lite.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- VIEW 3: PRODUCT CATALOG -->
-        <section class="view" id="view-catalog">
-          <div class="page-head">
-            <div>
-              <h1 class="page-title">Product Catalog Explorer (44,072 SKUs)</h1>
-              <p class="page-desc">24 crisp Retina 480×640 HD showcase items sampled across the full 44,072-SKU Hugging Face catalog. Click any item to inspect it in the Try-On Quality Gate.</p>
-            </div>
-          </div>
-
-          <div class="toolbar">
-            <input id="cat-query" class="input" type="text" placeholder="Search shirts, shoes, watches, dresses, navy, red..." oninput="runCatalogSearch()" />
-            <select id="cat-category" class="select" onchange="runCatalogSearch()">
-              <option value="">All Categories</option>
-              <option value="Apparel">Apparel</option>
-              <option value="Accessories">Accessories</option>
-              <option value="Footwear">Footwear</option>
-              <option value="Personal Care">Personal Care</option>
+          <div class="field">
+            <label for="st-mode">2. Real AWS Bedrock Diffusion Pipeline</label>
+            <select id="st-mode" class="select">
+              <option value="mask_locked_inpaint">Mask-Locked Torso Inpaint (Recommended — Locks Face &amp; Jeans)</option>
+              <option value="search_recolor">Semantic Search-Recolor (Fast Fabric Recolor)</option>
+              <option value="search_replace">Unconstrained Search-Replace (Observe Identity Drift Risk)</option>
             </select>
-            <select id="cat-gender" class="select" onchange="runCatalogSearch()">
-              <option value="">All Genders</option>
-              <option value="Men">Men</option>
-              <option value="Women">Women</option>
-              <option value="Unisex">Unisex</option>
-              <option value="Boys">Boys</option>
-            </select>
-            <span class="mono" style="font-size:12px;color:var(--ink-3);" id="cat-count">24 items shown</span>
           </div>
-
-          <div class="catalog-grid" id="catalog-grid"></div>
-        </section>
-
-        <!-- VIEW 4: SPEED VS COST OPTIMIZER -->
-        <section class="view" id="view-optimizer">
-          <div class="page-head">
-            <div>
-              <h1 class="page-title">Speed vs. Cost Serving Optimizer</h1>
-              <p class="page-desc">Choose your latency budget and minimum quality bar to automatically pick the best AI image-generation model tier (fastest and cheapest without breaking quality).</p>
-            </div>
+          <div class="field">
+            <label for="st-prompt">3. Target Garment Prompt</label>
+            <textarea id="st-prompt" class="textarea">tailored forest green linen button-down overshirt with matte buttons and crisp natural folds, studio fashion lighting</textarea>
           </div>
+          <div class="chip-wrap">
+            <button class="query-chip" onclick="setStudioPrompt('tailored burgundy corduroy overshirt with brass buttons, crisp studio fashion photography')">Burgundy Corduroy</button>
+            <button class="query-chip" onclick="setStudioPrompt('minimalist cream merino wool crewneck knit sweater with natural folds, studio lighting')">Cream Knit Sweater</button>
+            <button class="query-chip" onclick="setStudioPrompt('deep indigo selvedge denim trucker jacket with neat stitching, studio fashion photo')">Indigo Denim Jacket</button>
+            <button class="query-chip" onclick="setStudioPrompt('classic charcoal tailored wool blazer over crisp white tee, studio fashion photography')">Charcoal Wool Blazer</button>
+          </div>
+          <button class="btn btn-primary" id="st-run-btn" onclick="runLiveGeneration()">Generate Live via AWS Bedrock</button>
+          <div id="st-status" class="mono" style="margin-top:0.75rem;font-size:0.74rem;color:var(--ink-muted);"></div>
+        </div>
 
-          <div class="grid-2">
-            <div class="card">
-              <div class="card-title">Serving Requirements</div>
-              <div class="card-sub">Adjust sliders to see which diffusion serving tier wins in real time.</div>
-              <div style="display:flex;flex-direction:column;gap:16px;">
-                <div class="slider-group">
-                  <label><span>Max Latency Allowed (p95)</span><span class="mono" id="lbl-lat">320 ms</span></label>
-                  <input id="sl-lat" type="range" min="100" max="950" step="20" value="320" oninput="updateOptimizer()" />
-                </div>
-                <div class="slider-group">
-                  <label><span>Minimum Quality Win Rate</span><span class="mono" id="lbl-win">85%</span></label>
-                  <input id="sl-win" type="range" min="65" max="95" step="1" value="85" oninput="updateOptimizer()" />
-                </div>
-                <div class="slider-group">
-                  <label><span>Minimum Color Pass Rate</span><span class="mono" id="lbl-col">90%</span></label>
-                  <input id="sl-col" type="range" min="70" max="98" step="1" value="90" oninput="updateOptimizer()" />
-                </div>
-              </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.8rem;flex-wrap:wrap;gap:0.5rem;">
+            <strong style="font-size:0.95rem;">Live Source vs. Bedrock Diffusion Output</strong>
+            <span class="tag tag-accent" id="st-lat-badge">Ready</span>
+          </div>
+          <div class="live-pair">
+            <div class="photo-card" style="box-shadow:var(--shadow-sm);">
+              <div class="photo-card-head"><span class="photo-card-title">Real Source Photo</span></div>
+              <div class="photo-frame"><img id="st-img-src" src="thumbs/sku_15970.jpg?v=hd2" alt="Source model" /></div>
             </div>
-
-            <div class="card" id="opt-rec-card">
-              <span class="badge badge-pass" style="margin-bottom:8px;">Recommended Model Tier</span>
-              <div style="font-size:20px;font-weight:700;" id="opt-name">—</div>
-              <p style="font-size:13px;color:var(--ink-2);margin:6px 0 14px;" id="opt-notes">—</p>
-              <div class="grid-3" style="margin-bottom:0;">
-                <div style="padding:10px;border-radius:8px;background:var(--bg-1);border:1px solid var(--border);">
-                  <div class="kpi-label">p95 Latency</div>
-                  <div class="mono" style="font-size:18px;font-weight:700;" id="opt-lat">—</div>
-                </div>
-                <div style="padding:10px;border-radius:8px;background:var(--bg-1);border:1px solid var(--border);">
-                  <div class="kpi-label">Cost / 1M Images</div>
-                  <div class="mono" style="font-size:18px;font-weight:700;color:var(--emerald);" id="opt-cost">—</div>
-                </div>
-                <div style="padding:10px;border-radius:8px;background:var(--bg-1);border:1px solid var(--border);">
-                  <div class="kpi-label">vs. 20-Step FP16</div>
-                  <div class="mono" style="font-size:18px;font-weight:700;color:var(--indigo);" id="opt-save">—</div>
-                </div>
-              </div>
+            <div class="photo-card" style="box-shadow:var(--shadow-sm);">
+              <div class="photo-card-head"><span class="photo-card-title" id="st-out-title">Live Generated Output</span></div>
+              <div class="photo-frame"><img id="st-img-out" src="generated/sku_15970_inpaint.jpg" alt="Generated output" /></div>
             </div>
           </div>
-
-          <div class="table-wrap">
-            <table class="tbl">
-              <thead>
-                <tr>
-                  <th>Model Tier</th>
-                  <th>Steps / Precision</th>
-                  <th>p95 Latency</th>
-                  <th>Cost / 1M Images</th>
-                  <th>Color Pass %</th>
-                  <th>Human Win Rate</th>
-                  <th>Best Used For</th>
-                </tr>
-              </thead>
-              <tbody id="opt-tbody"></tbody>
-            </table>
+          <div id="st-judge" style="margin-top:0.9rem;padding:0.85rem;background:var(--bg-subtle);border:2px solid var(--border);font-size:0.84rem;">
+            Click <strong>Generate Live via AWS Bedrock</strong> to run real diffusion inference and automatic Amazon Bedrock Nova Lite Vision inspection.
           </div>
-        </section>
-
-        <!-- VIEW 5: 44K DATASET BENCHMARKS -->
-        <section class="view" id="view-benchmarks">
-          <div class="page-head">
-            <div>
-              <h1 class="page-title">44,072-SKU Hugging Face Benchmarks</h1>
-              <p class="page-desc">Measured directly across both Parquet shards (258.92 MiB) of ashraq/fashion-product-images-small using DuckDB, Pillow pixel extraction, and the CIEDE2000 engine.</p>
-            </div>
-          </div>
-
-          <div class="grid-4">
-            <div class="card">
-              <div class="kpi-label">DuckDB 44K Rollup</div>
-              <div class="kpi-val mono">32.5 ms</div>
-              <div class="kpi-note">Full scan across 44,072 rows</div>
-            </div>
-            <div class="card">
-              <div class="kpi-label">Pixel Color Extractor</div>
-              <div class="kpi-val mono">1,760/s</div>
-              <div class="kpi-note">Foreground Lab extraction speed</div>
-            </div>
-            <div class="card">
-              <div class="kpi-label">CIEDE2000 Engine</div>
-              <div class="kpi-val mono">226K/s</div>
-              <div class="kpi-note">3.2 us median per color check</div>
-            </div>
-            <div class="card">
-              <div class="kpi-label">4-Axis Gate Sweep</div>
-              <div class="kpi-val mono">21,774/s</div>
-              <div class="kpi-note">100% clean pass / 100% shift block</div>
-            </div>
-          </div>
-
-          <div class="grid-2">
-            <div class="card">
-              <div class="card-title">Catalog Breakdown by Category</div>
-              <div class="card-sub">44,072 products across 7 master categories</div>
-              <div class="bar-list" id="bench-cat-bars"></div>
-            </div>
-            <div class="card">
-              <div class="card-title">Most Common Garment Colors</div>
-              <div class="card-sub">Top 8 base colors across 46 catalog colors</div>
-              <div class="bar-list" id="bench-col-bars"></div>
-            </div>
-          </div>
-        </section>
-
-        <!-- VIEW 6: ARCHITECTURE -->
-        <section class="view" id="view-architecture">
-          <div class="page-head">
-            <div>
-              <h1 class="page-title">System Architecture</h1>
-              <p class="page-desc">End-to-end multimodal evaluation pipeline from Hugging Face Parquet ingestion through CIELAB color fidelity, 4-axis quality gating, Bedrock critique, and serverless CloudFront + Lambda delivery.</p>
-            </div>
-            <div style="display:flex;gap:8px;">
-              <button class="btn btn-secondary" onclick="zoomArch(-0.15)">Zoom Out</button>
-              <button class="btn btn-secondary mono" id="arch-pct" onclick="zoomArch(0, true)">100%</button>
-              <button class="btn btn-secondary" onclick="zoomArch(0.15)">Zoom In</button>
-              <a class="btn btn-primary" href="/architecture.excalidraw" download="appareleval-architecture.excalidraw">Download .excalidraw</a>
-            </div>
-          </div>
-          <div class="arch-box">
-            <img id="arch-img" src="/architecture.svg" alt="ApparelEval System Architecture" />
-          </div>
-        </section>
-
+        </div>
       </div>
-    </main>
-  </div>
+    </section>
+
+    <!-- §04 REAL GOOGLE SIGLIP MULTIMODAL VISUAL SEARCH -->
+    <section class="section" id="siglip">
+      <div class="section-kicker">§04 · Real Google SigLIP Multimodal Vector Retrieval</div>
+      <h2>Text-to-Image &amp; Image-to-Image search powered by google/siglip-base-patch16-224</h2>
+      <p class="section-intro">
+        Click any natural-language query chip below — or click <strong>Find Similar (SigLIP)</strong> on any HD garment card — to retrieve real nearest neighbors ranked by actual 768-dim Google SigLIP cosine similarity.
+      </p>
+
+      <div style="display:flex;gap:0.6rem;margin-bottom:0.85rem;flex-wrap:wrap;">
+        <input id="siglip-input" class="input" style="flex:1;min-width:240px;" type="text" placeholder="Search apparel visually (e.g. red summer dress for women, black athletic jacket)..." />
+        <button class="btn btn-blue" onclick="runSiglipTextSearch()">Search via Google SigLIP</button>
+      </div>
+      <div class="chip-wrap" id="siglip-chips"></div>
+      <div id="siglip-banner" class="mono" style="font-size:0.74rem;color:var(--ink-muted);margin-bottom:0.9rem;"></div>
+      <div class="siglip-grid" id="siglip-grid"></div>
+    </section>
+
+    <!-- §05 ARCHITECTURE -->
+    <section class="section" id="architecture">
+      <div class="section-kicker">§05 · Production System Architecture</div>
+      <h2>End-to-End Generative Media &amp; Computer Vision Architecture</h2>
+      <p class="section-intro">
+        Zero idle compute cost: CloudFront + Private S3 (OAC) serves Retina HD studio assets and real generated diffusion outputs while AWS Lambda routes live Bedrock Stability Diffusion, Nova Vision Judging, and Google SigLIP vector search.
+      </p>
+      <div class="arch-toolbar">
+        <span class="mono" style="font-size:0.74rem;font-weight:700;">Interactive Excalidraw Architecture Board</span>
+        <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+          <button class="btn btn-secondary" onclick="zoomArch(-0.15)">Zoom Out</button>
+          <button class="btn btn-secondary mono" id="arch-pct" onclick="zoomArch(0, true)">100%</button>
+          <button class="btn btn-secondary" onclick="zoomArch(0.15)">Zoom In</button>
+          <a class="btn btn-primary" href="/architecture.excalidraw" download="appareleval-architecture.excalidraw">Download .excalidraw</a>
+        </div>
+      </div>
+      <div class="arch-viewport">
+        <img id="arch-img" class="arch-img" src="/architecture.svg" alt="ApparelEval System Architecture" />
+      </div>
+    </section>
+  </main>
 
   <script>
     const STATE = {
       overview: null,
-      skus: [],
-      selectedSkuId: 15970,
-      scenario: "clean_tryon",
+      experiments: [],
+      activeSkuId: 15970,
       zoom: 1.0,
     };
 
@@ -1156,18 +919,11 @@
       return r.json();
     }
 
-    function setTheme(theme) {
-      document.documentElement.setAttribute("data-theme", theme);
-      document.getElementById("btn-light").classList.toggle("active", theme === "light");
-      document.getElementById("btn-dark").classList.toggle("active", theme === "dark");
-    }
-
-    function switchView(name) {
-      document.querySelectorAll(".view").forEach((v) => v.classList.toggle("active", v.id === "view-" + name));
-      document.querySelectorAll(".nav-item").forEach((b) => b.classList.toggle("active", b.dataset.view === name));
-      const mainEl = document.querySelector(".main");
-      if (mainEl) mainEl.scrollTop = 0;
-      window.location.hash = "tab=" + name;
+    function toggleTheme() {
+      const cur = document.documentElement.getAttribute("data-theme") || "light";
+      const nxt = cur === "light" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", nxt);
+      document.getElementById("theme-btn").textContent = nxt === "light" ? "Dark Mode" : "Light Mode";
     }
 
     function zoomArch(delta, reset = false) {
@@ -1176,265 +932,257 @@
       document.getElementById("arch-pct").textContent = Math.round(STATE.zoom * 100) + "%";
     }
 
-    /* Visual CSS simulation for the candidate preview image so users clearly see each failure mode */
-    function applyCandidateVisual(mode) {
-      const img = document.getElementById("img-cand");
-      const tag = document.getElementById("artifact-overlay");
-      const lbl = document.getElementById("cand-mode-lbl");
-      if (mode === "color_shift") {
-        img.style.filter = "hue-rotate(-34deg) saturate(1.35) brightness(0.96)";
-        tag.style.display = "block";
-        tag.textContent = "Dye Color Shifted (Mismatch)";
-        lbl.textContent = "Wrong Color";
-      } else if (mode === "lighting_drift") {
-        img.style.filter = "sepia(0.58) brightness(1.06) contrast(0.95)";
-        tag.style.display = "block";
-        tag.textContent = "Warm Tungsten Lighting Cast";
-        lbl.textContent = "Bad Lighting";
-      } else if (mode === "logo_hallucination") {
-        img.style.filter = "contrast(1.12) blur(0.6px)";
-        tag.style.display = "block";
-        tag.textContent = "Warped Logo & Anatomy Defect";
-        lbl.textContent = "Logo Defect";
-      } else if (mode === "attribute_mismatch") {
-        img.style.filter = "grayscale(0.35) contrast(1.05)";
-        tag.style.display = "block";
-        tag.textContent = "Wrong Silhouette / Category";
-        lbl.textContent = "Feed Mismatch";
-      } else {
-        img.style.filter = "none";
-        tag.style.display = "none";
-        lbl.textContent = "Clean Match";
+    function selectExperiment(skuId) {
+      STATE.activeSkuId = Number(skuId);
+      document.querySelectorAll(".sku-pill").forEach((b) =>
+        b.classList.toggle("active", Number(b.dataset.sku) === STATE.activeSkuId)
+      );
+      renderCompareGrid();
+    }
+
+    function renderCompareGrid() {
+      const exp = STATE.experiments.find((e) => Number(e.sku_id) === STATE.activeSkuId) || STATE.experiments[0];
+      if (!exp) return;
+
+      const cards = [];
+      // Card 1: Real Source Photo
+      cards.push(
+        '<div class="photo-card">' +
+          '<div class="photo-card-head"><span class="tag">Ground Truth</span><div class="photo-card-title">Real Merchant Photo</div></div>' +
+          '<div class="photo-frame"><img src="' + esc(exp.source_img) + '?v=hd2" alt="' + esc(exp.sku_name) + '" /></div>' +
+          '<div class="photo-metrics">' +
+            '<div style="font-weight:700;font-size:0.8rem;">' + esc(exp.sku_name) + '</div>' +
+            '<div class="mono" style="font-size:0.68rem;color:var(--ink-muted);">' + esc(exp.sku_meta) + '</div>' +
+            '<div class="pass-note">Retina 480×640 HD studio reference from Hugging Face</div>' +
+          '</div>' +
+        '</div>'
+      );
+
+      // Card 2: Real Foreground + Torso Mask
+      cards.push(
+        '<div class="photo-card">' +
+          '<div class="photo-card-head"><span class="tag tag-blue">Segmentation</span><div class="photo-card-title">Torso ROI Mask</div></div>' +
+          '<div class="photo-frame mask-bg"><img src="' + esc(exp.mask_img) + '?v=gm1" alt="Foreground torso mask" /></div>' +
+          '<div class="photo-metrics">' +
+            '<div class="metric-line"><span>Remove-BG</span><span>' + esc(exp.seg_latency_ms) + ' ms</span></div>' +
+            '<div class="metric-line"><span>Face Pixels</span><span style="color:var(--pass);">LOCKED</span></div>' +
+            '<div class="metric-line"><span>Lower Body</span><span style="color:var(--pass);">LOCKED</span></div>' +
+            '<div class="pass-note">White = editable garment; Black = 100% frozen original pixels</div>' +
+          '</div>' +
+        '</div>'
+      );
+
+      // Cards 3-5: 3 Real Bedrock Diffusion Pipelines
+      (exp.variants || []).forEach((v) => {
+        const m = v.metrics || {};
+        const verdict = m.verdict || "REVIEW";
+        const cls = verdict === "PASS" ? "winner" : (verdict === "BLOCK" ? "flagged" : "review");
+        const tagCls = verdict === "PASS" ? "tag-pass" : (verdict === "BLOCK" ? "tag-fail" : "tag-warn");
+        const flags = m.flags || [];
+        const noteHtml = flags.length
+          ? '<div class="flag-note">' + esc(flags[0]) + '</div>'
+          : '<div class="pass-note">Face &amp; non-target garments 100% preserved</div>';
+
+        cards.push(
+          '<div class="photo-card ' + cls + '">' +
+            '<div class="photo-card-head">' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;gap:4px;">' +
+                '<span class="tag ' + tagCls + '">' + esc(verdict) + '</span>' +
+                '<span class="mono" style="font-size:0.66rem;color:var(--ink-muted);">' + esc(v.latency_ms) + ' ms</span>' +
+              '</div>' +
+              '<div class="photo-card-title">' + esc(v.pipeline) + '</div>' +
+            '</div>' +
+            '<div class="photo-frame"><img src="' + esc(v.image) + '?v=gm1" alt="' + esc(v.pipeline) + '" /></div>' +
+            '<div class="photo-metrics">' +
+              '<div class="metric-line"><span>Face SSIM</span><span style="color:' + ((m.face_ssim || 0) >= 0.85 ? "var(--pass)" : "var(--fail)") + ';">' + Number(m.face_ssim || 0).toFixed(3) + '</span></div>' +
+              '<div class="metric-line"><span>Bleed SSIM</span><span style="color:' + ((m.non_target_ssim || 0) >= 0.88 ? "var(--pass)" : "var(--fail)") + ';">' + Number(m.non_target_ssim || 0).toFixed(3) + '</span></div>' +
+              '<div class="metric-line"><span>SigLIP-I / T</span><span>' + Number(m.siglip_image_sim || 0).toFixed(2) + ' / ' + Number(m.siglip_text_align || 0).toFixed(2) + '</span></div>' +
+              noteHtml +
+              '<button class="btn btn-secondary" style="width:100%;justify-content:center;font-size:0.74rem;padding:0.38rem;" onclick="runVisionJudge(' + Number(exp.sku_id) + ', \'' + esc(v.id) + '\')">Audit via Nova Vision</button>' +
+            '</div>' +
+          '</div>'
+        );
+      });
+
+      document.getElementById("compare-grid").innerHTML = cards.join("");
+    }
+
+    async function runVisionJudge(skuId, variantId) {
+      document.getElementById("vj-meta").textContent = "Inspecting both JPEGs via Bedrock Nova Lite...";
+      document.getElementById("vj-summary").textContent = "Sending real source photo + real generated diffusion output to Amazon Bedrock Nova Lite Vision...";
+      document.getElementById("vj-fix").style.display = "none";
+
+      const res = await api("/api/genmedia/vision-judge", "POST", { sku_id: skuId, variant_id: variantId });
+      const j = res.vision_judge || {};
+      const vTag = j.verdict || "REVIEW";
+      document.getElementById("vj-meta").textContent =
+        vTag + " · " + (j.model_id || "Bedrock Vision") + " · " + (j.latency_ms || 0) + " ms · Face OK=" + j.face_identity_preserved + " · Bleed=" + j.garment_bleed_detected;
+      document.getElementById("vj-summary").textContent = j.summary || "Audit complete.";
+      if (j.recommended_fix) {
+        const fx = document.getElementById("vj-fix");
+        fx.style.display = "block";
+        fx.textContent = "Recommended ML Fix: " + j.recommended_fix;
       }
     }
 
-    function setScenario(mode, btn) {
-      STATE.scenario = mode;
-      document.querySelectorAll("#scenario-bar .pill-btn").forEach((b) => b.classList.toggle("active", b === btn));
-      runGateEvaluate();
+    function setStudioPrompt(txt) {
+      document.getElementById("st-prompt").value = txt;
     }
 
-    function onSkuSelectChange() {
-      STATE.selectedSkuId = Number(document.getElementById("sku-select").value);
-      runGateEvaluate();
+    function syncStudioPreview() {
+      const sid = Number(document.getElementById("st-sku").value);
+      document.getElementById("st-img-src").src = "thumbs/sku_" + sid + ".jpg?v=hd2";
+      document.getElementById("st-img-out").src = "generated/sku_" + sid + "_inpaint.jpg?v=gm1";
+      document.getElementById("st-out-title").textContent = "Saved Mask-Locked Output (Click Generate for Live)";
     }
 
-    function pickSkuFromCatalog(skuId) {
-      STATE.selectedSkuId = Number(skuId);
-      document.getElementById("sku-select").value = String(skuId);
-      switchView("gate");
-      runGateEvaluate();
-    }
+    async function runLiveGeneration() {
+      const btn = document.getElementById("st-run-btn");
+      const status = document.getElementById("st-status");
+      const sid = Number(document.getElementById("st-sku").value);
+      const mode = document.getElementById("st-mode").value;
+      const prompt = document.getElementById("st-prompt").value.trim();
+      const exp = STATE.experiments.find((e) => Number(e.sku_id) === sid);
 
-    async function runGateEvaluate() {
-      const res = await api("/api/gate/evaluate", "POST", {
-        sku_id: STATE.selectedSkuId,
-        perturbation: STATE.scenario,
-        severity: 1.0,
-      });
-      const sku = res.sku || {};
-      const ax = res.axes || {};
-      const col = ax.color_fidelity || {};
-      const attr = ax.attribute_consistency || {};
-      const art = ax.artifact_integrity || {};
-      const surf = ax.surface_policy || {};
-
-      document.getElementById("gate-sku-title").textContent = sku.productDisplayName || "Fashion Product";
-      document.getElementById("gate-sku-meta").textContent =
-        "SKU #" + sku.id + " · " + sku.gender + " · " + sku.articleType + " · " + sku.baseColour + " · " + sku.usage;
-
-      const srcUrl = (sku.thumb || "thumbs/sku_15970.jpg") + "?v=hd2";
-      document.getElementById("img-real").src = srcUrl;
-      document.getElementById("img-cand").src = srcUrl;
-      applyCandidateVisual(STATE.scenario);
-
-      document.getElementById("sw-real").style.background = col.source_hex || "#ccc";
-      document.getElementById("sw-cand").style.background = col.candidate_hex || "#ccc";
-      document.getElementById("hex-real").textContent = col.source_hex || "—";
-      document.getElementById("hex-cand").textContent = col.candidate_hex || "—";
-      document.getElementById("delta-e-val").textContent = Number(col.delta_e_2000 || 0).toFixed(2);
-      document.getElementById("delta-e-val").style.color = col.passed ? "var(--emerald)" : "var(--rose)";
-
-      const banner = document.getElementById("verdict-banner");
-      banner.className = "verdict-banner " + (res.verdict === "PASS" ? "pass" : (res.verdict === "BLOCK" ? "block" : "warn"));
-      document.getElementById("verdict-title").textContent =
-        res.verdict === "PASS" ? "APPROVED FOR LAUNCH" : (res.verdict === "BLOCK" ? "BLOCKED FROM LAUNCH" : "NEEDS MANUAL REVIEW");
-      document.getElementById("verdict-sub").textContent =
-        res.verdict === "PASS"
-          ? "Faithful match to merchant item — safe for all 5 shopping surfaces."
-          : "Blocked automatically to prevent wrong-product customer returns or brand-safety violations.";
-      document.getElementById("verdict-score").textContent = Math.round(res.composite_score || 0) + "/100";
-
-      const cBadge = document.getElementById("chk-color-badge");
-      cBadge.className = "badge mono " + (col.passed ? "badge-pass" : "badge-block");
-      cBadge.textContent = (col.passed ? "PASS" : "FAIL") + " · " + Math.round(col.fidelity_score || 0) + "/100";
-      document.getElementById("chk-color-desc").textContent = col.passed
-        ? "Perceptual color shift is " + Number(col.delta_e_2000 || 0).toFixed(2) + " (under the 6.0 threshold) — matches the real product dye."
-        : "Color shifted by " + Number(col.delta_e_2000 || 0).toFixed(2) + " Delta-E (above the 6.0 limit) — shoppers would see the wrong color.";
-
-      const aBadge = document.getElementById("chk-attr-badge");
-      aBadge.className = "badge mono " + (attr.passed ? "badge-pass" : "badge-block");
-      aBadge.textContent = (attr.passed ? "PASS" : "FAIL") + " · " + Math.round(attr.score || 0) + "/100";
-      document.getElementById("chk-attr-desc").textContent = (attr.mismatched_fields || []).length
-        ? "Catalog mismatch detected on: " + attr.mismatched_fields.join(", ") + "."
-        : "All 5 merchant feed fields match (Category, Color, Gender, Season, Usage).";
-
-      const rBadge = document.getElementById("chk-art-badge");
-      rBadge.className = "badge mono " + (art.passed ? "badge-pass" : "badge-block");
-      rBadge.textContent = (art.passed ? "PASS" : "FAIL") + " · " + Math.round(art.score || 0) + "/100";
-      document.getElementById("chk-art-desc").textContent = (art.defect_flags || []).length
-        ? art.defect_flags.slice(0, 2).join(" · ")
-        : "No logo distortion, fabric seam glitches, or hand anatomy defects detected.";
-
-      document.getElementById("chk-surf-count").textContent = (surf.eligible_count || 0) + " / " + (surf.total_surfaces || 5) + " Allowed";
-      const sMap = surf.surfaces || {};
-      document.getElementById("surface-grid").innerHTML = Object.keys(sMap).map((name) => {
-        const s = sMap[name];
-        return (
-          '<div class="surface-card ' + (s.eligible ? "ok" : "no") + '">' +
-            '<div class="surface-name">' + esc(name) + "</div>" +
-            '<div class="surface-state mono" style="color:' + (s.eligible ? "var(--emerald)" : "var(--rose)") + ';">' +
-              (s.eligible ? "ALLOWED" : "BLOCKED") +
-            "</div>" +
-          "</div>"
-        );
-      }).join("");
-    }
-
-    async function runBedrockCritique() {
-      const btn = document.getElementById("btn-bedrock");
       btn.disabled = true;
-      btn.textContent = "Reviewing via Bedrock...";
+      btn.textContent = "Generating Live on AWS Bedrock (~12s)...";
+      status.textContent = "Invoking " + mode + " in us-west-2 + Amazon Bedrock Nova Lite Vision Judge...";
+      document.getElementById("st-lat-badge").textContent = "Running...";
+
       try {
-        const res = await api("/api/gate/critique", "POST", {
-          sku_id: STATE.selectedSkuId,
-          perturbation: STATE.scenario,
-          severity: 1.0,
+        const res = await api("/api/genmedia/generate", "POST", {
+          sku_id: sid,
+          mode,
+          prompt,
+          garment_search: exp ? exp.garment_search : "shirt",
         });
-        const c = res.critique || {};
-        document.getElementById("bedrock-source").textContent = c.model_id || c.source || "Bedrock";
-        document.getElementById("bedrock-text").textContent =
-          (c.summary || "") + (c.recommended_serving_action ? " Recommended fix: " + c.recommended_serving_action : "");
+        if (!res.ok) {
+          status.textContent = "Error: " + (res.error || "Bedrock generation failed");
+          document.getElementById("st-lat-badge").textContent = "Error";
+          return;
+        }
+        document.getElementById("st-img-out").src = res.image_data_url;
+        document.getElementById("st-out-title").textContent = "LIVE Bedrock Output (" + res.mode + ")";
+        document.getElementById("st-lat-badge").textContent = Math.round(res.generation_latency_ms || 0) + " ms live";
+        status.textContent = "Generated via " + res.model_id + " in " + res.generation_latency_ms + " ms.";
+
+        const vj = res.vision_judge || {};
+        document.getElementById("st-judge").innerHTML =
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.4rem;flex-wrap:wrap;gap:0.4rem;">' +
+            '<strong>Live Nova Lite Vision Audit</strong>' +
+            '<span class="tag ' + (vj.verdict === "PASS" ? "tag-pass" : (vj.verdict === "BLOCK" ? "tag-fail" : "tag-warn")) + '">' + esc(vj.verdict || "AUDITED") + '</span>' +
+          '</div>' +
+          '<div>' + esc(vj.summary || "") + '</div>' +
+          (vj.recommended_fix ? '<div class="mono" style="margin-top:0.45rem;font-size:0.72rem;color:var(--ink-muted);">Fix: ' + esc(vj.recommended_fix) + '</div>' : "");
       } finally {
         btn.disabled = false;
-        btn.textContent = "Ask AI Reviewer (Bedrock)";
+        btn.textContent = "Generate Live via AWS Bedrock";
       }
     }
 
-    async function runCatalogSearch() {
-      const q = document.getElementById("cat-query").value.trim();
-      const cat = document.getElementById("cat-category").value;
-      const gen = document.getElementById("cat-gender").value;
-      const res = await api("/api/catalog/search", "POST", {
-        query: q,
-        category: cat || null,
-        gender: gen || null,
-        limit: 24,
-      });
+    async function runSiglipTextSearch(presetQuery = null) {
+      if (presetQuery !== null) document.getElementById("siglip-input").value = presetQuery;
+      const q = document.getElementById("siglip-input").value.trim();
+      const res = await api("/api/visual-search", "POST", { query: q });
+      renderSiglipResults(res, q ? ('Query: "' + q + '"') : "All 24 HD Apparel SKUs");
+    }
+
+    async function runSiglipImageSearch(skuId) {
+      const res = await api("/api/visual-search", "POST", { seed_sku_id: skuId });
+      const seedName = res.seed_sku ? res.seed_sku.productDisplayName : ("SKU #" + skuId);
+      renderSiglipResults(res, 'Visual Nearest Neighbors for "' + seedName + '" (768-dim Google SigLIP Image-to-Image)');
+    }
+
+    function renderSiglipResults(res, label) {
+      document.getElementById("siglip-banner").textContent =
+        label + " · Encoder: " + (res.vision_encoder || "google/siglip-base-patch16-224") + " · " + (res.latency_ms || 0) + " ms";
       const items = res.results || [];
-      document.getElementById("cat-count").textContent = items.length + " items shown";
-      document.getElementById("catalog-grid").innerHTML = items.map((item) => {
-        const s = item.sku || item;
-        const active = Number(s.id) === STATE.selectedSkuId ? " selected" : "";
+      document.getElementById("siglip-grid").innerHTML = items.map((r) => {
+        const s = r.sku || r;
         return (
-          '<button type="button" class="sku-card' + active + '" onclick="pickSkuFromCatalog(' + Number(s.id) + ')">' +
-            '<div class="sku-photo"><img src="' + esc(s.thumb) + '?v=hd2" alt="' + esc(s.productDisplayName) + '" loading="lazy" /></div>' +
-            '<div class="sku-body">' +
-              '<div class="sku-title">' + esc(s.productDisplayName) + "</div>" +
-              '<div class="sku-meta">' +
-                '<span>' + esc(s.articleType) + " · " + esc(s.baseColour) + "</span>" +
-                '<span class="mono">#' + esc(s.id) + "</span>" +
-              "</div>" +
-            "</div>" +
-          "</button>"
+          '<div class="sku-card">' +
+            '<div class="photo-frame"><img src="' + esc(s.thumb) + '?v=hd2" alt="' + esc(s.productDisplayName) + '" loading="lazy" /></div>' +
+            '<div class="sku-card-body">' +
+              '<div>' +
+                '<div style="display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:0.3rem;">' +
+                  '<span class="tag tag-blue">Sim ' + Number(r.score || 0).toFixed(3) + '</span>' +
+                  '<span class="mono" style="font-size:0.68rem;color:var(--ink-muted);">#' + esc(s.id) + '</span>' +
+                '</div>' +
+                '<div style="font-weight:700;font-size:0.83rem;line-height:1.3;">' + esc(s.productDisplayName) + '</div>' +
+                '<div class="mono" style="font-size:0.68rem;color:var(--ink-muted);margin-top:0.2rem;">' + esc(s.gender) + ' · ' + esc(s.articleType) + ' · ' + esc(s.baseColour) + '</div>' +
+              '</div>' +
+              '<button class="btn btn-secondary" style="width:100%;justify-content:center;font-size:0.74rem;padding:0.36rem;" onclick="runSiglipImageSearch(' + Number(s.id) + ')">Find Similar (SigLIP)</button>' +
+            '</div>' +
+          '</div>'
         );
       }).join("");
     }
 
-    async function updateOptimizer() {
-      const lat = Number(document.getElementById("sl-lat").value);
-      const win = Number(document.getElementById("sl-win").value);
-      const col = Number(document.getElementById("sl-col").value);
-      document.getElementById("lbl-lat").textContent = lat + " ms";
-      document.getElementById("lbl-win").textContent = win + "%";
-      document.getElementById("lbl-col").textContent = col + "%";
-
-      const p = await api("/api/pareto/recommend", "POST", {
-        max_p95_ms: lat,
-        min_win_rate: win,
-        min_color_pass_rate: col,
-      });
-      renderPareto(p);
-    }
-
-    function renderPareto(p) {
-      const rec = p.recommended || {};
-      const vs = p.vs_20step_teacher || {};
-      document.getElementById("opt-name").textContent = rec.name || "No tier matches constraints";
-      document.getElementById("opt-notes").textContent = rec.notes || "Loosen latency or quality sliders slightly.";
-      document.getElementById("opt-lat").textContent = rec.p95_latency_ms ? rec.p95_latency_ms + " ms" : "—";
-      document.getElementById("opt-cost").textContent = rec.cost_per_1m_usd ? "$" + Number(rec.cost_per_1m_usd).toLocaleString() : "—";
-      document.getElementById("opt-save").textContent = vs.cost_savings_pct != null ? vs.cost_savings_pct + "% cheaper" : "—";
-
-      const rows = p.frontier || [];
-      document.getElementById("opt-tbody").innerHTML = rows.map((r) => {
-        const isRec = r.id === rec.id;
-        return (
-          '<tr class="' + (isRec ? "highlight" : "") + '">' +
-            '<td>' + esc(r.name) + (isRec ? ' <span class="badge badge-pass" style="margin-left:6px;">Best Pick</span>' : "") + "</td>" +
-            '<td class="mono">' + r.steps + " steps · " + esc(r.precision) + "</td>" +
-            '<td class="mono">' + r.p95_latency_ms + " ms</td>" +
-            '<td class="mono">$' + Number(r.cost_per_1m_usd).toLocaleString() + "</td>" +
-            '<td class="mono">' + r.color_gate_pass_rate + "%</td>" +
-            '<td class="mono">' + r.human_pref_win_rate + "%</td>" +
-            '<td>' + esc((r.recommended_surfaces || []).join(", ")) + "</td>" +
-          "</tr>"
-        );
-      }).join("");
-    }
-
-    function renderRollupBars(containerId, items) {
-      const top = (items || []).slice(0, 8);
-      const maxVal = Math.max(1, ...top.map((x) => x.count));
-      document.getElementById(containerId).innerHTML = top.map((x) => {
-        const pct = Math.round((x.count / maxVal) * 100);
-        return (
-          '<div>' +
-            '<div class="bar-head"><span>' + esc(x.label) + '</span><span class="mono" style="color:var(--ink-2);">' + Number(x.count).toLocaleString() + " (" + x.pct + '%)</span></div>' +
-            '<div class="bar-track"><div class="bar-fill" style="width:' + pct + '%;"></div></div>' +
-          "</div>"
-        );
-      }).join("");
-    }
-
-    async function init() {
+    async function bootstrap() {
       const ov = await api("/api/overview");
       STATE.overview = ov;
-      STATE.skus = ov.gallery_skus || [];
+      const gm = ov.genmedia || {};
+      STATE.experiments = gm.experiments || [];
 
-      const sel = document.getElementById("sku-select");
-      sel.innerHTML = STATE.skus.map((s) =>
-        '<option value="' + s.id + '">#' + s.id + " — " + esc(s.productDisplayName) + " (" + esc(s.baseColour) + ")</option>"
-      ).join("");
-      if (STATE.skus.some((s) => Number(s.id) === 15970)) {
-        STATE.selectedSkuId = 15970;
-      } else if (STATE.skus.length) {
-        STATE.selectedSkuId = Number(STATE.skus[0].id);
+      const summary = gm.pipeline_summary || [];
+      const swapRow = summary.find((r) => r.id === "search_replace");
+      const recRow = summary.find((r) => r.id === "search_recolor");
+      const inpRow = summary.find((r) => r.id === "mask_locked_inpaint");
+
+      if (inpRow) {
+        document.getElementById("kpi-face-ssim").textContent = Number(inpRow.avg_face_ssim).toFixed(3);
+        document.getElementById("kpi-bleed-ssim").textContent = Number(inpRow.avg_non_target_ssim).toFixed(3);
       }
-      sel.value = String(STATE.selectedSkuId);
+      if (swapRow) {
+        document.getElementById("kpi-face-sub").textContent =
+          "vs " + Number(swapRow.avg_face_ssim).toFixed(3) + " on unconstrained Search-Replace";
+        document.getElementById("prob-stat-1").textContent =
+          "Measured Avg Face SSIM: " + Number(swapRow.avg_face_ssim).toFixed(3) + " (vs 1.000 mask-locked)";
+      }
+      if (recRow) {
+        document.getElementById("prob-stat-2").textContent =
+          "Measured Avg Bleed SSIM: " + Number(recRow.avg_non_target_ssim).toFixed(3) + " (vs 1.000 mask-locked)";
+      }
 
-      renderPareto(ov.pareto || {});
-      renderRollupBars("bench-cat-bars", (ov.rollups || {}).masterCategory);
-      renderRollupBars("bench-col-bars", (ov.rollups || {}).baseColour);
+      document.getElementById("pipeline-summary-tbody").innerHTML = summary.map((r) => {
+        const best = r.id === "mask_locked_inpaint";
+        return (
+          '<tr class="' + (best ? "best-row" : "") + '">' +
+            '<td>' + esc(r.pipeline) + (best ? ' <span class="tag tag-pass" style="margin-left:6px;">Production Winner</span>' : "") + '</td>' +
+            '<td class="mono" style="font-size:0.72rem;">' + esc(r.model_id) + '</td>' +
+            '<td class="mono">' + Number(r.avg_face_ssim).toFixed(4) + '</td>' +
+            '<td class="mono">' + Number(r.avg_non_target_ssim).toFixed(4) + '</td>' +
+            '<td class="mono">' + Number(r.avg_siglip_i).toFixed(4) + '</td>' +
+            '<td class="mono">' + Number(r.avg_siglip_t).toFixed(4) + '</td>' +
+            '<td class="mono">' + Number(r.avg_latency_ms).toLocaleString() + ' ms</td>' +
+            '<td class="mono">' + r.pass_rate_pct + '%</td>' +
+          '</tr>'
+        );
+      }).join("");
 
-      // Respect hash tab if provided
-      const m = window.location.hash.match(/tab=([a-z]+)/);
-      if (m && document.getElementById("view-" + m[1])) switchView(m[1]);
+      // Experiment selector buttons + Studio dropdown
+      document.getElementById("exp-selector").innerHTML = STATE.experiments.map((e, i) =>
+        '<button class="sku-pill ' + (i === 0 ? "active" : "") + '" data-sku="' + e.sku_id + '" onclick="selectExperiment(' + e.sku_id + ')">#' + e.sku_id + ' · ' + esc(e.sku_name) + '</button>'
+      ).join("");
+      document.getElementById("st-sku").innerHTML = STATE.experiments.map((e) =>
+        '<option value="' + e.sku_id + '">#' + e.sku_id + ' — ' + esc(e.sku_name) + '</option>'
+      ).join("");
+      if (STATE.experiments.length) {
+        STATE.activeSkuId = Number(STATE.experiments[0].sku_id);
+        renderCompareGrid();
+        syncStudioPreview();
+      }
 
-      await Promise.all([runGateEvaluate(), runCatalogSearch()]);
+      // SigLIP curated query chips
+      const prompts = (ov.siglip_prompts || []).slice(0, 10);
+      document.getElementById("siglip-chips").innerHTML = prompts.map((p) =>
+        '<button class="query-chip" onclick="runSiglipTextSearch(\'' + esc(p).replace(/'/g, "\\'") + '\')">' + esc(p) + '</button>'
+      ).join("");
+
+      await runSiglipTextSearch(prompts[0] || "navy blue checkered men casual shirt");
     }
 
-    init();
+    bootstrap();
   </script>
 </body>
 </html>

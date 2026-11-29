@@ -1,809 +1,242 @@
 {
   "type": "excalidraw",
   "version": 2,
-  "source": "https://excalidraw.com",
+  "source": "appareleval-genmedia",
   "elements": [
     {
-      "id": "ex_2",
+      "id": "hf",
       "type": "rectangle",
       "x": 36,
-      "y": 94,
-      "width": 294,
-      "height": 728,
-      "strokeColor": "#1d2ff5",
-      "backgroundColor": "#eef0ff",
+      "y": 115,
+      "width": 232,
+      "height": 98,
+      "strokeColor": "#D94E1F",
+      "backgroundColor": "#FDECE6",
       "fillStyle": "solid",
       "strokeWidth": 2,
-      "strokeStyle": "dashed",
       "roughness": 1,
-      "opacity": 60,
       "roundness": {
         "type": 3
       },
-      "seed": 83589,
-      "version": 1,
-      "versionNonce": 1,
-      "isDeleted": false
+      "seed": 2000
     },
     {
-      "id": "ex_3",
+      "id": "hf_t",
+      "type": "text",
+      "x": 48,
+      "y": 127,
+      "width": 208,
+      "height": 78,
+      "text": "HF Fashion Corpus\n44,072 real apparel SKUs\nRetina 480\u00d7640 HD studio photos\nDuckDB 32.5 ms Parquet rollup",
+      "fontSize": 14,
+      "fontFamily": 1,
+      "strokeColor": "#141413"
+    },
+    {
+      "id": "seg",
       "type": "rectangle",
-      "x": 364,
-      "y": 94,
-      "width": 304,
-      "height": 728,
-      "strokeColor": "#0f766e",
-      "backgroundColor": "#f0fdfa",
+      "x": 36,
+      "y": 255,
+      "width": 232,
+      "height": 100,
+      "strokeColor": "#1D4ED8",
+      "backgroundColor": "#DBEAFE",
       "fillStyle": "solid",
       "strokeWidth": 2,
-      "strokeStyle": "dashed",
       "roughness": 1,
-      "opacity": 60,
       "roundness": {
         "type": 3
       },
-      "seed": 66941,
-      "version": 1,
-      "versionNonce": 1,
-      "isDeleted": false
+      "seed": 2001
     },
     {
-      "id": "ex_4",
+      "id": "seg_t",
+      "type": "text",
+      "x": 48,
+      "y": 267,
+      "width": 208,
+      "height": 80,
+      "text": "Foreground + Torso Mask\nStability Remove-Background\nIntersected w/ torso ROI box\nFreezes face & lower-body pixels",
+      "fontSize": 14,
+      "fontFamily": 1,
+      "strokeColor": "#141413"
+    },
+    {
+      "id": "diff",
       "type": "rectangle",
-      "x": 702,
-      "y": 94,
-      "width": 412,
-      "height": 728,
-      "strokeColor": "#b45309",
-      "backgroundColor": "#fffbeb",
+      "x": 340,
+      "y": 115,
+      "width": 264,
+      "height": 116,
+      "strokeColor": "#D97706",
+      "backgroundColor": "#FEF3C7",
       "fillStyle": "solid",
       "strokeWidth": 2,
-      "strokeStyle": "dashed",
       "roughness": 1,
-      "opacity": 60,
       "roundness": {
         "type": 3
       },
-      "seed": 39403,
-      "version": 1,
-      "versionNonce": 1,
-      "isDeleted": false
+      "seed": 2002
     },
     {
-      "id": "ex_5",
+      "id": "diff_t",
+      "type": "text",
+      "x": 352,
+      "y": 127,
+      "width": 240,
+      "height": 96,
+      "text": "Bedrock Stability Diffusion\n1. Search-Replace (unconstrained)\n2. Search-Recolor (semantic dye)\n3. Mask-Locked Torso Inpaint\nLive us-west-2 inference profiles",
+      "fontSize": 14,
+      "fontFamily": 1,
+      "strokeColor": "#141413"
+    },
+    {
+      "id": "comp",
       "type": "rectangle",
-      "x": 1148,
-      "y": 94,
-      "width": 416,
-      "height": 356,
-      "strokeColor": "#7c3aed",
-      "backgroundColor": "#f5f3ff",
+      "x": 340,
+      "y": 262,
+      "width": 264,
+      "height": 95,
+      "strokeColor": "#059669",
+      "backgroundColor": "#D1FAE5",
       "fillStyle": "solid",
       "strokeWidth": 2,
-      "strokeStyle": "dashed",
       "roughness": 1,
-      "opacity": 60,
       "roundness": {
         "type": 3
       },
-      "seed": 90756,
-      "version": 1,
-      "versionNonce": 1,
-      "isDeleted": false
+      "seed": 2003
     },
     {
-      "id": "ex_6",
+      "id": "comp_t",
+      "type": "text",
+      "x": 352,
+      "y": 274,
+      "width": 240,
+      "height": 75,
+      "text": "Pixel-Locked Compositor\nFeathered alpha garment blend\nGuarantees Face SSIM = 1.000\nEliminates lower-garment bleed",
+      "fontSize": 14,
+      "fontFamily": 1,
+      "strokeColor": "#141413"
+    },
+    {
+      "id": "siglip",
       "type": "rectangle",
-      "x": 1148,
-      "y": 474,
-      "width": 416,
-      "height": 348,
-      "strokeColor": "#be123c",
-      "backgroundColor": "#fff1f2",
+      "x": 676,
+      "y": 115,
+      "width": 266,
+      "height": 116,
+      "strokeColor": "#1D4ED8",
+      "backgroundColor": "#DBEAFE",
       "fillStyle": "solid",
       "strokeWidth": 2,
-      "strokeStyle": "dashed",
       "roughness": 1,
-      "opacity": 60,
       "roundness": {
         "type": 3
       },
-      "seed": 38841,
-      "version": 1,
-      "versionNonce": 1,
-      "isDeleted": false
+      "seed": 2004
     },
     {
-      "id": "ex_7",
-      "type": "rectangle",
-      "x": 64,
-      "y": 148,
-      "width": 238,
-      "height": 134,
-      "strokeColor": "#1e1e1e",
-      "backgroundColor": "#dbeafe",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "strokeStyle": "solid",
-      "roughness": 1,
-      "opacity": 100,
-      "seed": 18559,
-      "version": 1,
-      "versionNonce": 1,
-      "isDeleted": false
+      "id": "siglip_t",
+      "type": "text",
+      "x": 688,
+      "y": 127,
+      "width": 242,
+      "height": 96,
+      "text": "Google SigLIP CV Engine\ngoogle/siglip-base-patch16-224\n768-dim image & text vectors\nSigLIP-I identity + SigLIP-T align\nVisual Image & Text Search",
+      "fontSize": 14,
+      "fontFamily": 1,
+      "strokeColor": "#141413"
     },
     {
-      "id": "ex_8",
+      "id": "ssim",
       "type": "rectangle",
-      "x": 64,
-      "y": 342,
-      "width": 238,
-      "height": 152,
-      "strokeColor": "#1e1e1e",
-      "backgroundColor": "#e0e7ff",
+      "x": 676,
+      "y": 262,
+      "width": 266,
+      "height": 95,
+      "strokeColor": "#DC2626",
+      "backgroundColor": "#FEE2E2",
       "fillStyle": "solid",
       "strokeWidth": 2,
-      "strokeStyle": "solid",
       "roughness": 1,
-      "opacity": 100,
       "roundness": {
         "type": 3
       },
-      "seed": 40570,
-      "version": 1,
-      "versionNonce": 1,
-      "isDeleted": false
+      "seed": 2005
     },
     {
-      "id": "ex_9",
+      "id": "ssim_t",
+      "type": "text",
+      "x": 688,
+      "y": 274,
+      "width": 242,
+      "height": 75,
+      "text": "Region SSIM & Bleed Gate\nFace-Region SSIM (drift guard)\nNon-Target SSIM (bleed guard)\nPSNR + wall-clock latency (ms)",
+      "fontSize": 14,
+      "fontFamily": 1,
+      "strokeColor": "#141413"
+    },
+    {
+      "id": "nova",
       "type": "rectangle",
-      "x": 64,
-      "y": 566,
-      "width": 238,
-      "height": 152,
-      "strokeColor": "#1e1e1e",
-      "backgroundColor": "#ede9fe",
+      "x": 1012,
+      "y": 115,
+      "width": 250,
+      "height": 112,
+      "strokeColor": "#6D28D9",
+      "backgroundColor": "#F3E8FF",
       "fillStyle": "solid",
       "strokeWidth": 2,
-      "strokeStyle": "solid",
       "roughness": 1,
-      "opacity": 100,
       "roundness": {
         "type": 3
       },
-      "seed": 67202,
-      "version": 1,
-      "versionNonce": 1,
-      "isDeleted": false
+      "seed": 2006
     },
     {
-      "id": "ex_10",
-      "type": "rectangle",
-      "x": 392,
-      "y": 148,
-      "width": 248,
-      "height": 144,
-      "strokeColor": "#1e1e1e",
-      "backgroundColor": "#ccfbf1",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "strokeStyle": "solid",
-      "roughness": 1,
-      "opacity": 100,
-      "roundness": {
-        "type": 3
-      },
-      "seed": 29471,
-      "version": 1,
-      "versionNonce": 1,
-      "isDeleted": false
-    },
-    {
-      "id": "ex_11",
-      "type": "rectangle",
-      "x": 392,
-      "y": 346,
-      "width": 248,
-      "height": 152,
-      "strokeColor": "#1e1e1e",
-      "backgroundColor": "#dcfce7",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "strokeStyle": "solid",
-      "roughness": 1,
-      "opacity": 100,
-      "roundness": {
-        "type": 3
-      },
-      "seed": 36059,
-      "version": 1,
-      "versionNonce": 1,
-      "isDeleted": false
-    },
-    {
-      "id": "ex_12",
-      "type": "rectangle",
-      "x": 392,
-      "y": 566,
-      "width": 248,
-      "height": 152,
-      "strokeColor": "#1e1e1e",
-      "backgroundColor": "#fef9c3",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "strokeStyle": "solid",
-      "roughness": 1,
-      "opacity": 100,
-      "roundness": {
-        "type": 3
-      },
-      "seed": 67285,
-      "version": 1,
-      "versionNonce": 1,
-      "isDeleted": false
-    },
-    {
-      "id": "ex_13",
-      "type": "rectangle",
-      "x": 730,
-      "y": 148,
-      "width": 356,
-      "height": 132,
-      "strokeColor": "#1e1e1e",
-      "backgroundColor": "#fee2e2",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "strokeStyle": "solid",
-      "roughness": 1,
-      "opacity": 100,
-      "roundness": {
-        "type": 3
-      },
-      "seed": 96320,
-      "version": 1,
-      "versionNonce": 1,
-      "isDeleted": false
-    },
-    {
-      "id": "ex_14",
-      "type": "rectangle",
-      "x": 730,
-      "y": 316,
-      "width": 356,
-      "height": 132,
-      "strokeColor": "#1e1e1e",
-      "backgroundColor": "#ffedd5",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "strokeStyle": "solid",
-      "roughness": 1,
-      "opacity": 100,
-      "roundness": {
-        "type": 3
-      },
-      "seed": 76023,
-      "version": 1,
-      "versionNonce": 1,
-      "isDeleted": false
-    },
-    {
-      "id": "ex_15",
-      "type": "rectangle",
-      "x": 730,
-      "y": 484,
-      "width": 356,
-      "height": 132,
-      "strokeColor": "#1e1e1e",
-      "backgroundColor": "#fef3c7",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "strokeStyle": "solid",
-      "roughness": 1,
-      "opacity": 100,
-      "roundness": {
-        "type": 3
-      },
-      "seed": 46765,
-      "version": 1,
-      "versionNonce": 1,
-      "isDeleted": false
-    },
-    {
-      "id": "ex_16",
-      "type": "diamond",
-      "x": 765.0,
-      "y": 667.0,
-      "width": 286,
-      "height": 122,
-      "strokeColor": "#1e1e1e",
-      "backgroundColor": "#fde68a",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "strokeStyle": "solid",
-      "roughness": 1,
-      "opacity": 100,
-      "seed": 3145,
-      "version": 1,
-      "versionNonce": 1,
-      "isDeleted": false
-    },
-    {
-      "id": "ex_17",
-      "type": "rectangle",
-      "x": 1176,
-      "y": 148,
-      "width": 360,
-      "height": 122,
-      "strokeColor": "#1e1e1e",
-      "backgroundColor": "#ede9fe",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "strokeStyle": "solid",
-      "roughness": 1,
-      "opacity": 100,
-      "roundness": {
-        "type": 3
-      },
-      "seed": 26070,
-      "version": 1,
-      "versionNonce": 1,
-      "isDeleted": false
-    },
-    {
-      "id": "ex_18",
-      "type": "rectangle",
-      "x": 1176,
-      "y": 302,
-      "width": 360,
-      "height": 122,
-      "strokeColor": "#1e1e1e",
-      "backgroundColor": "#e0e7ff",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "strokeStyle": "solid",
-      "roughness": 1,
-      "opacity": 100,
-      "roundness": {
-        "type": 3
-      },
-      "seed": 51973,
-      "version": 1,
-      "versionNonce": 1,
-      "isDeleted": false
-    },
-    {
-      "id": "ex_19",
-      "type": "rectangle",
-      "x": 1176,
-      "y": 526,
-      "width": 360,
-      "height": 118,
-      "strokeColor": "#1e1e1e",
-      "backgroundColor": "#ffe4e6",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "strokeStyle": "solid",
-      "roughness": 1,
-      "opacity": 100,
-      "roundness": {
-        "type": 3
-      },
-      "seed": 57410,
-      "version": 1,
-      "versionNonce": 1,
-      "isDeleted": false
-    },
-    {
-      "id": "ex_20",
-      "type": "rectangle",
-      "x": 1176,
-      "y": 676,
-      "width": 360,
-      "height": 122,
-      "strokeColor": "#1e1e1e",
-      "backgroundColor": "#fce7f3",
-      "fillStyle": "solid",
-      "strokeWidth": 2,
-      "strokeStyle": "solid",
-      "roughness": 1,
-      "opacity": 100,
-      "roundness": {
-        "type": 3
-      },
-      "seed": 20144,
-      "version": 1,
-      "versionNonce": 1,
-      "isDeleted": false
-    },
-    {
-      "id": "ex_21",
-      "type": "arrow",
-      "x": 183,
-      "y": 282,
-      "width": 1,
-      "height": 60,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          0,
-          60
-        ]
-      ],
-      "strokeColor": "#1d2ff5",
-      "backgroundColor": "transparent",
-      "strokeWidth": 2,
-      "strokeStyle": "solid",
-      "roughness": 1,
-      "opacity": 100,
-      "endArrowhead": "arrow",
-      "seed": 25822,
-      "version": 1,
-      "versionNonce": 1,
-      "isDeleted": false
-    },
-    {
-      "id": "ex_22",
-      "type": "arrow",
-      "x": 183,
-      "y": 494,
-      "width": 1,
-      "height": 72,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          0,
-          72
-        ]
-      ],
-      "strokeColor": "#1d2ff5",
-      "backgroundColor": "transparent",
-      "strokeWidth": 2,
-      "strokeStyle": "solid",
-      "roughness": 1,
-      "opacity": 100,
-      "endArrowhead": "arrow",
-      "seed": 70401,
-      "version": 1,
-      "versionNonce": 1,
-      "isDeleted": false
-    },
-    {
-      "id": "ex_23",
-      "type": "arrow",
-      "x": 302,
-      "y": 418,
-      "width": 90,
-      "height": 1,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          90,
-          0
-        ]
-      ],
-      "strokeColor": "#0f766e",
-      "backgroundColor": "transparent",
-      "strokeWidth": 2,
-      "strokeStyle": "solid",
-      "roughness": 1,
-      "opacity": 100,
-      "endArrowhead": "arrow",
-      "seed": 20007,
-      "version": 1,
-      "versionNonce": 1,
-      "isDeleted": false
-    },
-    {
-      "id": "ex_24",
-      "type": "arrow",
-      "x": 640,
-      "y": 220,
-      "width": 90,
-      "height": 1,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          90,
-          0
-        ]
-      ],
-      "strokeColor": "#0f766e",
-      "backgroundColor": "transparent",
-      "strokeWidth": 2,
-      "strokeStyle": "solid",
-      "roughness": 1,
-      "opacity": 100,
-      "endArrowhead": "arrow",
-      "seed": 96775,
-      "version": 1,
-      "versionNonce": 1,
-      "isDeleted": false
-    },
-    {
-      "id": "ex_25",
-      "type": "arrow",
-      "x": 640,
-      "y": 422,
-      "width": 90,
-      "height": 1,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          90,
-          0
-        ]
-      ],
-      "strokeColor": "#b45309",
-      "backgroundColor": "transparent",
-      "strokeWidth": 2,
-      "strokeStyle": "solid",
-      "roughness": 1,
-      "opacity": 100,
-      "endArrowhead": "arrow",
-      "seed": 15280,
-      "version": 1,
-      "versionNonce": 1,
-      "isDeleted": false
-    },
-    {
-      "id": "ex_26",
-      "type": "arrow",
-      "x": 640,
-      "y": 642,
-      "width": 90,
+      "id": "nova_t",
+      "type": "text",
+      "x": 1024,
+      "y": 127,
+      "width": 226,
       "height": 92,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          90,
-          -92
-        ]
-      ],
-      "strokeColor": "#0f766e",
-      "backgroundColor": "transparent",
-      "strokeWidth": 2,
-      "strokeStyle": "dashed",
-      "roughness": 1,
-      "opacity": 100,
-      "endArrowhead": "arrow",
-      "seed": 4776,
-      "version": 1,
-      "versionNonce": 1,
-      "isDeleted": false
+      "text": "Bedrock Nova Vision Judge\nus.amazon.nova-lite-v1:0\nReads BOTH real JPEGs directly\nFlags identity drift & dye bleed",
+      "fontSize": 14,
+      "fontFamily": 1,
+      "strokeColor": "#141413"
     },
     {
-      "id": "ex_27",
-      "type": "arrow",
-      "x": 908,
-      "y": 280,
-      "width": 1,
-      "height": 36,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          0,
-          36
-        ]
-      ],
-      "strokeColor": "#b45309",
-      "backgroundColor": "transparent",
+      "id": "aws",
+      "type": "rectangle",
+      "x": 1012,
+      "y": 262,
+      "width": 250,
+      "height": 95,
+      "strokeColor": "#18181B",
+      "backgroundColor": "#FAF7F2",
+      "fillStyle": "solid",
       "strokeWidth": 2,
-      "strokeStyle": "solid",
       "roughness": 1,
-      "opacity": 100,
-      "endArrowhead": "arrow",
-      "seed": 33351,
-      "version": 1,
-      "versionNonce": 1,
-      "isDeleted": false
+      "roundness": {
+        "type": 3
+      },
+      "seed": 2007
     },
     {
-      "id": "ex_28",
-      "type": "arrow",
-      "x": 908,
-      "y": 448,
-      "width": 1,
-      "height": 36,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          0,
-          36
-        ]
-      ],
-      "strokeColor": "#b45309",
-      "backgroundColor": "transparent",
-      "strokeWidth": 2,
-      "strokeStyle": "solid",
-      "roughness": 1,
-      "opacity": 100,
-      "endArrowhead": "arrow",
-      "seed": 93745,
-      "version": 1,
-      "versionNonce": 1,
-      "isDeleted": false
-    },
-    {
-      "id": "ex_29",
-      "type": "arrow",
-      "x": 908,
-      "y": 616,
-      "width": 1,
-      "height": 51,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          0,
-          51
-        ]
-      ],
-      "strokeColor": "#b45309",
-      "backgroundColor": "transparent",
-      "strokeWidth": 2,
-      "strokeStyle": "solid",
-      "roughness": 1,
-      "opacity": 100,
-      "endArrowhead": "arrow",
-      "seed": 68891,
-      "version": 1,
-      "versionNonce": 1,
-      "isDeleted": false
-    },
-    {
-      "id": "ex_30",
-      "type": "arrow",
-      "x": 1051,
-      "y": 728,
-      "width": 125,
-      "height": 518,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          67,
-          0
-        ],
-        [
-          67,
-          -518
-        ],
-        [
-          125,
-          -518
-        ]
-      ],
-      "strokeColor": "#7c3aed",
-      "backgroundColor": "transparent",
-      "strokeWidth": 2,
-      "strokeStyle": "solid",
-      "roughness": 1,
-      "opacity": 100,
-      "endArrowhead": "arrow",
-      "seed": 23885,
-      "version": 1,
-      "versionNonce": 1,
-      "isDeleted": false
-    },
-    {
-      "id": "ex_31",
-      "type": "arrow",
-      "x": 1118,
-      "y": 363,
-      "width": 58,
-      "height": 1,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          58,
-          0
-        ]
-      ],
-      "strokeColor": "#7c3aed",
-      "backgroundColor": "transparent",
-      "strokeWidth": 2,
-      "strokeStyle": "solid",
-      "roughness": 1,
-      "opacity": 100,
-      "endArrowhead": "arrow",
-      "seed": 41345,
-      "version": 1,
-      "versionNonce": 1,
-      "isDeleted": false
-    },
-    {
-      "id": "ex_32",
-      "type": "arrow",
-      "x": 1051,
-      "y": 738,
-      "width": 125,
-      "height": 1,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          125,
-          0
-        ]
-      ],
-      "strokeColor": "#be123c",
-      "backgroundColor": "transparent",
-      "strokeWidth": 2,
-      "strokeStyle": "dashed",
-      "roughness": 1,
-      "opacity": 100,
-      "endArrowhead": "arrow",
-      "seed": 97416,
-      "version": 1,
-      "versionNonce": 1,
-      "isDeleted": false
-    },
-    {
-      "id": "ex_33",
-      "type": "arrow",
-      "x": 1356,
-      "y": 644,
-      "width": 1,
-      "height": 32,
-      "points": [
-        [
-          0,
-          0
-        ],
-        [
-          0,
-          32
-        ]
-      ],
-      "strokeColor": "#be123c",
-      "backgroundColor": "transparent",
-      "strokeWidth": 2,
-      "strokeStyle": "solid",
-      "roughness": 1,
-      "opacity": 100,
-      "endArrowhead": "arrow",
-      "seed": 56219,
-      "version": 1,
-      "versionNonce": 1,
-      "isDeleted": false
+      "id": "aws_t",
+      "type": "text",
+      "x": 1024,
+      "y": 274,
+      "width": 226,
+      "height": 75,
+      "text": "CloudFront + S3 + Lambda\nPrivate S3 OAC + Lambda URL\n60s timeout for live diffusion\nServerless zero-idle hosting",
+      "fontSize": 14,
+      "fontFamily": 1,
+      "strokeColor": "#141413"
     }
   ],
   "appState": {
-    "gridSize": 24,
-    "viewBackgroundColor": "#fcfcfa"
-  },
-  "files": {}
+    "viewBackgroundColor": "#FAF7F2"
+  }
 }
