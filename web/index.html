@@ -455,10 +455,10 @@
     }
     .artifact-tag {
       position: absolute;
-      top: 10px;
-      left: 10px;
-      right: 10px;
-      padding: 6px 8px;
+      bottom: 8px;
+      left: 8px;
+      right: 8px;
+      padding: 5px 8px;
       border-radius: 7px;
       background: rgba(220, 38, 38, 0.92);
       color: #ffffff;
@@ -555,8 +555,9 @@
       margin-bottom: 16px;
     }
     .input, .select {
-      height: 36px;
-      padding: 0 12px;
+      height: 38px;
+      padding: 6px 12px;
+      line-height: 1.3;
       border-radius: 8px;
       border: 1px solid var(--border-strong);
       background: var(--bg-2);
@@ -863,8 +864,8 @@
               <div class="photo-compare">
                 <div class="photo-frame">
                   <div class="photo-frame-label">
-                    <span>Real Merchant Photo</span>
-                    <span class="mono">Ground Truth</span>
+                    <span>Real Photo</span>
+                    <span class="mono">Truth</span>
                   </div>
                   <div class="photo-box">
                     <img id="img-real" src="thumbs/sku_15970.jpg?v=hd2" alt="Real merchant product" />
@@ -872,7 +873,7 @@
                 </div>
                 <div class="photo-frame">
                   <div class="photo-frame-label">
-                    <span>AI Try-On Candidate</span>
+                    <span>AI Candidate</span>
                     <span class="mono" id="cand-mode-lbl">Clean</span>
                   </div>
                   <div class="photo-box">
@@ -886,17 +887,17 @@
                 <div class="swatch-pair">
                   <div class="swatch-dot" id="sw-real"></div>
                   <div>
-                    <div style="font-size:11px;color:var(--ink-3);">Real Product Color</div>
+                    <div style="font-size:11px;color:var(--ink-3);white-space:nowrap;">Real Color</div>
                     <div class="mono" style="font-size:12.5px;font-weight:600;" id="hex-real">#000000</div>
                   </div>
                 </div>
                 <div style="text-align:center;">
-                  <div style="font-size:11px;color:var(--ink-3);">Color Shift (Delta-E)</div>
+                  <div style="font-size:11px;color:var(--ink-3);white-space:nowrap;">Color Shift (ΔE)</div>
                   <div class="mono" style="font-size:14px;font-weight:700;" id="delta-e-val">0.0</div>
                 </div>
                 <div class="swatch-pair">
                   <div style="text-align:right;">
-                    <div style="font-size:11px;color:var(--ink-3);">AI Output Color</div>
+                    <div style="font-size:11px;color:var(--ink-3);white-space:nowrap;">AI Color</div>
                     <div class="mono" style="font-size:12.5px;font-weight:600;" id="hex-cand">#000000</div>
                   </div>
                   <div class="swatch-dot" id="sw-cand"></div>
@@ -1164,6 +1165,8 @@
     function switchView(name) {
       document.querySelectorAll(".view").forEach((v) => v.classList.toggle("active", v.id === "view-" + name));
       document.querySelectorAll(".nav-item").forEach((b) => b.classList.toggle("active", b.dataset.view === name));
+      const mainEl = document.querySelector(".main");
+      if (mainEl) mainEl.scrollTop = 0;
       window.location.hash = "tab=" + name;
     }
 
@@ -1179,7 +1182,7 @@
       const tag = document.getElementById("artifact-overlay");
       const lbl = document.getElementById("cand-mode-lbl");
       if (mode === "color_shift") {
-        img.style.filter = "hue-rotate(95deg) saturate(1.45)";
+        img.style.filter = "hue-rotate(-34deg) saturate(1.35) brightness(0.96)";
         tag.style.display = "block";
         tag.textContent = "Dye Color Shifted (Mismatch)";
         lbl.textContent = "Wrong Color";
