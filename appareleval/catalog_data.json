@@ -1,0 +1,1082 @@
+{
+  "dataset": {
+    "repo_id": "ashraq/fashion-product-images-small",
+    "parquet_shards": 2,
+    "parquet_total_mb": 258.92,
+    "total_skus": 44072,
+    "distinct_article_types": 141,
+    "distinct_base_colours": 46,
+    "distinct_sub_categories": 45,
+    "distinct_master_categories": 7,
+    "year_range": [
+      2007,
+      2019
+    ],
+    "duckdb_rollup_ms": 32.48,
+    "pixel_lab_sample_n": 1000,
+    "pixel_lab_throughput_img_s": 1760.0,
+    "pixel_lab_mean_L": 53.77,
+    "pixel_mean_fg_ratio": 0.332,
+    "gallery_count": 24,
+    "gallery_thumbs_kb": 27.6,
+    "total_pipeline_s": 8.29
+  },
+  "rollups": {
+    "gender": [
+      {
+        "label": "Men",
+        "count": 22104,
+        "pct": 50.15
+      },
+      {
+        "label": "Women",
+        "count": 18357,
+        "pct": 41.65
+      },
+      {
+        "label": "Unisex",
+        "count": 2126,
+        "pct": 4.82
+      },
+      {
+        "label": "Boys",
+        "count": 830,
+        "pct": 1.88
+      },
+      {
+        "label": "Girls",
+        "count": 655,
+        "pct": 1.49
+      }
+    ],
+    "masterCategory": [
+      {
+        "label": "Apparel",
+        "count": 21361,
+        "pct": 48.47
+      },
+      {
+        "label": "Accessories",
+        "count": 11244,
+        "pct": 25.51
+      },
+      {
+        "label": "Footwear",
+        "count": 9197,
+        "pct": 20.87
+      },
+      {
+        "label": "Personal Care",
+        "count": 2139,
+        "pct": 4.85
+      },
+      {
+        "label": "Free Items",
+        "count": 105,
+        "pct": 0.24
+      },
+      {
+        "label": "Sporting Goods",
+        "count": 25,
+        "pct": 0.06
+      },
+      {
+        "label": "Home",
+        "count": 1,
+        "pct": 0.0
+      }
+    ],
+    "subCategory": [
+      {
+        "label": "Topwear",
+        "count": 15383,
+        "pct": 34.9
+      },
+      {
+        "label": "Shoes",
+        "count": 7323,
+        "pct": 16.62
+      },
+      {
+        "label": "Bags",
+        "count": 3053,
+        "pct": 6.93
+      },
+      {
+        "label": "Bottomwear",
+        "count": 2685,
+        "pct": 6.09
+      },
+      {
+        "label": "Watches",
+        "count": 2542,
+        "pct": 5.77
+      },
+      {
+        "label": "Innerwear",
+        "count": 1806,
+        "pct": 4.1
+      },
+      {
+        "label": "Jewellery",
+        "count": 1079,
+        "pct": 2.45
+      },
+      {
+        "label": "Eyewear",
+        "count": 1073,
+        "pct": 2.43
+      },
+      {
+        "label": "Fragrance",
+        "count": 1001,
+        "pct": 2.27
+      },
+      {
+        "label": "Sandal",
+        "count": 961,
+        "pct": 2.18
+      },
+      {
+        "label": "Wallets",
+        "count": 925,
+        "pct": 2.1
+      },
+      {
+        "label": "Flip Flops",
+        "count": 913,
+        "pct": 2.07
+      }
+    ],
+    "articleType": [
+      {
+        "label": "Tshirts",
+        "count": 7065,
+        "pct": 16.03
+      },
+      {
+        "label": "Shirts",
+        "count": 3212,
+        "pct": 7.29
+      },
+      {
+        "label": "Casual Shoes",
+        "count": 2845,
+        "pct": 6.46
+      },
+      {
+        "label": "Watches",
+        "count": 2542,
+        "pct": 5.77
+      },
+      {
+        "label": "Sports Shoes",
+        "count": 2016,
+        "pct": 4.57
+      },
+      {
+        "label": "Kurtas",
+        "count": 1844,
+        "pct": 4.18
+      },
+      {
+        "label": "Tops",
+        "count": 1762,
+        "pct": 4.0
+      },
+      {
+        "label": "Handbags",
+        "count": 1759,
+        "pct": 3.99
+      },
+      {
+        "label": "Heels",
+        "count": 1323,
+        "pct": 3.0
+      },
+      {
+        "label": "Sunglasses",
+        "count": 1073,
+        "pct": 2.43
+      },
+      {
+        "label": "Wallets",
+        "count": 928,
+        "pct": 2.11
+      },
+      {
+        "label": "Flip Flops",
+        "count": 914,
+        "pct": 2.07
+      },
+      {
+        "label": "Sandals",
+        "count": 895,
+        "pct": 2.03
+      },
+      {
+        "label": "Briefs",
+        "count": 847,
+        "pct": 1.92
+      }
+    ],
+    "baseColour": [
+      {
+        "label": "Black",
+        "count": 9699,
+        "pct": 22.01
+      },
+      {
+        "label": "White",
+        "count": 5497,
+        "pct": 12.47
+      },
+      {
+        "label": "Blue",
+        "count": 4906,
+        "pct": 11.13
+      },
+      {
+        "label": "Brown",
+        "count": 3440,
+        "pct": 7.81
+      },
+      {
+        "label": "Grey",
+        "count": 2735,
+        "pct": 6.21
+      },
+      {
+        "label": "Red",
+        "count": 2432,
+        "pct": 5.52
+      },
+      {
+        "label": "Green",
+        "count": 2103,
+        "pct": 4.77
+      },
+      {
+        "label": "Pink",
+        "count": 1824,
+        "pct": 4.14
+      },
+      {
+        "label": "Navy Blue",
+        "count": 1784,
+        "pct": 4.05
+      },
+      {
+        "label": "Purple",
+        "count": 1612,
+        "pct": 3.66
+      },
+      {
+        "label": "Silver",
+        "count": 1089,
+        "pct": 2.47
+      },
+      {
+        "label": "Yellow",
+        "count": 776,
+        "pct": 1.76
+      },
+      {
+        "label": "Beige",
+        "count": 745,
+        "pct": 1.69
+      },
+      {
+        "label": "Gold",
+        "count": 621,
+        "pct": 1.41
+      }
+    ],
+    "season": [
+      {
+        "label": "Summer",
+        "count": 21438,
+        "pct": 48.64
+      },
+      {
+        "label": "Fall",
+        "count": 11414,
+        "pct": 25.9
+      },
+      {
+        "label": "Winter",
+        "count": 8509,
+        "pct": 19.31
+      },
+      {
+        "label": "Spring",
+        "count": 2711,
+        "pct": 6.15
+      }
+    ],
+    "usage": [
+      {
+        "label": "Casual",
+        "count": 34392,
+        "pct": 78.04
+      },
+      {
+        "label": "Sports",
+        "count": 4004,
+        "pct": 9.09
+      },
+      {
+        "label": "Ethnic",
+        "count": 3208,
+        "pct": 7.28
+      },
+      {
+        "label": "Formal",
+        "count": 2345,
+        "pct": 5.32
+      },
+      {
+        "label": "Smart Casual",
+        "count": 67,
+        "pct": 0.15
+      },
+      {
+        "label": "Party",
+        "count": 29,
+        "pct": 0.07
+      },
+      {
+        "label": "Travel",
+        "count": 26,
+        "pct": 0.06
+      },
+      {
+        "label": "Home",
+        "count": 1,
+        "pct": 0.0
+      }
+    ]
+  },
+  "gallery_skus": [
+    {
+      "id": 14293,
+      "gender": "Men",
+      "masterCategory": "Apparel",
+      "subCategory": "Topwear",
+      "articleType": "Tshirts",
+      "baseColour": "Blue",
+      "season": "Fall",
+      "year": 2011,
+      "usage": "Casual",
+      "productDisplayName": "Classic Polo Men Stripes Blue Tshirts",
+      "thumb": "thumbs/sku_14293.jpg",
+      "thumb_bytes": 1492,
+      "orig_size": [
+        60,
+        80
+      ],
+      "dominant_rgb": [
+        149,
+        145,
+        115
+      ],
+      "dominant_hex": "#959173",
+      "dominant_lab": {
+        "L": 59.779,
+        "a": -3.671,
+        "b": 16.496
+      },
+      "foreground_ratio": 0.4805
+    },
+    {
+      "id": 15970,
+      "gender": "Men",
+      "masterCategory": "Apparel",
+      "subCategory": "Topwear",
+      "articleType": "Shirts",
+      "baseColour": "Navy Blue",
+      "season": "Fall",
+      "year": 2011,
+      "usage": "Casual",
+      "productDisplayName": "Turtle Check Men Navy Blue Shirt",
+      "thumb": "thumbs/sku_15970.jpg",
+      "thumb_bytes": 1493,
+      "orig_size": [
+        60,
+        80
+      ],
+      "dominant_rgb": [
+        149,
+        141,
+        142
+      ],
+      "dominant_hex": "#958d8e",
+      "dominant_lab": {
+        "L": 59.336,
+        "a": 3.151,
+        "b": 0.531
+      },
+      "foreground_ratio": 0.5137
+    },
+    {
+      "id": 46277,
+      "gender": "Women",
+      "masterCategory": "Apparel",
+      "subCategory": "Dress",
+      "articleType": "Dresses",
+      "baseColour": "Red",
+      "season": "Summer",
+      "year": 2012,
+      "usage": "Casual",
+      "productDisplayName": "109F Red & White A-Line Dress",
+      "thumb": "thumbs/sku_46277.jpg",
+      "thumb_bytes": 1288,
+      "orig_size": [
+        60,
+        80
+      ],
+      "dominant_rgb": [
+        209,
+        156,
+        140
+      ],
+      "dominant_hex": "#d19c8c",
+      "dominant_lab": {
+        "L": 68.916,
+        "a": 17.574,
+        "b": 16.096
+      },
+      "foreground_ratio": 0.3802
+    },
+    {
+      "id": 15322,
+      "gender": "Men",
+      "masterCategory": "Apparel",
+      "subCategory": "Topwear",
+      "articleType": "Jackets",
+      "baseColour": "Black",
+      "season": "Fall",
+      "year": 2011,
+      "usage": "Casual",
+      "productDisplayName": "Nike Men Solid Black Jacket",
+      "thumb": "thumbs/sku_15322.jpg",
+      "thumb_bytes": 1383,
+      "orig_size": [
+        60,
+        80
+      ],
+      "dominant_rgb": [
+        148,
+        80,
+        83
+      ],
+      "dominant_hex": "#945053",
+      "dominant_lab": {
+        "L": 42.245,
+        "a": 28.673,
+        "b": 10.949
+      },
+      "foreground_ratio": 0.4287
+    },
+    {
+      "id": 20099,
+      "gender": "Women",
+      "masterCategory": "Apparel",
+      "subCategory": "Topwear",
+      "articleType": "Kurtas",
+      "baseColour": "Green",
+      "season": "Fall",
+      "year": 2011,
+      "usage": "Ethnic",
+      "productDisplayName": "Diva Women Embroided Green Kurta",
+      "thumb": "thumbs/sku_20099.jpg",
+      "thumb_bytes": 1169,
+      "orig_size": [
+        60,
+        80
+      ],
+      "dominant_rgb": [
+        202,
+        193,
+        113
+      ],
+      "dominant_hex": "#cac171",
+      "dominant_lab": {
+        "L": 77.215,
+        "a": -8.066,
+        "b": 41.276
+      },
+      "foreground_ratio": 0.374
+    },
+    {
+      "id": 57100,
+      "gender": "Women",
+      "masterCategory": "Apparel",
+      "subCategory": "Topwear",
+      "articleType": "Tops",
+      "baseColour": "Pink",
+      "season": "Summer",
+      "year": 2012,
+      "usage": "Casual",
+      "productDisplayName": "Elle Women Dark Pink Top",
+      "thumb": "thumbs/sku_57100.jpg",
+      "thumb_bytes": 1182,
+      "orig_size": [
+        60,
+        80
+      ],
+      "dominant_rgb": [
+        176,
+        106,
+        110
+      ],
+      "dominant_hex": "#b06a6e",
+      "dominant_lab": {
+        "L": 52.582,
+        "a": 28.438,
+        "b": 9.764
+      },
+      "foreground_ratio": 0.403
+    },
+    {
+      "id": 39386,
+      "gender": "Men",
+      "masterCategory": "Apparel",
+      "subCategory": "Bottomwear",
+      "articleType": "Jeans",
+      "baseColour": "Blue",
+      "season": "Summer",
+      "year": 2012,
+      "usage": "Casual",
+      "productDisplayName": "Peter England Men Party Blue Jeans",
+      "thumb": "thumbs/sku_39386.jpg",
+      "thumb_bytes": 1417,
+      "orig_size": [
+        60,
+        80
+      ],
+      "dominant_rgb": [
+        109,
+        114,
+        118
+      ],
+      "dominant_hex": "#6d7276",
+      "dominant_lab": {
+        "L": 47.744,
+        "a": -1.04,
+        "b": -2.864
+      },
+      "foreground_ratio": 0.4186
+    },
+    {
+      "id": 13089,
+      "gender": "Men",
+      "masterCategory": "Apparel",
+      "subCategory": "Topwear",
+      "articleType": "Sweatshirts",
+      "baseColour": "Grey",
+      "season": "Fall",
+      "year": 2011,
+      "usage": "Sports",
+      "productDisplayName": "ADIDAS Men Lfc Auth Hood Grey Sweatshirts",
+      "thumb": "thumbs/sku_13089.jpg",
+      "thumb_bytes": 1249,
+      "orig_size": [
+        60,
+        80
+      ],
+      "dominant_rgb": [
+        193,
+        191,
+        188
+      ],
+      "dominant_hex": "#c1bfbc",
+      "dominant_lab": {
+        "L": 77.418,
+        "a": 0.151,
+        "b": 1.755
+      },
+      "foreground_ratio": 0.4808
+    },
+    {
+      "id": 11096,
+      "gender": "Women",
+      "masterCategory": "Apparel",
+      "subCategory": "Topwear",
+      "articleType": "Sweaters",
+      "baseColour": "Purple",
+      "season": "Fall",
+      "year": 2011,
+      "usage": "Casual",
+      "productDisplayName": "Scullers Women Stripes Purple Sweaters",
+      "thumb": "thumbs/sku_11096.jpg",
+      "thumb_bytes": 1448,
+      "orig_size": [
+        60,
+        80
+      ],
+      "dominant_rgb": [
+        97,
+        79,
+        83
+      ],
+      "dominant_hex": "#614f53",
+      "dominant_lab": {
+        "L": 35.514,
+        "a": 8.249,
+        "b": 0.477
+      },
+      "foreground_ratio": 0.4818
+    },
+    {
+      "id": 52087,
+      "gender": "Women",
+      "masterCategory": "Apparel",
+      "subCategory": "Topwear",
+      "articleType": "Tshirts",
+      "baseColour": "Yellow",
+      "season": "Summer",
+      "year": 2012,
+      "usage": "Casual",
+      "productDisplayName": "Myntra Women Yellow T-shirt",
+      "thumb": "thumbs/sku_52087.jpg",
+      "thumb_bytes": 1229,
+      "orig_size": [
+        60,
+        80
+      ],
+      "dominant_rgb": [
+        190,
+        162,
+        136
+      ],
+      "dominant_hex": "#bea288",
+      "dominant_lab": {
+        "L": 68.436,
+        "a": 6.321,
+        "b": 17.348
+      },
+      "foreground_ratio": 0.3971
+    },
+    {
+      "id": 27870,
+      "gender": "Women",
+      "masterCategory": "Apparel",
+      "subCategory": "Topwear",
+      "articleType": "Shirts",
+      "baseColour": "White",
+      "season": "Fall",
+      "year": 2012,
+      "usage": "Smart Casual",
+      "productDisplayName": "Scullers For Her Women White Striped Shirt",
+      "thumb": "thumbs/sku_27870.jpg",
+      "thumb_bytes": 1284,
+      "orig_size": [
+        60,
+        80
+      ],
+      "dominant_rgb": [
+        173,
+        159,
+        152
+      ],
+      "dominant_hex": "#ad9f98",
+      "dominant_lab": {
+        "L": 66.48,
+        "a": 3.881,
+        "b": 5.493
+      },
+      "foreground_ratio": 0.4076
+    },
+    {
+      "id": 56822,
+      "gender": "Men",
+      "masterCategory": "Apparel",
+      "subCategory": "Bottomwear",
+      "articleType": "Trousers",
+      "baseColour": "Beige",
+      "season": "Summer",
+      "year": 2012,
+      "usage": "Casual",
+      "productDisplayName": "John Players Men Beige Shorts",
+      "thumb": "thumbs/sku_56822.jpg",
+      "thumb_bytes": 1257,
+      "orig_size": [
+        60,
+        80
+      ],
+      "dominant_rgb": [
+        163,
+        149,
+        142
+      ],
+      "dominant_hex": "#a3958e",
+      "dominant_lab": {
+        "L": 62.705,
+        "a": 3.938,
+        "b": 5.563
+      },
+      "foreground_ratio": 0.349
+    },
+    {
+      "id": 34835,
+      "gender": "Men",
+      "masterCategory": "Footwear",
+      "subCategory": "Shoes",
+      "articleType": "Sports Shoes",
+      "baseColour": "Blue",
+      "season": "Summer",
+      "year": 2012,
+      "usage": "Sports",
+      "productDisplayName": "ADIDAS Men Blue Chill Sports Shoes",
+      "thumb": "thumbs/sku_34835.jpg",
+      "thumb_bytes": 1086,
+      "orig_size": [
+        60,
+        80
+      ],
+      "dominant_rgb": [
+        94,
+        116,
+        156
+      ],
+      "dominant_hex": "#5e749c",
+      "dominant_lab": {
+        "L": 48.598,
+        "a": 2.498,
+        "b": -24.165
+      },
+      "foreground_ratio": 0.2467
+    },
+    {
+      "id": 39943,
+      "gender": "Men",
+      "masterCategory": "Footwear",
+      "subCategory": "Shoes",
+      "articleType": "Casual Shoes",
+      "baseColour": "Brown",
+      "season": "Summer",
+      "year": 2013,
+      "usage": "Casual",
+      "productDisplayName": "GAS Men Brown Count Casual Shoes",
+      "thumb": "thumbs/sku_39943.jpg",
+      "thumb_bytes": 950,
+      "orig_size": [
+        60,
+        80
+      ],
+      "dominant_rgb": [
+        113,
+        99,
+        81
+      ],
+      "dominant_hex": "#716351",
+      "dominant_lab": {
+        "L": 42.807,
+        "a": 2.524,
+        "b": 12.295
+      },
+      "foreground_ratio": 0.2419
+    },
+    {
+      "id": 46615,
+      "gender": "Women",
+      "masterCategory": "Footwear",
+      "subCategory": "Shoes",
+      "articleType": "Heels",
+      "baseColour": "Red",
+      "season": "Winter",
+      "year": 2012,
+      "usage": "Casual",
+      "productDisplayName": "Catwalk Women Red Flats",
+      "thumb": "thumbs/sku_46615.jpg",
+      "thumb_bytes": 717,
+      "orig_size": [
+        60,
+        80
+      ],
+      "dominant_rgb": [
+        179,
+        129,
+        111
+      ],
+      "dominant_hex": "#b3816f",
+      "dominant_lab": {
+        "L": 58.446,
+        "a": 16.916,
+        "b": 17.395
+      },
+      "foreground_ratio": 0.1117
+    },
+    {
+      "id": 2616,
+      "gender": "Women",
+      "masterCategory": "Footwear",
+      "subCategory": "Shoes",
+      "articleType": "Flats",
+      "baseColour": "Gold",
+      "season": "Fall",
+      "year": 2010,
+      "usage": "Sports",
+      "productDisplayName": "Carlton London Women Gold Wedge Sandal",
+      "thumb": "thumbs/sku_2616.jpg",
+      "thumb_bytes": 928,
+      "orig_size": [
+        60,
+        80
+      ],
+      "dominant_rgb": [
+        202,
+        203,
+        214
+      ],
+      "dominant_hex": "#cacbd6",
+      "dominant_lab": {
+        "L": 81.905,
+        "a": 1.724,
+        "b": -5.572
+      },
+      "foreground_ratio": 1.0
+    },
+    {
+      "id": 9036,
+      "gender": "Men",
+      "masterCategory": "Footwear",
+      "subCategory": "Shoes",
+      "articleType": "Formal Shoes",
+      "baseColour": "Black",
+      "season": "Winter",
+      "year": 2011,
+      "usage": "Formal",
+      "productDisplayName": "Buckaroo Men Flores Black Formal Shoes",
+      "thumb": "thumbs/sku_9036.jpg",
+      "thumb_bytes": 887,
+      "orig_size": [
+        60,
+        80
+      ],
+      "dominant_rgb": [
+        96,
+        94,
+        94
+      ],
+      "dominant_hex": "#605e5e",
+      "dominant_lab": {
+        "L": 40.082,
+        "a": 0.792,
+        "b": 0.281
+      },
+      "foreground_ratio": 0.2383
+    },
+    {
+      "id": 36137,
+      "gender": "Women",
+      "masterCategory": "Footwear",
+      "subCategory": "Shoes",
+      "articleType": "Sports Shoes",
+      "baseColour": "Pink",
+      "season": "Summer",
+      "year": 2012,
+      "usage": "Sports",
+      "productDisplayName": "Nike Women Free Run Pink Sports Shoes",
+      "thumb": "thumbs/sku_36137.jpg",
+      "thumb_bytes": 940,
+      "orig_size": [
+        60,
+        80
+      ],
+      "dominant_rgb": [
+        239,
+        129,
+        141
+      ],
+      "dominant_hex": "#ef818d",
+      "dominant_lab": {
+        "L": 66.504,
+        "a": 43.262,
+        "b": 12.691
+      },
+      "foreground_ratio": 0.2061
+    },
+    {
+      "id": 11188,
+      "gender": "Men",
+      "masterCategory": "Accessories",
+      "subCategory": "Watches",
+      "articleType": "Watches",
+      "baseColour": "Silver",
+      "season": "Winter",
+      "year": 2016,
+      "usage": "Casual",
+      "productDisplayName": "Carrera Men Dial steel finish strap Silver Watches",
+      "thumb": "thumbs/sku_11188.jpg",
+      "thumb_bytes": 1808,
+      "orig_size": [
+        60,
+        80
+      ],
+      "dominant_rgb": [
+        77,
+        78,
+        78
+      ],
+      "dominant_hex": "#4d4e4e",
+      "dominant_lab": {
+        "L": 33.085,
+        "a": -0.407,
+        "b": -0.143
+      },
+      "foreground_ratio": 0.6279
+    },
+    {
+      "id": 47359,
+      "gender": "Women",
+      "masterCategory": "Accessories",
+      "subCategory": "Bags",
+      "articleType": "Handbags",
+      "baseColour": "Brown",
+      "season": "Summer",
+      "year": 2012,
+      "usage": "Casual",
+      "productDisplayName": "Baggit Women Brown Handbag",
+      "thumb": "thumbs/sku_47359.jpg",
+      "thumb_bytes": 1197,
+      "orig_size": [
+        60,
+        80
+      ],
+      "dominant_rgb": [
+        124,
+        98,
+        88
+      ],
+      "dominant_hex": "#7c6258",
+      "dominant_lab": {
+        "L": 43.837,
+        "a": 8.888,
+        "b": 9.684
+      },
+      "foreground_ratio": 0.3506
+    },
+    {
+      "id": 12732,
+      "gender": "Unisex",
+      "masterCategory": "Accessories",
+      "subCategory": "Bags",
+      "articleType": "Backpacks",
+      "baseColour": "Black",
+      "season": "Fall",
+      "year": 2011,
+      "usage": "Sports",
+      "productDisplayName": "Nike Unisex Swoosh Black Backpack",
+      "thumb": "thumbs/sku_12732.jpg",
+      "thumb_bytes": 1376,
+      "orig_size": [
+        60,
+        80
+      ],
+      "dominant_rgb": [
+        77,
+        76,
+        77
+      ],
+      "dominant_hex": "#4d4c4d",
+      "dominant_lab": {
+        "L": 32.442,
+        "a": 0.627,
+        "b": -0.447
+      },
+      "foreground_ratio": 0.4072
+    },
+    {
+      "id": 38236,
+      "gender": "Unisex",
+      "masterCategory": "Accessories",
+      "subCategory": "Eyewear",
+      "articleType": "Sunglasses",
+      "baseColour": "Black",
+      "season": "Winter",
+      "year": 2016,
+      "usage": "Casual",
+      "productDisplayName": "Polaroid Unisex Sunglasses",
+      "thumb": "thumbs/sku_38236.jpg",
+      "thumb_bytes": 799,
+      "orig_size": [
+        60,
+        80
+      ],
+      "dominant_rgb": [
+        120,
+        120,
+        122
+      ],
+      "dominant_hex": "#78787a",
+      "dominant_lab": {
+        "L": 50.489,
+        "a": 0.405,
+        "b": -1.094
+      },
+      "foreground_ratio": 0.1247
+    },
+    {
+      "id": 41250,
+      "gender": "Men",
+      "masterCategory": "Accessories",
+      "subCategory": "Belts",
+      "articleType": "Belts",
+      "baseColour": "Brown",
+      "season": "Summer",
+      "year": 2012,
+      "usage": "Formal",
+      "productDisplayName": "Arrow Men Black & Brown Reversible Belt",
+      "thumb": "thumbs/sku_41250.jpg",
+      "thumb_bytes": 831,
+      "orig_size": [
+        60,
+        80
+      ],
+      "dominant_rgb": [
+        116,
+        110,
+        106
+      ],
+      "dominant_hex": "#746e6a",
+      "dominant_lab": {
+        "L": 46.85,
+        "a": 1.555,
+        "b": 3.059
+      },
+      "foreground_ratio": 0.1797
+    },
+    {
+      "id": 7736,
+      "gender": "Men",
+      "masterCategory": "Accessories",
+      "subCategory": "Headwear",
+      "articleType": "Caps",
+      "baseColour": "Red",
+      "season": "Fall",
+      "year": 2011,
+      "usage": "Casual",
+      "productDisplayName": "Puma Men Ferrari Lifestyle Red Cap",
+      "thumb": "thumbs/sku_7736.jpg",
+      "thumb_bytes": 833,
+      "orig_size": [
+        60,
+        80
+      ],
+      "dominant_rgb": [
+        179,
+        49,
+        49
+      ],
+      "dominant_hex": "#b33131",
+      "dominant_lab": {
+        "L": 41.224,
+        "a": 51.95,
+        "b": 31.321
+      },
+      "foreground_ratio": 0.1634
+    }
+  ]
+}

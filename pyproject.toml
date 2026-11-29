@@ -1,0 +1,14 @@
+[project]
+name = "appareleval"
+version = "1.0.0"
+description = "Production Multimodal GenAI Shopping Quality Gate & Serving Pareto Studio"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["appareleval*"]

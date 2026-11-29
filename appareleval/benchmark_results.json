@@ -1,0 +1,110 @@
+{
+  "corpus": {
+    "dataset_repo": "ashraq/fashion-product-images-small",
+    "total_skus": 44072,
+    "parquet_shards": 2,
+    "parquet_total_mb": 258.92,
+    "parquet_full_scan_ms": 74.05,
+    "duckdb_rollup_ms": 32.48,
+    "pixel_lab_throughput_img_s": 1760.0,
+    "gallery_thumbs_count": 24,
+    "gallery_thumbs_kb": 27.6
+  },
+  "color_engine": {
+    "ciede2000_pairs_tested": 10000,
+    "ciede2000_throughput_ops_s": 226241.4,
+    "ciede2000_p50_us": 3.2089,
+    "ciede2000_p95_us": 4.041,
+    "jnd_reject_threshold": 6.0
+  },
+  "quality_gate": {
+    "full_corpus_evaluated_skus": 44072,
+    "gate_throughput_skus_s": 21773.8,
+    "clean_tryon_pass_rate_pct": 100.0,
+    "color_shift_block_rate_pct": 100.0,
+    "gate_p50_ms": 0.0468,
+    "gate_p95_ms": 0.1126,
+    "gate_p99_ms": 0.1289,
+    "scenarios": {
+      "clean_tryon": {
+        "label": "Clean Try-On",
+        "evaluated_skus": 24,
+        "mean_delta_e_2000": 1.25,
+        "max_delta_e_2000": 1.51,
+        "mean_composite_score": 96.88,
+        "shopping_eligible_pct": 100.0,
+        "verdicts": {
+          "PASS": 24,
+          "CONDITIONAL_REVIEW": 0,
+          "BLOCK": 0
+        }
+      },
+      "color_shift": {
+        "label": "Color Shift",
+        "evaluated_skus": 24,
+        "mean_delta_e_2000": 18.69,
+        "max_delta_e_2000": 24.96,
+        "mean_composite_score": 55.62,
+        "shopping_eligible_pct": 0.0,
+        "verdicts": {
+          "PASS": 0,
+          "CONDITIONAL_REVIEW": 0,
+          "BLOCK": 24
+        }
+      },
+      "attribute_mismatch": {
+        "label": "Attribute Mismatch",
+        "evaluated_skus": 24,
+        "mean_delta_e_2000": 4.33,
+        "max_delta_e_2000": 5.16,
+        "mean_composite_score": 59.16,
+        "shopping_eligible_pct": 0.0,
+        "verdicts": {
+          "PASS": 0,
+          "CONDITIONAL_REVIEW": 0,
+          "BLOCK": 24
+        }
+      },
+      "logo_hallucination": {
+        "label": "Logo Hallucination",
+        "evaluated_skus": 24,
+        "mean_delta_e_2000": 2.04,
+        "max_delta_e_2000": 2.85,
+        "mean_composite_score": 64.31,
+        "shopping_eligible_pct": 0.0,
+        "verdicts": {
+          "PASS": 0,
+          "CONDITIONAL_REVIEW": 0,
+          "BLOCK": 24
+        }
+      },
+      "lighting_drift": {
+        "label": "Lighting Drift",
+        "evaluated_skus": 24,
+        "mean_delta_e_2000": 8.44,
+        "max_delta_e_2000": 10.69,
+        "mean_composite_score": 64.85,
+        "shopping_eligible_pct": 4.2,
+        "verdicts": {
+          "PASS": 1,
+          "CONDITIONAL_REVIEW": 0,
+          "BLOCK": 23
+        }
+      }
+    }
+  },
+  "hybrid_retrieval": {
+    "queries_benchmarked": 500,
+    "p50_ms": 0.5352,
+    "p95_ms": 1.7847,
+    "p99_ms": 4.7157
+  },
+  "serving_pareto": {
+    "optimal_configs_count": 6,
+    "dominated_configs_count": 1,
+    "interactive_knee_profile": "8-Step Distilled (FP8)",
+    "interactive_knee_p95_ms": 285,
+    "speedup_vs_20step_x": 3.12,
+    "cost_savings_vs_20step_pct": 67.5
+  }
+}

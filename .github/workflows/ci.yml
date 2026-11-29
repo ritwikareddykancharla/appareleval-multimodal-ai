@@ -1,0 +1,36 @@
+name: ApparelEval CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run unit and integration tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Run benchmark suite
+        run: python3 benchmarks/run_benchmarks.py
+
+      - name: Validate SVG XML and inline web JavaScript
+        run: |
+          python3 -c "import xml.etree.ElementTree as ET; ET.parse('docs/architecture.svg'); ET.parse('web/architecture.svg'); print('SVG XML valid')"
+          python3 -c "import re, pathlib; html = pathlib.Path('web/index.html').read_text(); m = re.search(r'<script>(.*?)</script>', html, re.S); pathlib.Path('/tmp/app_check.js').write_text(m.group(1))"
+          node --check /tmp/app_check.js

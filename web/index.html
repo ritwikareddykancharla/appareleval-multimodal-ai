@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ApparelEval — Multimodal GenAI Shopping Quality Gate &amp; Serving Pareto Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-mist: #f5f6f8;
+      --surface-white: #ffffff;
+      --surface-bezel: #f4f4f5;
+      --surface-subtle: #fafafa;
+      --stage-tint: #eef0ff;
+      --stage-ring: #dfe2ff;
+      --ink-midnight: #0f1424;
+      --ink-dark: #18181b;
+      --ink-body: #52525c;
+      --ink-muted: #71717b;
+      --ink-ghost: #9f9fa9;
+      --brand: #1d2ff5;
+      --brand-bright: #4352ff;
+      --brand-soft: #eef0ff;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --rose: #dc2626;
+      --rose-soft: #fef2f2;
+      --ring-hairline: rgba(15, 20, 36, 0.06);
+      --ring-strong: rgba(15, 20, 36, 0.11);
+      --ease-snappy: cubic-bezier(0.2, 0, 0, 1);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg-mist);
+      color: var(--ink-midnight);
+      font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .font-display { font-family: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .font-serif-italic { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; }
+    .mono { font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
+
+    /* Masked Line-by-Line Hero & Heading Reveals */
+    .line-mask { display: block; overflow: hidden; padding-bottom: 0.14em; margin-bottom: -0.1em; }
+    .line-inner {
+      display: block;
+      transform: translateY(112%);
+      opacity: 0;
+      transition: transform 0.82s var(--ease-spring), opacity 0.55s ease;
+      transition-delay: var(--d, 0ms);
+      will-change: transform, opacity;
+    }
+    .in-view .line-inner,
+    .hero-ready .line-inner { transform: translateY(0); opacity: 1; }
+
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(24px) scale(0.985);
+      transition: opacity 0.72s var(--ease-spring), transform 0.72s var(--ease-spring);
+      transition-delay: var(--d, 0ms);
+      will-change: opacity, transform;
+    }
+    .reveal-up.in-view,
+    .hero-ready .reveal-up { opacity: 1; transform: translateY(0) scale(1); }
+
+    .hero-bezel-perspective { perspective: 1400px; }
+    .hero-bezel {
+      transform: rotateX(6deg) translateY(36px) scale(0.97);
+      opacity: 0;
+      transform-origin: center top;
+      transition: transform 1.0s var(--ease-spring) 280ms, opacity 0.7s ease 240ms;
+      will-change: transform, opacity;
+    }
+    .hero-ready .hero-bezel { transform: rotateX(0deg) translateY(0) scale(1); opacity: 1; }
+
+    @keyframes liveDotPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5); }
+      60% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+    }
+    .live-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: #10b981;
+      display: inline-block; animation: liveDotPulse 2.2s infinite;
+    }
+
+    /* Floating Morphing Frosted Navbar */
+    .nav-wrap {
+      position: fixed; inset: 0 0 auto 0; z-index: 60;
+      display: flex; justify-content: center; padding: 20px 20px 0;
+      pointer-events: none; transition: padding 0.45s var(--ease-snappy);
+    }
+    .nav-wrap.scrolled { padding-top: 12px; }
+    .navbar {
+      pointer-events: auto; width: 100%; max-width: 1140px; height: 54px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 16px; border-radius: 16px;
+      background: transparent; border: 1px solid transparent;
+      transition: max-width 0.45s var(--ease-snappy), background 0.35s var(--ease-snappy),
+                  box-shadow 0.35s var(--ease-snappy), border-color 0.35s var(--ease-snappy);
+    }
+    .nav-wrap.scrolled .navbar {
+      max-width: 880px;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-color: var(--ring-hairline);
+      box-shadow: 0 12px 32px -12px rgba(15, 20, 36, 0.14);
+    }
+    .brand-link { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink-midnight); }
+    .brand-squircle {
+      width: 32px; height: 32px; border-radius: 9px; background: var(--brand); color: #ffffff;
+      display: grid; place-items: center; box-shadow: 0 4px 12px rgba(29, 47, 245, 0.28);
+    }
+    .brand-word { font-size: 18px; font-weight: 600; letter-spacing: -0.04em; }
+    .nav-links { display: flex; align-items: center; gap: 22px; }
+    .nav-links a {
+      text-decoration: none; color: var(--ink-body); font-size: 13.5px; font-weight: 500;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--ink-midnight); }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+
+    /* Buttons */
+    .btn-dark {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--ink-dark); color: #ffffff; text-decoration: none;
+      font-size: 13.5px; font-weight: 500; padding: 8px 15px; border-radius: 11px; border: none;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), 0 0 0 1px #09090b, 0 6px 16px -8px rgba(0,0,0,0.35);
+      cursor: pointer; transition: background 0.15s, transform 0.15s var(--ease-snappy);
+    }
+    .btn-dark:hover { background: #27272a; }
+    .btn-dark:active { transform: scale(0.97); }
+
+    .btn-brand {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--brand); color: #ffffff; text-decoration: none;
+      font-size: 13.5px; font-weight: 500; padding: 9px 16px; border-radius: 11px; border: none;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 8px 20px -10px rgba(29, 47, 245, 0.55);
+      cursor: pointer; transition: background 0.15s, transform 0.15s var(--ease-snappy);
+    }
+    .btn-brand:hover { background: var(--brand-bright); }
+    .btn-brand:active { transform: scale(0.97); }
+
+    .btn-soft {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      background: #ffffff; color: var(--ink-dark); text-decoration: none;
+      font-size: 13px; font-weight: 500; padding: 8px 14px; border-radius: 10px;
+      border: 1px solid var(--ring-strong); cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn-soft:hover { background: var(--surface-subtle); border-color: rgba(15, 20, 36, 0.22); }
+
+    .btn-hero-primary {
+      display: inline-flex; align-items: center; gap: 12px;
+      background: var(--ink-dark); color: #ffffff; text-decoration: none;
+      font-size: 14.5px; font-weight: 500; padding: 5px 5px 5px 20px; border-radius: 9999px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.15), 0 0 0 1px #09090b, 0 10px 24px -10px rgba(15,20,36,0.45);
+      transition: background 0.18s, transform 0.15s var(--ease-snappy);
+    }
+    .btn-hero-primary:hover { background: #27272a; }
+    .btn-hero-primary .arrow-disc {
+      width: 34px; height: 34px; border-radius: 50%; background: #ffffff; color: var(--ink-midnight);
+      display: grid; place-items: center; transition: transform 0.2s var(--ease-snappy);
+    }
+    .btn-hero-primary:hover .arrow-disc { transform: translateX(2px); }
+
+    .btn-hero-secondary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #ffffff; color: #27272a; text-decoration: none;
+      font-size: 14.5px; font-weight: 500; height: 44px; padding: 0 20px; border-radius: 9999px;
+      box-shadow: 0 0 0 1px rgba(9,9,11,0.1), 0 1px 2px rgba(9,9,11,0.06);
+      transition: box-shadow 0.18s, background 0.18s;
+    }
+    .btn-hero-secondary:hover { background: #fafafa; box-shadow: 0 0 0 1px rgba(9,9,11,0.18), 0 4px 10px rgba(9,9,11,0.06); }
+
+    /* Layout Container & Editorial Cards */
+    .page-shell { max-width: 1180px; margin: 0 auto; padding: 0 22px 96px; }
+
+    .eyebrow-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #ffffff; padding: 5px 14px 5px 10px; border-radius: 9999px;
+      border: 1px solid var(--ring-hairline);
+      box-shadow: 0 2px 8px rgba(15, 20, 36, 0.04);
+      font-size: 12.5px; font-weight: 500; color: var(--ink-body);
+    }
+
+    .card {
+      background: var(--surface-white);
+      border: 1px solid var(--ring-hairline);
+      border-radius: 28px;
+      box-shadow: 0 1px 2px rgba(15, 20, 36, 0.03), 0 16px 40px -24px rgba(15, 20, 36, 0.12);
+    }
+    .card-lg { border-radius: 34px; }
+    .card-pad { padding: 30px; }
+
+    /* Hero Section */
+    .hero { padding-top: 116px; text-align: center; }
+    .hero-title {
+      margin: 22px auto 0; max-width: 840px;
+      font-size: clamp(40px, 5.8vw, 66px); line-height: 1.04; letter-spacing: -0.04em;
+      font-weight: 600; color: var(--ink-midnight);
+    }
+    .hero-accent { color: var(--brand); font-size: 1.08em; padding: 0 2px; }
+    .hero-sub {
+      margin: 20px auto 0; max-width: 660px; font-size: 16.5px; line-height: 1.6; color: var(--ink-body);
+    }
+    .hero-ctas { margin-top: 28px; display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+
+    .kpi-strip {
+      margin-top: 36px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+      text-align: left;
+    }
+    .kpi-tile {
+      background: var(--surface-white); border: 1px solid var(--ring-hairline);
+      border-radius: 22px; padding: 20px 22px;
+      box-shadow: 0 8px 24px -18px rgba(15, 20, 36, 0.12);
+    }
+    .kpi-label { font-size: 12px; font-weight: 500; color: var(--ink-muted); letter-spacing: 0.01em; }
+    .kpi-value {
+      margin-top: 6px; font-size: 28px; font-weight: 600; letter-spacing: -0.03em; color: var(--ink-midnight);
+    }
+    .kpi-note { margin-top: 4px; font-size: 12px; color: var(--ink-body); }
+
+    /* Section Headers */
+    .section { margin-top: 64px; scroll-margin-top: 86px; }
+    .section-head {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 20px; flex-wrap: wrap; margin-bottom: 22px;
+    }
+    .section-h2 {
+      font-size: clamp(28px, 3.6vw, 40px); line-height: 1.1; letter-spacing: -0.035em;
+      font-weight: 600; color: var(--ink-midnight); margin-top: 10px;
+    }
+    .section-desc { max-width: 560px; font-size: 14.5px; color: var(--ink-body); }
+
+    /* Catalog Toolbar & Real Image Gallery */
+    .filter-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+      padding: 16px 20px; background: var(--surface-subtle);
+      border-bottom: 1px solid var(--ring-hairline);
+      border-radius: 28px 28px 0 0;
+    }
+    .search-input {
+      flex: 1 1 220px; height: 40px; padding: 0 14px; border-radius: 12px;
+      border: 1px solid var(--ring-strong); background: #ffffff; color: var(--ink-midnight);
+      font-size: 13.5px; font-family: inherit; outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .search-input:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(29, 47, 245, 0.12); }
+
+    .select-pill {
+      height: 40px; padding: 0 12px; border-radius: 12px;
+      border: 1px solid var(--ring-strong); background: #ffffff; color: var(--ink-dark);
+      font-size: 13px; font-family: inherit; cursor: pointer;
+    }
+    .color-filter-box {
+      display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px;
+      border-radius: 12px; border: 1px solid var(--ring-strong); background: #ffffff;
+      font-size: 12.5px; color: var(--ink-body);
+    }
+    .color-filter-box input[type="color"] {
+      width: 24px; height: 24px; border: none; border-radius: 6px; background: transparent; cursor: pointer;
+    }
+
+    .gallery-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 14px; padding: 22px;
+    }
+    .sku-card {
+      background: #ffffff; border: 1px solid var(--ring-hairline); border-radius: 18px;
+      overflow: hidden; cursor: pointer; text-align: left;
+      transition: transform 0.2s var(--ease-spring), border-color 0.2s, box-shadow 0.2s;
+      display: flex; flex-direction: column;
+    }
+    .sku-card:hover {
+      transform: translateY(-3px); border-color: rgba(29, 47, 245, 0.35);
+      box-shadow: 0 14px 28px -18px rgba(29, 47, 245, 0.28);
+    }
+    .sku-card.selected {
+      border-color: var(--brand); box-shadow: 0 0 0 2px rgba(29, 47, 245, 0.22);
+    }
+    .sku-img-wrap {
+      position: relative; background: #f8f9fb; aspect-ratio: 4 / 5;
+      display: grid; place-items: center; overflow: hidden;
+      border-bottom: 1px solid var(--ring-hairline);
+    }
+    .sku-img-wrap img {
+      width: 100%; height: 100%; object-fit: contain; padding: 8px;
+      transition: transform 0.3s var(--ease-out);
+    }
+    .sku-card:hover .sku-img-wrap img { transform: scale(1.04); }
+    .sku-swatch-pill {
+      position: absolute; bottom: 8px; left: 8px;
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 8px 3px 5px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94); border: 1px solid var(--ring-hairline);
+      font-size: 10.5px; color: var(--ink-dark);
+    }
+    .swatch-dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.14); }
+    .sku-de-tag {
+      position: absolute; top: 8px; right: 8px;
+      padding: 2px 7px; border-radius: 999px;
+      background: rgba(15, 20, 36, 0.82); color: #ffffff;
+      font-size: 10px;
+    }
+    .sku-meta { padding: 11px 12px 12px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+    .sku-name {
+      font-size: 12.5px; font-weight: 600; color: var(--ink-midnight); line-height: 1.3;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .sku-sub { font-size: 11px; color: var(--ink-muted); }
+
+    /* Quality Gate Studio Grid */
+    .gate-layout { display: grid; grid-template-columns: 380px 1fr; gap: 22px; }
+    .gate-left {
+      display: flex; flex-direction: column; gap: 16px;
+      padding: 24px; background: var(--surface-subtle);
+      border-right: 1px solid var(--ring-hairline);
+      border-radius: 34px 0 0 34px;
+    }
+    .gate-right { padding: 26px 28px; display: flex; flex-direction: column; gap: 20px; }
+
+    .selected-sku-banner {
+      display: flex; gap: 14px; align-items: center; padding: 14px;
+      background: #ffffff; border: 1px solid var(--ring-hairline); border-radius: 18px;
+    }
+    .selected-sku-banner img {
+      width: 68px; height: 84px; object-fit: contain; border-radius: 12px;
+      background: #f8f9fb; border: 1px solid var(--ring-hairline); padding: 4px;
+    }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .meta-chip {
+      font-size: 11px; padding: 2px 8px; border-radius: 999px;
+      background: var(--bg-mist); color: var(--ink-body); border: 1px solid var(--ring-hairline);
+    }
+
+    .mode-pills { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    .mode-btn {
+      width: 100%; text-align: left; padding: 11px 14px; border-radius: 14px;
+      border: 1px solid var(--ring-hairline); background: #ffffff; cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+    }
+    .mode-btn:hover { border-color: rgba(29, 47, 245, 0.3); }
+    .mode-btn.active {
+      border-color: var(--brand); background: var(--brand-soft);
+      box-shadow: 0 4px 12px -8px rgba(29, 47, 245, 0.35);
+    }
+    .mode-btn-title { font-size: 13px; font-weight: 600; color: var(--ink-midnight); }
+    .mode-btn-desc { font-size: 11.5px; color: var(--ink-body); margin-top: 2px; line-height: 1.35; }
+
+    .control-group {
+      background: #ffffff; border: 1px solid var(--ring-hairline); border-radius: 16px; padding: 14px;
+    }
+    .control-label {
+      display: flex; justify-content: space-between; font-size: 12px; font-weight: 500;
+      color: var(--ink-body); margin-bottom: 8px;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--brand); cursor: pointer; }
+
+    /* Verdict Header & CIELAB Swatch Drift Comparator */
+    .verdict-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      padding-bottom: 18px; border-bottom: 1px solid var(--ring-hairline);
+    }
+    .verdict-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .verdict-PASS { background: var(--emerald-soft); color: var(--emerald); border: 1px solid rgba(5, 150, 105, 0.25); }
+    .verdict-CONDITIONAL_REVIEW { background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(217, 119, 6, 0.25); }
+    .verdict-BLOCK { background: var(--rose-soft); color: var(--rose); border: 1px solid rgba(220, 38, 38, 0.25); }
+
+    .swatch-comparator {
+      display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; align-items: stretch;
+      background: var(--surface-subtle); border: 1px solid var(--ring-hairline);
+      border-radius: 22px; padding: 18px;
+    }
+    .swatch-panel {
+      background: #ffffff; border: 1px solid var(--ring-hairline); border-radius: 16px;
+      padding: 14px; display: flex; gap: 14px; align-items: center;
+    }
+    .swatch-block {
+      width: 68px; height: 68px; border-radius: 14px; flex-shrink: 0;
+      border: 1px solid rgba(15, 20, 36, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.28);
+    }
+    .swatch-center {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 0 10px; text-align: center;
+    }
+    .de-big { font-size: 28px; font-weight: 700; letter-spacing: -0.03em; }
+    .de-pass { color: var(--emerald); }
+    .de-fail { color: var(--rose); }
+
+    .jnd-track {
+      position: relative; height: 10px; border-radius: 999px; overflow: hidden;
+      background: linear-gradient(90deg, #10b981 0%, #34d399 24%, #f59e0b 36%, #ef4444 65%, #991b1b 100%);
+      margin-top: 10px;
+    }
+    .jnd-marker {
+      position: absolute; top: -3px; bottom: -3px; width: 4px; border-radius: 2px;
+      background: #0f1424; transition: left 0.35s var(--ease-spring);
+    }
+    .jnd-cap-line {
+      position: absolute; top: 0; bottom: 0; left: 30%; width: 2px;
+      background: rgba(255, 255, 255, 0.95);
+    }
+
+    /* 4-Axis Cards */
+    .axis-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .axis-card {
+      background: #ffffff; border: 1px solid var(--ring-hairline); border-radius: 18px; padding: 14px 16px;
+    }
+    .axis-title { font-size: 11.5px; color: var(--ink-muted); font-weight: 500; }
+    .axis-score { font-size: 24px; font-weight: 600; margin-top: 4px; letter-spacing: -0.02em; }
+    .axis-bar { height: 5px; border-radius: 999px; background: var(--bg-mist); margin-top: 8px; overflow: hidden; }
+    .axis-bar-fill { height: 100%; border-radius: 999px; transition: width 0.4s var(--ease-spring); }
+
+    /* Surface Policy Chips */
+    .surface-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+    .surface-card {
+      border-radius: 16px; padding: 12px; border: 1px solid var(--ring-hairline);
+      background: #ffffff;
+    }
+    .surface-card.eligible { border-color: rgba(5, 150, 105, 0.28); background: #f6fef9; }
+    .surface-card.blocked { border-color: rgba(220, 38, 38, 0.24); background: #fff7f7; }
+    .surface-name { font-size: 13px; font-weight: 600; color: var(--ink-midnight); }
+    .surface-state { font-size: 10.5px; font-weight: 600; margin-top: 4px; }
+    .surface-reason { font-size: 11px; color: var(--ink-body); margin-top: 4px; line-height: 1.3; }
+
+    /* Bedrock Critique Box */
+    .critique-box {
+      background: var(--stage-tint); border: 1px solid var(--stage-ring);
+      border-radius: 20px; padding: 18px 20px;
+    }
+    .critique-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .critique-text { margin-top: 10px; font-size: 13.8px; color: var(--ink-midnight); line-height: 1.6; }
+
+    /* Pareto Section */
+    .pareto-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 22px; align-items: stretch; }
+    .pareto-svg-wrap {
+      background: var(--surface-subtle); border: 1px solid var(--ring-hairline);
+      border-radius: 22px; padding: 16px;
+    }
+    .pareto-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 14px; }
+    .pareto-table th {
+      text-align: left; padding: 8px 10px; color: var(--ink-muted); font-weight: 500;
+      border-bottom: 1px solid var(--ring-hairline);
+    }
+    .pareto-table td { padding: 9px 10px; border-bottom: 1px solid var(--ring-hairline); }
+    .pareto-table tr.is-recommended { background: var(--brand-soft); }
+    .pareto-table tr.is-dominated { opacity: 0.62; }
+
+    /* Corpus Rollups */
+    .rollup-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .bar-row { display: grid; grid-template-columns: 112px 1fr 78px; align-items: center; gap: 10px; margin-top: 9px; font-size: 12.5px; }
+    .bar-track { height: 8px; border-radius: 999px; background: var(--bg-mist); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; background: var(--brand); }
+
+    /* Pan/Zoom Excalidraw Board */
+    .board-toolbar {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      padding: 14px 20px; border-bottom: 1px solid var(--ring-hairline);
+      background: var(--surface-subtle); border-radius: 28px 28px 0 0;
+    }
+    .board-viewport {
+      position: relative; height: 540px; overflow: hidden; background: #fcfcfa;
+      border-radius: 0 0 28px 28px; cursor: grab; user-select: none;
+    }
+    .board-viewport:active { cursor: grabbing; }
+    .board-stage {
+      transform-origin: 0 0; width: 1600px; height: 860px; will-change: transform;
+    }
+    .board-stage img { width: 100%; height: 100%; display: block; pointer-events: none; }
+
+    footer {
+      margin-top: 68px; padding-top: 28px; border-top: 1px solid var(--ring-hairline);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
+      color: var(--ink-muted); font-size: 13px;
+    }
+
+    @media (max-width: 980px) {
+      .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+      .gate-layout { grid-template-columns: 1fr; }
+      .gate-left { border-right: none; border-bottom: 1px solid var(--ring-hairline); border-radius: 34px 34px 0 0; }
+      .axis-grid { grid-template-columns: repeat(2, 1fr); }
+      .surface-grid { grid-template-columns: repeat(2, 1fr); }
+      .pareto-grid { grid-template-columns: 1fr; }
+      .rollup-grid { grid-template-columns: 1fr; }
+      .swatch-comparator { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-wrap" id="navWrap">
+    <nav class="navbar" aria-label="Primary navigation">
+      <a class="brand-link" href="#top">
+        <span class="brand-squircle" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l7 4v10l-7 4-7-4V7l7-4z"/>
+            <path d="M12 12l7-4"/>
+            <path d="M12 12v9"/>
+            <path d="M12 12L5 8"/>
+          </svg>
+        </span>
+        <span class="brand-word font-display">ApparelEval</span>
+      </a>
+      <div class="nav-links">
+        <a href="#catalog">HF Catalog</a>
+        <a href="#gate">Quality Gate</a>
+        <a href="#pareto">Serving Pareto</a>
+        <a href="#benchmarks">44K Benchmarks</a>
+        <a href="#architecture">Architecture</a>
+      </div>
+      <div class="nav-actions">
+        <a class="btn-dark" href="#gate">
+          <span>Run Gate</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <main class="page-shell" id="top">
+    <!-- Hero -->
+    <section class="hero" id="heroSection">
+      <div class="reveal-up" style="--d: 40ms;">
+        <span class="eyebrow-pill">
+          <span class="live-dot"></span>
+          <span>Multimodal GenAI Shopping Quality Gate · 44,072 Real HF Apparel SKUs</span>
+        </span>
+      </div>
+
+      <h1 class="hero-title font-display">
+        <span class="line-mask"><span class="line-inner" style="--d: 90ms;">Ship virtual try-on creatives</span></span>
+        <span class="line-mask"><span class="line-inner" style="--d: 180ms;">without <span class="font-serif-italic hero-accent">color drift</span> or defects.</span></span>
+      </h1>
+
+      <p class="hero-sub reveal-up" style="--d: 240ms;">
+        Exact CIELAB &amp; CIEDE2000 garment dye verification grounded in real Hugging Face product pixels,
+        structured feed alignment, multi-surface policy gating across Search, Shopping, Ads, YouTube, and Chrome,
+        and a serving quality-vs-latency Pareto optimizer.
+      </p>
+
+      <div class="hero-ctas reveal-up" style="--d: 300ms;">
+        <a class="btn-hero-primary" href="#gate">
+          <span>Inspect Live Quality Gate</span>
+          <span class="arrow-disc" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </span>
+        </a>
+        <a class="btn-hero-secondary" href="#pareto">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          <span>Explore Serving Pareto</span>
+        </a>
+      </div>
+
+      <div class="hero-bezel-perspective">
+        <div class="kpi-strip hero-bezel" id="heroKpis">
+          <div class="kpi-tile">
+            <div class="kpi-label">HF Fashion Corpus</div>
+            <div class="kpi-value font-display mono" id="kpiTotalSkus">44,072</div>
+            <div class="kpi-note" id="kpiCorpusSub">2 Parquet shards · 32.5 ms DuckDB rollup</div>
+          </div>
+          <div class="kpi-tile">
+            <div class="kpi-label">CIEDE2000 Engine</div>
+            <div class="kpi-value font-display mono" id="kpiColorOps">226.2K/s</div>
+            <div class="kpi-note" id="kpiColorSub">p95 4.0 us · Rejects dE &gt; 6.0 JND</div>
+          </div>
+          <div class="kpi-tile">
+            <div class="kpi-label">4-Axis Gate Throughput</div>
+            <div class="kpi-value font-display mono" id="kpiGateOps">21.8K/s</div>
+            <div class="kpi-note" id="kpiGateSub">p95 0.11 ms · 100% drift block rate</div>
+          </div>
+          <div class="kpi-tile">
+            <div class="kpi-label">8-Step Distilled Knee</div>
+            <div class="kpi-value font-display mono" id="kpiParetoSpeed">3.12x</div>
+            <div class="kpi-note" id="kpiParetoSub">285 ms p95 · 67.5% lower GPU spend</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Real HF Fashion Catalog & Hybrid Retriever -->
+    <section class="section" id="catalog">
+      <div class="section-head reveal-up">
+        <div>
+          <span class="eyebrow-pill">01 · Visual-Color + Attribute Hybrid Retriever</span>
+          <h2 class="section-h2 font-display">Real merchant apparel pixels, indexed in CIELAB.</h2>
+        </div>
+        <p class="section-desc">
+          24 real fashion garments sampled across Apparel, Footwear, and Accessories from
+          <span class="mono">ashraq/fashion-product-images-small</span> with foreground Lab centroids extracted directly from image pixels.
+          Click any SKU to inspect it in the live Quality Gate.
+        </p>
+      </div>
+
+      <div class="card reveal-up">
+        <div class="filter-bar">
+          <input class="search-input" id="catalogQuery" type="text" placeholder="Search garments (e.g. navy shirt, red dress, sports shoes, watch)..." />
+          <select class="select-pill" id="filterCategory" aria-label="Category filter">
+            <option value="all">All Categories</option>
+            <option value="Apparel">Apparel</option>
+            <option value="Footwear">Footwear</option>
+            <option value="Accessories">Accessories</option>
+          </select>
+          <select class="select-pill" id="filterGender" aria-label="Gender filter">
+            <option value="all">All Genders</option>
+            <option value="Men">Men</option>
+            <option value="Women">Women</option>
+            <option value="Unisex">Unisex</option>
+          </select>
+          <label class="color-filter-box">
+            <input type="checkbox" id="enableColorFilter" />
+            <span>Match Swatch</span>
+            <input type="color" id="targetColorPicker" value="#244075" aria-label="Target swatch color" />
+            <span class="mono" id="targetColorHex">#244075</span>
+          </label>
+          <button class="btn-soft" id="resetCatalogBtn" type="button">Reset</button>
+        </div>
+
+        <div class="gallery-grid" id="catalogGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Section 2: Live 4-Axis Multimodal Quality Gate & CIELAB Comparator -->
+    <section class="section" id="gate">
+      <div class="section-head reveal-up">
+        <div>
+          <span class="eyebrow-pill">02 · Live Multimodal Quality Gate</span>
+          <h2 class="section-h2 font-display">Perceptual CIELAB drift &amp; 5-surface policy check.</h2>
+        </div>
+        <p class="section-desc">
+          Simulate realistic diffusion try-on failure modes against the selected SKU's real pixel Lab centroid.
+          Shopping and Paid Ads automatically block shifts exceeding <span class="mono">dE00 &gt; 6.0 JND</span> or brand insignia warping.
+        </p>
+      </div>
+
+      <div class="card card-lg reveal-up">
+        <div class="gate-layout">
+          <div class="gate-left">
+            <div class="selected-sku-banner">
+              <img id="gateSkuImg" src="thumbs/sku_15970.jpg" alt="Selected garment" />
+              <div>
+                <div class="mono" style="font-size:11px; color:var(--ink-muted);" id="gateSkuId">SKU #15970</div>
+                <div style="font-size:14px; font-weight:600; line-height:1.3; margin-top:2px;" id="gateSkuTitle">Loading garment...</div>
+                <div class="tag-row" id="gateSkuTags"></div>
+              </div>
+            </div>
+
+            <div>
+              <div style="font-size:12px; font-weight:600; color:var(--ink-muted); margin-bottom:8px; text-transform:uppercase; letter-spacing:0.04em;">
+                Perturbation Scenario
+              </div>
+              <div class="mode-pills" id="perturbationList"></div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>Perturbation Severity</span>
+                <span class="mono" id="severityVal">1.00x</span>
+              </div>
+              <input type="range" id="severitySlider" min="0.4" max="1.8" step="0.05" value="1.0" />
+              <div class="control-label" style="margin-top:14px;">
+                <span>Optional Custom Candidate Swatch</span>
+                <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
+                  <input type="checkbox" id="useCustomHex" />
+                  <span>Override</span>
+                </label>
+              </div>
+              <div style="display:flex; align-items:center; gap:10px;">
+                <input type="color" id="customCandidatePicker" value="#3d7c8a" style="width:36px; height:32px; border:1px solid var(--ring-strong); border-radius:8px; background:#fff; cursor:pointer;" />
+                <span class="mono" style="font-size:12.5px; color:var(--ink-body);" id="customCandidateHex">#3d7c8a</span>
+              </div>
+            </div>
+
+            <button class="btn-brand" id="runCritiqueBtn" type="button" style="width:100%;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 1 4 4v2h2a4 4 0 0 1 0 8h-2v2a4 4 0 0 1-8 0v-2H6a4 4 0 0 1 0-8h2V6a4 4 0 0 1 4-4z"/></svg>
+              <span>Run Live Bedrock Nova Critique</span>
+            </button>
+          </div>
+
+          <div class="gate-right">
+            <div class="verdict-row">
+              <div>
+                <div style="font-size:12px; color:var(--ink-muted); font-weight:500;">Quality Gate Decision</div>
+                <div style="display:flex; align-items:center; gap:12px; margin-top:6px;">
+                  <span class="verdict-badge verdict-PASS" id="gateVerdictBadge">PASS</span>
+                  <span class="mono" style="font-size:22px; font-weight:700;" id="gateCompositeScore">96.8 / 100</span>
+                </div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:12px; color:var(--ink-muted);">Active Scenario</div>
+                <div style="font-size:14px; font-weight:600; margin-top:2px;" id="gateScenarioName">Clean Try-On</div>
+              </div>
+            </div>
+
+            <!-- Side-by-side CIELAB Swatch Drift Comparator -->
+            <div class="swatch-comparator">
+              <div class="swatch-panel">
+                <div class="swatch-block" id="srcSwatchBlock"></div>
+                <div>
+                  <div style="font-size:11.5px; color:var(--ink-muted); font-weight:600;">Ground-Truth HF Pixels</div>
+                  <div class="mono" style="font-size:14px; font-weight:600; margin-top:2px;" id="srcHexLabel">#2b4570</div>
+                  <div class="mono" style="font-size:11px; color:var(--ink-body); margin-top:3px;" id="srcLabLabel">L* 30.1 · a* 2.4 · b* -24.8</div>
+                </div>
+              </div>
+
+              <div class="swatch-center">
+                <div style="font-size:11px; color:var(--ink-muted); font-weight:600;">CIEDE2000 Drift</div>
+                <div class="de-big mono de-pass" id="de2000Value">1.25</div>
+                <div class="mono" style="font-size:11px; color:var(--ink-body);" id="de76Value">CIE76: 1.44</div>
+                <div style="font-size:11px; font-weight:600; margin-top:2px;" id="deBandLabel">Studio Match</div>
+              </div>
+
+              <div class="swatch-panel">
+                <div class="swatch-block" id="candSwatchBlock"></div>
+                <div>
+                  <div style="font-size:11.5px; color:var(--ink-muted); font-weight:600;">Generated Try-On Variant</div>
+                  <div class="mono" style="font-size:14px; font-weight:600; margin-top:2px;" id="candHexLabel">#2e4874</div>
+                  <div class="mono" style="font-size:11px; color:var(--ink-body); margin-top:3px;" id="candLabLabel">dL +1.1 · da +0.5 · db +0.8</div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:11.5px; color:var(--ink-muted);">
+                <span>0.0 JND (Exact)</span>
+                <span class="mono" style="color:var(--ink-midnight); font-weight:600;">Shopping Cap: 6.0 JND</span>
+                <span>20.0+ JND (Severe)</span>
+              </div>
+              <div class="jnd-track">
+                <div class="jnd-cap-line" title="6.0 JND Shopping Rejection Threshold"></div>
+                <div class="jnd-marker" id="jndMarker" style="left: 6%;"></div>
+              </div>
+            </div>
+
+            <!-- 4-Axis Scorecards -->
+            <div class="axis-grid" id="axisGrid"></div>
+
+            <!-- 5-Surface Eligibility Matrix -->
+            <div>
+              <div style="font-size:12px; font-weight:600; color:var(--ink-muted); margin-bottom:10px; text-transform:uppercase; letter-spacing:0.04em;">
+                Multi-Surface Eligibility Matrix
+              </div>
+              <div class="surface-grid" id="surfaceGrid"></div>
+            </div>
+
+            <!-- Live Bedrock Nova Policy Critique -->
+            <div class="critique-box" id="critiqueBox">
+              <div class="critique-head">
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                  <span style="font-size:13px; font-weight:600; color:var(--ink-midnight);">Multimodal Policy Critique</span>
+                </div>
+                <span class="mono" style="font-size:11px; color:var(--brand);" id="critiqueMeta">Click "Run Live Bedrock Nova Critique" for us.amazon.nova-lite-v1:0</span>
+              </div>
+              <p class="critique-text" id="critiqueText">
+                Select any real HF garment and perturbation above, then trigger Amazon Bedrock Nova Lite for a live surface-policy audit and serving remediation recommendation.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive SVG Serving Latency-vs-Quality Pareto Studio -->
+    <section class="section" id="pareto">
+      <div class="section-head reveal-up">
+        <div>
+          <span class="eyebrow-pill">03 · Serving Quality-vs-Latency Pareto Optimizer</span>
+          <h2 class="section-h2 font-display">Choose the exact diffusion step tier for every surface SLA.</h2>
+        </div>
+        <p class="section-desc">
+          Compare <span class="mono">20-Step Diffusion</span>, <span class="mono">8-Step Distilled (FP8)</span>, and
+          <span class="mono">4-Step Consistency / LCM</span> across p95 latency, cost per 1M impressions, CLIP attribute alignment, and human preference win rate.
+        </p>
+      </div>
+
+      <div class="card card-pad reveal-up">
+        <div class="pareto-grid">
+          <div class="pareto-svg-wrap">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <span style="font-size:13px; font-weight:600;">Pareto Frontier: p95 Latency (ms) vs Human Preference Win Rate (%)</span>
+              <span class="mono" style="font-size:11px; color:var(--ink-muted);">Click any point to inspect</span>
+            </div>
+            <svg id="paretoSvg" viewBox="0 0 640 360" width="100%" height="auto" role="img" aria-label="Serving Quality vs Latency Pareto Chart"></svg>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div class="control-group">
+              <div class="control-label">
+                <span>Surface Max p95 Latency SLA</span>
+                <span class="mono" id="slaLatencyVal">320 ms</span>
+              </div>
+              <input type="range" id="slaLatencySlider" min="100" max="950" step="10" value="320" />
+
+              <div class="control-label" style="margin-top:14px;">
+                <span>Min Human Preference Win Rate</span>
+                <span class="mono" id="slaWinVal">85.0%</span>
+              </div>
+              <input type="range" id="slaWinSlider" min="65" max="95" step="1" value="85" />
+            </div>
+
+            <div class="card" style="padding:18px 20px; border-radius:20px; background:var(--brand-soft); border-color:var(--stage-ring);">
+              <div style="font-size:11.5px; font-weight:600; color:var(--brand); text-transform:uppercase; letter-spacing:0.04em;" id="paretoRecStatus">
+                OPTIMAL SLA MATCH
+              </div>
+              <div class="font-display" style="font-size:21px; font-weight:600; margin-top:4px;" id="paretoRecName">
+                8-Step Distilled (FP8)
+              </div>
+              <div class="mono" style="font-size:12.5px; color:var(--ink-body); margin-top:6px;" id="paretoRecMetrics">
+                p95: 285 ms · $1,340 / 1M · CLIP 93.6% · Win 89.8%
+              </div>
+              <div style="font-size:12.5px; color:var(--ink-midnight); margin-top:8px;" id="paretoRecNotes"></div>
+              <div class="tag-row" style="margin-top:10px;" id="paretoRecBadges"></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table class="pareto-table" id="paretoTable">
+            <thead>
+              <tr>
+                <th>Serving Profile</th>
+                <th>Steps / Precision</th>
+                <th>p95 Latency</th>
+                <th>Cost / 1M</th>
+                <th>CLIP Align</th>
+                <th>Color Gate Pass</th>
+                <th>Human Pref Win</th>
+                <th>Frontier</th>
+              </tr>
+            </thead>
+            <tbody id="paretoTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: 44,072-SKU HF Corpus Rollups & Benchmarks -->
+    <section class="section" id="benchmarks">
+      <div class="section-head reveal-up">
+        <div>
+          <span class="eyebrow-pill">04 · Full 44,072-SKU Parquet Telemetry</span>
+          <h2 class="section-h2 font-display">Measured on the complete Hugging Face apparel corpus.</h2>
+        </div>
+        <p class="section-desc">
+          Exact corpus distributions computed via DuckDB over both Parquet shards (<span class="mono">258.92 MiB</span> / <span class="mono">44,072</span> SKUs)
+          plus full 5-scenario Quality Gate verification metrics.
+        </p>
+      </div>
+
+      <div class="rollup-grid reveal-up">
+        <div class="card card-pad">
+          <div style="font-size:15px; font-weight:600;">Master Category Distribution (44,072 SKUs)</div>
+          <div style="font-size:12.5px; color:var(--ink-muted); margin-top:2px;">Real Parquet aggregation across 7 master categories</div>
+          <div id="rollupCategoryBars" style="margin-top:14px;"></div>
+        </div>
+
+        <div class="card card-pad">
+          <div style="font-size:15px; font-weight:600;">Top Merchant Base Colours (46 Distinct)</div>
+          <div style="font-size:12.5px; color:var(--ink-muted); margin-top:2px;">Primary color taxonomy driving CIELAB JND evaluation</div>
+          <div id="rollupColorBars" style="margin-top:14px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Interactive Pan/Zoom Excalidraw Architecture Board -->
+    <section class="section" id="architecture">
+      <div class="section-head reveal-up">
+        <div>
+          <span class="eyebrow-pill">05 · System Architecture Board</span>
+          <h2 class="section-h2 font-display">End-to-end multimodal quality gate &amp; serverless edge.</h2>
+        </div>
+        <p class="section-desc">
+          Drag to pan and use the zoom controls to inspect how Hugging Face Parquet ingestion, CIELAB extraction,
+          the 4-axis Quality Gate, Pareto serving tiers, and Bedrock Nova critique connect.
+        </p>
+      </div>
+
+      <div class="card reveal-up">
+        <div class="board-toolbar">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <button class="btn-soft" id="zoomOutBtn" type="button">Zoom -</button>
+            <span class="mono" style="font-size:12.5px; min-width:52px; text-align:center;" id="zoomLabel">70%</span>
+            <button class="btn-soft" id="zoomInBtn" type="button">Zoom +</button>
+            <button class="btn-soft" id="zoomResetBtn" type="button">Fit Board</button>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <a class="btn-soft" href="architecture.svg" target="_blank" rel="noopener">Open SVG</a>
+            <a class="btn-soft" href="architecture.excalidraw" download="appareleval-architecture.excalidraw">Download .excalidraw</a>
+          </div>
+        </div>
+        <div class="board-viewport" id="boardViewport">
+          <div class="board-stage" id="boardStage">
+            <img src="architecture.svg" alt="ApparelEval Excalidraw Architecture Board" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        <strong class="font-display" style="color:var(--ink-midnight);">ApparelEval</strong>
+        <span> · Production Multimodal GenAI Shopping Quality Gate &amp; Serving Pareto Studio</span>
+      </div>
+      <div class="mono" style="font-size:12px;">
+        Dataset: ashraq/fashion-product-images-small (44,072 SKUs) · AWS Serverless Edge + Bedrock Nova Lite
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const state = {
+        overview: null,
+        skus: [],
+        selectedSkuId: null,
+        perturbation: 'clean_tryon',
+        severity: 1.0,
+        useCustomHex: false,
+        customHex: '#3d7c8a',
+        paretoFrontier: [],
+        recommendedId: 'distilled_8_fp8',
+        zoom: 0.7,
+        panX: 18,
+        panY: 16
+      };
+
+      function parseHashState() {
+        const raw = (window.location.hash || '').replace(/^#/, '');
+        if (!raw || !raw.includes('=')) return;
+        const params = new URLSearchParams(raw);
+        if (params.get('sku')) state.selectedSkuId = Number(params.get('sku')) || params.get('sku');
+        if (params.get('mode')) state.perturbation = params.get('mode');
+        if (params.get('sev')) state.severity = Math.max(0.4, Math.min(1.8, parseFloat(params.get('sev')) || 1.0));
+      }
+
+      function syncHashState() {
+        if (!state.selectedSkuId) return;
+        const params = new URLSearchParams();
+        params.set('sku', String(state.selectedSkuId));
+        params.set('mode', state.perturbation);
+        params.set('sev', state.severity.toFixed(2));
+        window.history.replaceState(null, '', '#' + params.toString());
+      }
+
+      async function apiGet(url) {
+        const resp = await fetch(url, { headers: { Accept: 'application/json' } });
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        return resp.json();
+      }
+
+      async function apiPost(url, payload) {
+        const resp = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        return resp.json();
+      }
+
+      function escHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderCatalog(items) {
+        const grid = document.getElementById('catalogGrid');
+        if (!items || !items.length) {
+          grid.innerHTML = '<div style="grid-column:1/-1; padding:32px; text-align:center; color:var(--ink-muted);">No matching SKUs found. Try broadening the search or clearing the color swatch filter.</div>';
+          return;
+        }
+        grid.innerHTML = items.map(function (sku) {
+          const selected = String(sku.id) === String(state.selectedSkuId) ? ' selected' : '';
+          const deBadge = sku.color_delta_e != null
+            ? '<span class="sku-de-tag mono">dE ' + Number(sku.color_delta_e).toFixed(1) + '</span>'
+            : '';
+          return (
+            '<button type="button" class="sku-card' + selected + '" data-sku-id="' + escHtml(sku.id) + '">' +
+              '<div class="sku-img-wrap">' +
+                '<img src="' + escHtml(sku.thumb) + '" alt="' + escHtml(sku.productDisplayName) + '" loading="lazy" />' +
+                deBadge +
+                '<span class="sku-swatch-pill mono">' +
+                  '<span class="swatch-dot" style="background:' + escHtml(sku.dominant_hex) + ';"></span>' +
+                  escHtml(sku.dominant_hex) +
+                '</span>' +
+              '</div>' +
+              '<div class="sku-meta">' +
+                '<div class="sku-name">' + escHtml(sku.productDisplayName) + '</div>' +
+                '<div class="sku-sub">' + escHtml(sku.gender) + ' · ' + escHtml(sku.articleType) + ' · ' + escHtml(sku.baseColour) + '</div>' +
+              '</div>' +
+            '</button>'
+          );
+        }).join('');
+
+        grid.querySelectorAll('.sku-card').forEach(function (card) {
+          card.addEventListener('click', function () {
+            state.selectedSkuId = Number(card.getAttribute('data-sku-id'));
+            syncHashState();
+            grid.querySelectorAll('.sku-card').forEach(function (c) { c.classList.remove('selected'); });
+            card.classList.add('selected');
+            evaluateCurrentGate();
+          });
+        });
+      }
+
+      async function runCatalogSearch() {
+        const query = document.getElementById('catalogQuery').value.trim();
+        const category = document.getElementById('filterCategory').value;
+        const gender = document.getElementById('filterGender').value;
+        const useColor = document.getElementById('enableColorFilter').checked;
+        const targetHex = useColor ? document.getElementById('targetColorPicker').value : null;
+        try {
+          const data = await apiPost('/api/catalog/search', {
+            query: query,
+            category: category,
+            gender: gender,
+            target_hex: targetHex,
+            limit: 24
+          });
+          renderCatalog(data.results || []);
+        } catch (_err) {
+          renderCatalog(state.skus);
+        }
+      }
+
+      function renderPerturbationButtons(modes) {
+        const wrap = document.getElementById('perturbationList');
+        wrap.innerHTML = modes.map(function (m) {
+          const active = m.id === state.perturbation ? ' active' : '';
+          return (
+            '<button type="button" class="mode-btn' + active + '" data-mode="' + escHtml(m.id) + '">' +
+              '<div class="mode-btn-title">' + escHtml(m.label) + '</div>' +
+              '<div class="mode-btn-desc">' + escHtml(m.description) + '</div>' +
+            '</button>'
+          );
+        }).join('');
+
+        wrap.querySelectorAll('.mode-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.perturbation = btn.getAttribute('data-mode');
+            syncHashState();
+            wrap.querySelectorAll('.mode-btn').forEach(function (b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+            evaluateCurrentGate();
+          });
+        });
+      }
+
+      function renderGateResult(res) {
+        const sku = res.sku;
+        const color = res.axes.color_fidelity;
+        const attr = res.axes.attribute_consistency;
+        const art = res.axes.artifact_integrity;
+        const surf = res.axes.surface_policy;
+
+        document.getElementById('gateSkuImg').src = sku.thumb || '';
+        document.getElementById('gateSkuImg').alt = sku.productDisplayName || 'Selected garment';
+        document.getElementById('gateSkuId').textContent = 'SKU #' + sku.id + ' · ' + sku.masterCategory;
+        document.getElementById('gateSkuTitle').textContent = sku.productDisplayName;
+        document.getElementById('gateSkuTags').innerHTML = [
+          sku.articleType, sku.baseColour, sku.gender, sku.season, sku.usage
+        ].map(function (t) {
+          return '<span class="meta-chip">' + escHtml(t) + '</span>';
+        }).join('');
+
+        const badge = document.getElementById('gateVerdictBadge');
+        badge.className = 'verdict-badge verdict-' + res.verdict;
+        badge.textContent = res.verdict.replace('_', ' ');
+        document.getElementById('gateCompositeScore').textContent = Number(res.composite_score).toFixed(1) + ' / 100';
+        document.getElementById('gateScenarioName').textContent = res.perturbation_label + ' (' + Number(res.severity).toFixed(2) + 'x)';
+
+        // CIELAB Swatch Drift Comparator
+        document.getElementById('srcSwatchBlock').style.background = color.source_hex;
+        document.getElementById('candSwatchBlock').style.background = color.candidate_hex;
+        document.getElementById('srcHexLabel').textContent = color.source_hex.toUpperCase();
+        document.getElementById('candHexLabel').textContent = color.candidate_hex.toUpperCase();
+        document.getElementById('srcLabLabel').textContent =
+          'L* ' + color.source_lab.L.toFixed(1) + ' · a* ' + color.source_lab.a.toFixed(1) + ' · b* ' + color.source_lab.b.toFixed(1);
+        document.getElementById('candLabLabel').textContent =
+          'dL ' + (color.delta_lab.dL >= 0 ? '+' : '') + color.delta_lab.dL.toFixed(1) +
+          ' · da ' + (color.delta_lab.da >= 0 ? '+' : '') + color.delta_lab.da.toFixed(1) +
+          ' · db ' + (color.delta_lab.db >= 0 ? '+' : '') + color.delta_lab.db.toFixed(1);
+
+        const deVal = document.getElementById('de2000Value');
+        deVal.textContent = Number(color.delta_e_2000).toFixed(2);
+        deVal.className = 'de-big mono ' + (color.passed ? 'de-pass' : 'de-fail');
+        document.getElementById('de76Value').textContent = 'CIE76: ' + Number(color.delta_e_76).toFixed(2);
+        document.getElementById('deBandLabel').textContent = color.label;
+
+        const markerPct = Math.max(1, Math.min(98, (Number(color.delta_e_2000) / 20.0) * 100.0));
+        document.getElementById('jndMarker').style.left = markerPct.toFixed(1) + '%';
+
+        // 4 Axis cards
+        const axes = [
+          { title: 'Color Fidelity', score: color.fidelity_score, ok: color.passed, note: 'dE00 ' + Number(color.delta_e_2000).toFixed(2) + ' / 6.0' },
+          { title: 'Attribute Parity', score: attr.score, ok: attr.passed, note: attr.mismatched_fields.length ? 'Drift: ' + attr.mismatched_fields.join(', ') : '5/5 feed fields match' },
+          { title: 'Artifact Integrity', score: art.score, ok: art.passed, note: art.defect_flags.length ? art.defect_flags.length + ' defect flag(s)' : 'Logo & hands clean' },
+          { title: 'Surface Policy', score: surf.score, ok: surf.eligible_count === surf.total_surfaces, note: surf.eligible_count + '/' + surf.total_surfaces + ' surfaces eligible' }
+        ];
+        document.getElementById('axisGrid').innerHTML = axes.map(function (ax) {
+          const barColor = ax.ok ? '#059669' : (ax.score >= 70 ? '#d97706' : '#dc2626');
+          return (
+            '<div class="axis-card">' +
+              '<div class="axis-title">' + escHtml(ax.title) + '</div>' +
+              '<div class="axis-score mono">' + Number(ax.score).toFixed(1) + '</div>' +
+              '<div class="axis-bar"><div class="axis-bar-fill" style="width:' + Math.min(100, ax.score) + '%; background:' + barColor + ';"></div></div>' +
+              '<div style="font-size:11px; color:var(--ink-body); margin-top:6px;">' + escHtml(ax.note) + '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        // 5-Surface Eligibility Matrix
+        const surfaceOrder = ['Search', 'Shopping', 'Ads', 'YouTube', 'Chrome'];
+        document.getElementById('surfaceGrid').innerHTML = surfaceOrder.map(function (name) {
+          const s = surf.surfaces[name];
+          const cls = s.eligible ? 'eligible' : 'blocked';
+          const stateColor = s.eligible ? 'var(--emerald)' : 'var(--rose)';
+          const reason = s.eligible ? ('Cap dE <= ' + s.max_delta_e.toFixed(1)) : s.reasons[0];
+          return (
+            '<div class="surface-card ' + cls + '">' +
+              '<div class="surface-name">' + escHtml(name) + '</div>' +
+              '<div class="surface-state mono" style="color:' + stateColor + ';">' + escHtml(s.status) + '</div>' +
+              '<div class="surface-reason">' + escHtml(reason) + '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      async function evaluateCurrentGate() {
+        if (!state.selectedSkuId) return;
+        const body = {
+          sku_id: state.selectedSkuId,
+          perturbation: state.perturbation,
+          severity: state.severity,
+          custom_candidate_hex: state.useCustomHex ? state.customHex : null
+        };
+        try {
+          const res = await apiPost('/api/gate/evaluate', body);
+          renderGateResult(res);
+        } catch (_err) {
+          // Graceful static fallback
+        }
+      }
+
+      async function runLiveCritique() {
+        const btn = document.getElementById('runCritiqueBtn');
+        const meta = document.getElementById('critiqueMeta');
+        const text = document.getElementById('critiqueText');
+        btn.disabled = true;
+        meta.textContent = 'Querying us.amazon.nova-lite-v1:0...';
+        try {
+          const res = await apiPost('/api/gate/critique', {
+            sku_id: state.selectedSkuId,
+            perturbation: state.perturbation,
+            severity: state.severity,
+            custom_candidate_hex: state.useCustomHex ? state.customHex : null
+          });
+          if (res.evaluation) renderGateResult(res.evaluation);
+          const cr = res.critique;
+          const badgeLabel = cr.source === 'amazon_bedrock'
+            ? ('Live Amazon Bedrock · ' + cr.model_id + ' · ' + cr.latency_ms + ' ms')
+            : ('Deterministic Policy Engine · ' + cr.latency_ms + ' ms');
+          meta.textContent = badgeLabel;
+          text.textContent = cr.summary + ' Action: ' + cr.recommended_serving_action;
+        } catch (err) {
+          meta.textContent = 'Critique unavailable';
+          text.textContent = 'Could not reach /api/gate/critique (' + err.message + ').';
+        } finally {
+          btn.disabled = false;
+        }
+      }
+
+      function renderParetoChart(frontier, recommendedId, maxP95, minWin) {
+        const svg = document.getElementById('paretoSvg');
+        const W = 640, H = 360;
+        const padL = 58, padR = 24, padT = 22, padB = 46;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+
+        const minX = 0, maxX = 1200;
+        const minY = 60, maxY = 100;
+        function sx(ms) { return padL + ((ms - minX) / (maxX - minX)) * plotW; }
+        function sy(win) { return padT + plotH - ((win - minY) / (maxY - minY)) * plotH; }
+
+        const parts = [];
+        // Grid lines
+        [60, 70, 80, 90, 100].forEach(function (yVal) {
+          const y = sy(yVal);
+          parts.push('<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="#e4e4e7" stroke-width="1"/>');
+          parts.push('<text x="' + (padL - 8) + '" y="' + (y + 4) + '" text-anchor="end" fill="#71717b" font-family="Geist Mono, monospace" font-size="10.5">' + yVal + '%</text>');
+        });
+        [0, 200, 400, 600, 800, 1000, 1200].forEach(function (xVal) {
+          const x = sx(xVal);
+          parts.push('<line x1="' + x + '" y1="' + padT + '" x2="' + x + '" y2="' + (H - padB) + '" stroke="#f0f0f3" stroke-width="1"/>');
+          parts.push('<text x="' + x + '" y="' + (H - padB + 18) + '" text-anchor="middle" fill="#71717b" font-family="Geist Mono, monospace" font-size="10.5">' + xVal + 'ms</text>');
+        });
+
+        // Feasible SLA region highlight
+        const slaX = sx(Math.min(maxX, maxP95));
+        const slaY = sy(Math.max(minY, minWin));
+        parts.push('<rect x="' + padL + '" y="' + padT + '" width="' + Math.max(0, slaX - padL) + '" height="' + Math.max(0, slaY - padT) + '" fill="#1d2ff5" fill-opacity="0.06"/>');
+        parts.push('<line x1="' + slaX + '" y1="' + padT + '" x2="' + slaX + '" y2="' + (H - padB) + '" stroke="#1d2ff5" stroke-width="1.3" stroke-dasharray="5 4"/>');
+        parts.push('<line x1="' + padL + '" y1="' + slaY + '" x2="' + (W - padR) + '" y2="' + slaY + '" stroke="#059669" stroke-width="1.3" stroke-dasharray="5 4"/>');
+
+        // Pareto frontier polyline
+        const optimalPts = frontier.filter(function (p) { return p.pareto_optimal; });
+        if (optimalPts.length > 1) {
+          const d = optimalPts.map(function (p, i) {
+            return (i === 0 ? 'M ' : 'L ') + sx(p.p95_latency_ms).toFixed(1) + ' ' + sy(p.human_pref_win_rate).toFixed(1);
+          }).join(' ');
+          parts.push('<path d="' + d + '" fill="none" stroke="#1d2ff5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>');
+        }
+
+        // Data points
+        frontier.forEach(function (p) {
+          const cx = sx(p.p95_latency_ms);
+          const cy = sy(p.human_pref_win_rate);
+          const isRec = p.id === recommendedId;
+          const r = isRec ? 9.5 : (p.pareto_optimal ? 6.5 : 5.5);
+          const fill = isRec ? '#1d2ff5' : (p.pareto_optimal ? '#0f1424' : '#a1a1aa');
+          if (isRec) {
+            parts.push('<circle cx="' + cx + '" cy="' + cy + '" r="16" fill="#1d2ff5" fill-opacity="0.16"/>');
+          }
+          parts.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + fill + '" stroke="#ffffff" stroke-width="2" style="cursor:pointer;" data-profile-id="' + escHtml(p.id) + '"/>');
+          const labelY = cy - (isRec ? 16 : 11);
+          const shortName = p.steps + '-step ' + p.precision;
+          parts.push('<text x="' + cx + '" y="' + labelY + '" text-anchor="middle" fill="' + (isRec ? '#1d2ff5' : '#27272a') + '" font-family="Geist Mono, monospace" font-size="10.2" font-weight="' + (isRec ? '700' : '500') + '">' + escHtml(shortName) + '</text>');
+        });
+
+        // Axis labels
+        parts.push('<text x="' + (padL + plotW / 2) + '" y="' + (H - 8) + '" text-anchor="middle" fill="#52525c" font-family="Geist, sans-serif" font-size="11.5" font-weight="500">p95 Serving Latency (ms) — lower is faster</text>');
+        parts.push('<text x="15" y="' + (padT + plotH / 2) + '" text-anchor="middle" transform="rotate(-90 15 ' + (padT + plotH / 2) + ')" fill="#52525c" font-family="Geist, sans-serif" font-size="11.5" font-weight="500">Human Pref Win Rate (%)</text>');
+
+        svg.innerHTML = parts.join('');
+        svg.querySelectorAll('circle[data-profile-id]').forEach(function (dot) {
+          dot.addEventListener('click', function () {
+            const pid = dot.getAttribute('data-profile-id');
+            const found = frontier.find(function (x) { return x.id === pid; });
+            if (found) showSelectedParetoProfile(found, frontier);
+          });
+        });
+      }
+
+      function showSelectedParetoProfile(chosen, frontier) {
+        const teacher = frontier.find(function (p) { return p.id === 'diffusion_20_fp16'; }) || chosen;
+        const speedup = (teacher.p95_latency_ms / chosen.p95_latency_ms).toFixed(2);
+        const savings = ((1 - chosen.cost_per_1m_usd / teacher.cost_per_1m_usd) * 100).toFixed(1);
+        document.getElementById('paretoRecName').textContent = chosen.name;
+        document.getElementById('paretoRecMetrics').textContent =
+          'p95: ' + chosen.p95_latency_ms + ' ms · $' + chosen.cost_per_1m_usd.toLocaleString() +
+          ' / 1M · CLIP ' + chosen.clip_attribute_alignment + '% · Win ' + chosen.human_pref_win_rate + '%';
+        document.getElementById('paretoRecNotes').textContent = chosen.notes;
+        document.getElementById('paretoRecBadges').innerHTML = [
+          speedup + 'x vs 20-step',
+          savings + '% cost delta',
+          chosen.pareto_optimal ? 'Pareto Optimal' : 'Dominated Baseline'
+        ].concat(chosen.recommended_surfaces || []).map(function (b) {
+          return '<span class="meta-chip" style="background:#ffffff;">' + escHtml(b) + '</span>';
+        }).join('');
+      }
+
+      function renderParetoTable(frontier, recommendedId) {
+        const tbody = document.getElementById('paretoTableBody');
+        tbody.innerHTML = frontier.map(function (p) {
+          const cls = p.id === recommendedId ? 'is-recommended' : (p.pareto_optimal ? '' : 'is-dominated');
+          const statusTxt = p.id === recommendedId ? 'Recommended' : (p.pareto_optimal ? 'Frontier' : 'Dominated');
+          return (
+            '<tr class="' + cls + '">' +
+              '<td style="font-weight:600;">' + escHtml(p.name) + '</td>' +
+              '<td class="mono">' + p.steps + ' steps · ' + escHtml(p.precision) + '</td>' +
+              '<td class="mono">' + p.p95_latency_ms + ' ms</td>' +
+              '<td class="mono">$' + p.cost_per_1m_usd.toLocaleString() + '</td>' +
+              '<td class="mono">' + p.clip_attribute_alignment + '%</td>' +
+              '<td class="mono">' + p.color_gate_pass_rate + '%</td>' +
+              '<td class="mono">' + p.human_pref_win_rate + '%</td>' +
+              '<td class="mono" style="font-weight:600; color:' + (p.pareto_optimal ? 'var(--brand)' : 'var(--ink-muted)') + ';">' + statusTxt + '</td>' +
+            '</tr>'
+          );
+        }).join('');
+      }
+
+      async function updateParetoRecommendation() {
+        const maxP95 = Number(document.getElementById('slaLatencySlider').value);
+        const minWin = Number(document.getElementById('slaWinSlider').value);
+        document.getElementById('slaLatencyVal').textContent = maxP95 + ' ms';
+        document.getElementById('slaWinVal').textContent = minWin.toFixed(1) + '%';
+        try {
+          const rec = await apiPost('/api/pareto/recommend', {
+            max_p95_ms: maxP95,
+            min_win_rate: minWin,
+            min_color_pass_rate: 80.0
+          });
+          state.paretoFrontier = rec.frontier;
+          state.recommendedId = rec.recommended.id;
+          document.getElementById('paretoRecStatus').textContent = rec.status.replace(/_/g, ' ');
+          showSelectedParetoProfile(rec.recommended, rec.frontier);
+          renderParetoChart(rec.frontier, rec.recommended.id, maxP95, minWin);
+          renderParetoTable(rec.frontier, rec.recommended.id);
+        } catch (_err) {
+          // ignore offline
+        }
+      }
+
+      function renderRollupBars(containerId, items, limit) {
+        const el = document.getElementById(containerId);
+        const slice = (items || []).slice(0, limit);
+        const maxCnt = slice.length ? Math.max.apply(null, slice.map(function (x) { return x.count; })) : 1;
+        el.innerHTML = slice.map(function (item) {
+          const pctW = Math.max(2, (item.count / maxCnt) * 100);
+          return (
+            '<div class="bar-row">' +
+              '<span style="font-weight:500; color:var(--ink-midnight); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">' + escHtml(item.label) + '</span>' +
+              '<div class="bar-track"><div class="bar-fill" style="width:' + pctW.toFixed(1) + '%;"></div></div>' +
+              '<span class="mono" style="text-align:right; color:var(--ink-body);">' + item.count.toLocaleString() + '</span>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function setupPanZoomBoard() {
+        const viewport = document.getElementById('boardViewport');
+        const stage = document.getElementById('boardStage');
+        const label = document.getElementById('zoomLabel');
+
+        function applyTransform() {
+          stage.style.transform = 'translate(' + state.panX + 'px, ' + state.panY + 'px) scale(' + state.zoom + ')';
+          label.textContent = Math.round(state.zoom * 100) + '%';
+        }
+        function fitBoard() {
+          const vw = viewport.clientWidth || 1080;
+          state.zoom = Math.max(0.45, Math.min(0.95, (vw - 28) / 1600));
+          state.panX = Math.max(8, (vw - 1600 * state.zoom) / 2);
+          state.panY = 14;
+          applyTransform();
+        }
+
+        let dragging = false, startX = 0, startY = 0, baseX = 0, baseY = 0;
+        viewport.addEventListener('pointerdown', function (e) {
+          dragging = true;
+          startX = e.clientX; startY = e.clientY;
+          baseX = state.panX; baseY = state.panY;
+          viewport.setPointerCapture(e.pointerId);
+        });
+        viewport.addEventListener('pointermove', function (e) {
+          if (!dragging) return;
+          state.panX = baseX + (e.clientX - startX);
+          state.panY = baseY + (e.clientY - startY);
+          applyTransform();
+        });
+        viewport.addEventListener('pointerup', function () { dragging = false; });
+        viewport.addEventListener('pointercancel', function () { dragging = false; });
+
+        document.getElementById('zoomInBtn').addEventListener('click', function () {
+          state.zoom = Math.min(1.6, state.zoom + 0.12);
+          applyTransform();
+        });
+        document.getElementById('zoomOutBtn').addEventListener('click', function () {
+          state.zoom = Math.max(0.38, state.zoom - 0.12);
+          applyTransform();
+        });
+        document.getElementById('zoomResetBtn').addEventListener('click', fitBoard);
+        fitBoard();
+      }
+
+      function setupMotionAndNavbar() {
+        const navWrap = document.getElementById('navWrap');
+        window.addEventListener('scroll', function () {
+          navWrap.classList.toggle('scrolled', window.scrollY > 24);
+        }, { passive: true });
+
+        requestAnimationFrame(function () {
+          document.getElementById('heroSection').classList.add('hero-ready');
+        });
+
+        const io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+
+        document.querySelectorAll('.reveal-up').forEach(function (el) { io.observe(el); });
+      }
+
+      async function boot() {
+        parseHashState();
+        setupMotionAndNavbar();
+        setupPanZoomBoard();
+
+        // Bind catalog filters
+        document.getElementById('catalogQuery').addEventListener('input', runCatalogSearch);
+        document.getElementById('filterCategory').addEventListener('change', runCatalogSearch);
+        document.getElementById('filterGender').addEventListener('change', runCatalogSearch);
+        document.getElementById('enableColorFilter').addEventListener('change', runCatalogSearch);
+        document.getElementById('targetColorPicker').addEventListener('input', function (e) {
+          document.getElementById('targetColorHex').textContent = e.target.value;
+          if (document.getElementById('enableColorFilter').checked) runCatalogSearch();
+        });
+        document.getElementById('resetCatalogBtn').addEventListener('click', function () {
+          document.getElementById('catalogQuery').value = '';
+          document.getElementById('filterCategory').value = 'all';
+          document.getElementById('filterGender').value = 'all';
+          document.getElementById('enableColorFilter').checked = false;
+          runCatalogSearch();
+        });
+
+        // Bind gate controls
+        document.getElementById('severitySlider').value = String(state.severity);
+        document.getElementById('severityVal').textContent = state.severity.toFixed(2) + 'x';
+        document.getElementById('severitySlider').addEventListener('input', function (e) {
+          state.severity = parseFloat(e.target.value);
+          document.getElementById('severityVal').textContent = state.severity.toFixed(2) + 'x';
+          syncHashState();
+          evaluateCurrentGate();
+        });
+        document.getElementById('useCustomHex').addEventListener('change', function (e) {
+          state.useCustomHex = e.target.checked;
+          evaluateCurrentGate();
+        });
+        document.getElementById('customCandidatePicker').addEventListener('input', function (e) {
+          state.customHex = e.target.value;
+          document.getElementById('customCandidateHex').textContent = state.customHex;
+          if (state.useCustomHex) evaluateCurrentGate();
+        });
+        document.getElementById('runCritiqueBtn').addEventListener('click', runLiveCritique);
+
+        // Bind Pareto sliders
+        document.getElementById('slaLatencySlider').addEventListener('input', updateParetoRecommendation);
+        document.getElementById('slaWinSlider').addEventListener('input', updateParetoRecommendation);
+
+        try {
+          const data = await apiGet('/api/overview');
+          state.overview = data;
+          state.skus = data.gallery_skus || [];
+          if (!state.selectedSkuId && state.skus.length) {
+            state.selectedSkuId = state.skus[0].id;
+          }
+
+          // Update KPI tiles with exact measured HF benchmarks
+          const ds = data.dataset || {};
+          const bm = data.benchmarks || {};
+          if (ds.total_skus) document.getElementById('kpiTotalSkus').textContent = Number(ds.total_skus).toLocaleString();
+          if (ds.duckdb_rollup_ms) {
+            document.getElementById('kpiCorpusSub').textContent =
+              ds.parquet_shards + ' Parquet shards (' + ds.parquet_total_mb + ' MiB) · ' + ds.duckdb_rollup_ms + ' ms rollup';
+          }
+          if (bm.color_engine) {
+            document.getElementById('kpiColorOps').textContent = (bm.color_engine.ciede2000_throughput_ops_s / 1000).toFixed(1) + 'K/s';
+            document.getElementById('kpiColorSub').textContent = 'p95 ' + Number(bm.color_engine.ciede2000_p95_us).toFixed(1) + ' us · Rejects dE > 6.0 JND';
+          }
+          if (bm.quality_gate) {
+            document.getElementById('kpiGateOps').textContent = (bm.quality_gate.gate_throughput_skus_s / 1000).toFixed(1) + 'K/s';
+            document.getElementById('kpiGateSub').textContent = 'p95 ' + Number(bm.quality_gate.gate_p95_ms).toFixed(2) + ' ms · ' + bm.quality_gate.color_shift_block_rate_pct + '% drift block';
+          }
+          if (bm.serving_pareto) {
+            document.getElementById('kpiParetoSpeed').textContent = bm.serving_pareto.speedup_vs_20step_x + 'x';
+            document.getElementById('kpiParetoSub').textContent =
+              bm.serving_pareto.interactive_knee_p95_ms + ' ms p95 · ' + bm.serving_pareto.cost_savings_vs_20step_pct + '% lower GPU spend';
+          }
+
+          renderCatalog(state.skus);
+          renderPerturbationButtons(data.perturbations || []);
+          renderRollupBars('rollupCategoryBars', (data.rollups || {}).masterCategory, 6);
+          renderRollupBars('rollupColorBars', (data.rollups || {}).baseColour, 8);
+
+          if (data.pareto) {
+            state.paretoFrontier = data.pareto.frontier || [];
+            state.recommendedId = data.pareto.recommended.id;
+            showSelectedParetoProfile(data.pareto.recommended, state.paretoFrontier);
+            renderParetoChart(state.paretoFrontier, state.recommendedId, 320, 85);
+            renderParetoTable(state.paretoFrontier, state.recommendedId);
+          }
+
+          await evaluateCurrentGate();
+        } catch (_err) {
+          document.getElementById('catalogGrid').innerHTML =
+            '<div style="grid-column:1/-1; padding:28px; text-align:center; color:var(--ink-muted);">Start the ApparelEval server (<span class="mono">python3 -m appareleval.server</span>) or visit the CloudFront deployment to load live API data.</div>';
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', boot);
+    })();
+  </script>
+</body>
+</html>
