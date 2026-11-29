@@ -178,14 +178,26 @@ def _run_bedrock_vision_judge(
         ).strip()
         m = re.search(r"\{.*\}", raw_txt, re.DOTALL)
         parsed = json.loads(m.group(0)) if m else {"summary": raw_txt}
+        face_ok = bool(parsed.get("face_identity_preserved", fallback["face_identity_preserved"]))
+        bleed = bool(parsed.get("garment_bleed_detected", fallback["garment_bleed_detected"]))
+        verdict = str(parsed.get("verdict", fallback["verdict"])).upper()
+        # Ground LLM judge flags with hard pixel-level CV invariants so badge never contradicts SSIM
+        if measured_metrics:
+            if float(measured_metrics.get("face_ssim", 1.0)) < 0.88:
+                face_ok = False
+                verdict = "BLOCK"
+            if float(measured_metrics.get("non_target_ssim", 1.0)) < 0.92:
+                bleed = True
+                if verdict == "PASS":
+                    verdict = "REVIEW"
         return {
             "source": "amazon_bedrock_vision",
             "model_id": BEDROCK_VISION_MODEL,
             "region": BEDROCK_REGION,
             "latency_ms": round((time.perf_counter() - t0) * 1000.0, 1),
-            "verdict": str(parsed.get("verdict", fallback["verdict"])).upper(),
-            "face_identity_preserved": bool(parsed.get("face_identity_preserved", fallback["face_identity_preserved"])),
-            "garment_bleed_detected": bool(parsed.get("garment_bleed_detected", fallback["garment_bleed_detected"])),
+            "verdict": verdict,
+            "face_identity_preserved": face_ok,
+            "garment_bleed_detected": bleed,
             "summary": str(parsed.get("summary", raw_txt or fallback["summary"])),
             "recommended_fix": str(parsed.get("recommended_fix", fallback["recommended_fix"])),
         }
@@ -332,6 +344,8 @@ def _run_siglip_visual_search(query: str = "", seed_sku_id: int | None = None) -
         if best_pm is not None and best_overlap >= 0.35:
             results = []
             for m in best_pm["matches"]:
+                if float(m["siglip_score"]) <= 0.0 and len(results) >= 4:
+                    continue
                 s = sku_by_id.get(int(m["sku_id"]))
                 if s:
                     results.append({

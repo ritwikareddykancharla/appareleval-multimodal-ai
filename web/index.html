@@ -436,7 +436,9 @@
       border-bottom: 2px solid var(--border);
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
       gap: 0.25rem;
+      min-height: 76px;
     }
     .photo-card-title { font-size: 0.84rem; font-weight: 800; line-height: 1.25; }
     .photo-frame {
@@ -662,10 +664,10 @@
     <div class="container sticky-toc-inner">
       <span class="toc-label">Jump To:</span>
       <a class="toc-chip" href="#problems">01 · Failure Modes</a>
-      <a class="toc-chip" href="#benchmark">02 · 3-Pipeline Diffusion Eval</a>
-      <a class="toc-chip" href="#studio">03 · Live Bedrock Generator</a>
-      <a class="toc-chip" href="#siglip">04 · Google SigLIP Visual Search</a>
-      <a class="toc-chip" href="#architecture">05 · Architecture Board</a>
+      <a class="toc-chip" href="#benchmark">02 · Diffusion Eval</a>
+      <a class="toc-chip" href="#studio">03 · Live Bedrock Studio</a>
+      <a class="toc-chip" href="#siglip">04 · SigLIP Search</a>
+      <a class="toc-chip" href="#architecture">05 · Architecture</a>
     </div>
   </nav>
 
@@ -998,7 +1000,7 @@
               '<div class="metric-line"><span>Bleed SSIM</span><span style="color:' + ((m.non_target_ssim || 0) >= 0.88 ? "var(--pass)" : "var(--fail)") + ';">' + Number(m.non_target_ssim || 0).toFixed(3) + '</span></div>' +
               '<div class="metric-line"><span>SigLIP-I / T</span><span>' + Number(m.siglip_image_sim || 0).toFixed(2) + ' / ' + Number(m.siglip_text_align || 0).toFixed(2) + '</span></div>' +
               noteHtml +
-              '<button class="btn btn-secondary" style="width:100%;justify-content:center;font-size:0.74rem;padding:0.38rem;" onclick="runVisionJudge(' + Number(exp.sku_id) + ', \'' + esc(v.id) + '\')">Audit via Nova Vision</button>' +
+              '<button class="btn btn-secondary" style="width:100%;margin-top:auto;justify-content:center;font-size:0.74rem;padding:0.38rem;" onclick="runVisionJudge(' + Number(exp.sku_id) + ', \'' + esc(v.id) + '\')">Audit via Nova Vision</button>' +
             '</div>' +
           '</div>'
         );
